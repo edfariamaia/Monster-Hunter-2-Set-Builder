@@ -1,0 +1,41 @@
+{
+ "id": "mhfu",
+ "name": "Monster Hunter Freedom Unite",
+ "short": "MHFU",
+ "sub": "P2G",
+ "year": "2009 · PSP",
+ "blurb": "Pokke Village, G Rank and armor spheres: the biggest of the PSP games.",
+ "storageKey": "mhsb-mhfu-v1",
+ "legacyKeys": [],
+ "share": "https://edfariamaia.github.io/Monster-Hunter-2-Set-Builder/mhfu/",
+ "base": "https://mhfu.vallode.com/",
+ "links": {
+  "item": "items/",
+  "weapon": "blacksmith/",
+  "armor": "armorsmith/",
+  "deco": "decorations/"
+ },
+ "wikiName": "MHFU Blacksmith",
+ "ranks": {
+  "LR": "Low Rank",
+  "HR": "High Rank",
+  "G": "G Rank",
+  "treasure-hunting": "Treasure Hunting",
+  "training-school": "Training School",
+  "Farm": "Pokke Farm"
+ },
+ "hubs": {
+  "village": "Village (Pokke)",
+  "low-rank": "Guild Low Rank",
+  "high-rank": "Guild High Rank",
+  "g-rank": "Guild G Rank",
+  "training-school": "Training School",
+  "treasure-hunting": "Treasure Hunting"
+ },
+ "seasons": false,
+ "torso": "Torso Inc",
+ "armorLevels": false,
+ "weaponImages": false,
+ "armorImages": true,
+ "credits": "<p><b>Data:</b> equipment, item, skill, quest and location data comes from <a href=\"https://mhfu.vallode.com\" target=\"_blank\" rel=\"noopener\">MHFU Blacksmith</a> by vallode and contributors (<a href=\"https://github.com/vallode/mhfu-blacksmith\" target=\"_blank\" rel=\"noopener\">source, MIT licence</a>), which reads it from the game disc. Its item IDs come from <a href=\"https://github.com/Daigo829/mhfu-save-viewer\" target=\"_blank\" rel=\"noopener\">Daigo829/mhfu-save-viewer</a> and <a href=\"https://github.com/IncognitoMan/mhp2g-patterns\" target=\"_blank\" rel=\"noopener\">IncognitoMan/mhp2g-patterns</a>, and the skill table from <a href=\"https://github.com/Kolyn090/mhfu-db\" target=\"_blank\" rel=\"noopener\">Kolyn090/mhfu-db</a> (all MIT). Armor set renders are loaded from the <a href=\"https://monsterhunter.fandom.com/wiki/MHFU:_Armor\" target=\"_blank\" rel=\"noopener\">Monster Hunter Wiki on Fandom</a> and are not stored on this site. Names and lists were checked against the <a href=\"https://monsterhunterwiki.org/wiki/MHFU/Armor\" target=\"_blank\" rel=\"noopener\">Monster Hunter Wiki</a>.</p>\n  <p>Monster Hunter Set Builder is an unofficial fan tool. Monster Hunter is a trademark of Capcom; this site is not affiliated with or endorsed by Capcom. Your sets and bags are saved only in your own browser.</p>"
+}

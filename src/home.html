@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monster Hunter Set Builder</title>
+<meta name="description" content="Plan Monster Hunter sets: materials, skills, decorations and item sources for the classic games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<script>
+/* links shared before the site had a home page pointed here with #set=...; they belong to MH2 */
+if(/[#&]set=/.test(location.hash))location.replace("mh2/index.html"+location.hash);
+</script>
+<style>
+:root{
+  --bg:#e9ece4; --panel:#f6f7f2; --sunk:#dfe3d8; --ink:#1c2420; --muted:#59645c; --line:#c9cfc2;
+  --accent:#8f6210; --accent-soft:#ecdcb8; --accent-ink:#ffffff;
+  --ok:#2c7a46; --ok-soft:#d5ead9; --warn:#a9501a; --bad-soft:#f2d9cc;
+  --warm:#b8432a; --cold:#2b68a8; --breed:#3a8336;
+  --fire:#c8431f; --water:#2a6fb5; --thunder:#b08d00; --ice:#3c9fb8; --dragon:#7a3fa6; --poison:#8a3d9c; --paralysis:#a08a00; --sleep:#4a6a8a;
+  --shadow:0 10px 30px rgba(28,36,32,.18);
+  --f-display:"Alegreya SC","Palatino Linotype",Georgia,serif;
+  --f-body:"Alegreya Sans","Segoe UI",system-ui,"Hiragino Sans","Yu Gothic",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --r1:#b5b5b5; --r2:#9b6ad3; --r3:#d4bd2e; --r4:#e28bb2; --r5:#4fae52; --r6:#4a8bd6; --r7:#d64f4b; --r8:#41bfc6;
+  --s-red:#d23b2f; --s-orange:#e8862a; --s-yellow:#e6d02e; --s-green:#4caf50; --s-blue:#3d7fd8; --s-white:#f2f2f2; --s-purple:#9c4fd6;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121614; --panel:#1a201d; --sunk:#232a26; --ink:#e5e9e1; --muted:#98a39a; --line:#2f3833;
+  --accent:#dba84a; --accent-soft:#3a3020; --accent-ink:#1a1408;
+  --ok:#6cc28a; --ok-soft:#1f3527; --warn:#e48a52; --bad-soft:#3d2519;
+  --warm:#e47a5f; --cold:#73a9e3; --breed:#7cc476;
+  --fire:#ef7a55; --water:#6ea8e8; --thunder:#e2c447; --ice:#73cbe0; --dragon:#b585e0; --poison:#c58ad6; --paralysis:#e0cf5a; --sleep:#9bb6d4;
+  --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#121614; --panel:#1a201d; --sunk:#232a26; --ink:#e5e9e1; --muted:#98a39a; --line:#2f3833;
+  --accent:#dba84a; --accent-soft:#3a3020; --accent-ink:#1a1408;
+  --ok:#6cc28a; --ok-soft:#1f3527; --warn:#e48a52; --bad-soft:#3d2519;
+  --warm:#e47a5f; --cold:#73a9e3; --breed:#7cc476;
+  --fire:#ef7a55; --water:#6ea8e8; --thunder:#e2c447; --ice:#73cbe0; --dragon:#b585e0; --poison:#c58ad6; --paralysis:#e0cf5a; --sleep:#9bb6d4;
+  --shadow:0 10px 30px rgba(0,0,0,.5); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header{padding:56px 0 28px}
+.kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+h1{font-family:var(--f-display);font-size:clamp(2rem,6vw,3.1rem);line-height:1.05;margin:0 0 12px;letter-spacing:.01em}
+.lede{max-width:620px;color:var(--muted);font-size:1.08rem;margin:0}
+main{flex:1}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;padding:8px 0 48px}
+a.game{position:relative;display:grid;gap:10px;align-content:start;padding:22px 22px 20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+a.game:hover,a.game:focus-visible{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--accent);outline:none}
+.game .tag{display:flex;gap:8px;align-items:center;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.game .tag b{color:var(--accent-ink);background:var(--accent);padding:2px 8px;border-radius:999px;letter-spacing:.04em}
+.game h2{font-family:var(--f-display);font-size:1.55rem;line-height:1.1;margin:0}
+.game p{margin:0;color:var(--muted)}
+.game .stats{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px;font-size:.9rem}
+.game .stats span b{display:block;font-size:1.15rem;color:var(--ink)}
+.game .go{margin-top:6px;font-weight:700;color:var(--accent)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;padding:0 0 48px}
+.how div{border-top:2px solid var(--line);padding-top:10px}
+.how h3{font-family:var(--f-display);margin:0 0 4px;font-size:1.1rem}
+.how p{margin:0;color:var(--muted);font-size:.95rem}
+footer{border-top:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:.85rem;padding:18px 0 calc(18px + env(safe-area-inset-bottom,0px))}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="kicker">Hunter's ledger</p>
+  <h1>Monster Hunter Set Builder</h1>
+  <p class="lede">Pick a game. Plan up to ten sets, see every material you still need and where to get it, compare gear and fill your decoration slots.</p>
+</div></header>
+<main class="wrap">
+  <div class="games" id="games"></div>
+  <div class="how">
+    <div><h3>Build sets</h3><p>Weapon, five armor pieces and decorations, with total skills, defense and resistances.</p></div>
+    <div><h3>Track materials</h3><p>Every step of an upgrade tree, what you already have and what is left to gather.</p></div>
+    <div><h3>Find sources</h3><p>Carves, quest rewards, gathering spots, shops and combinations for each item.</p></div>
+  </div>
+</main>
+<footer><div class="wrap"><p>An unofficial fan tool. Monster Hunter is a trademark of Capcom; this site is not affiliated with or endorsed by Capcom. Each game page credits its data sources. Your sets are saved only in your own browser.</p></div></footer>
+<script id="games-data" type="application/json">__GAMES__</script>
+<script>
+(function(){
+  const G=JSON.parse(document.getElementById('games-data').textContent);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const n=x=>x.toLocaleString('en-US');
+  document.getElementById('games').innerHTML=G.map(g=>`<a class="game" href="${g.id}/index.html">
+    <div class="tag"><b>${esc(g.short)}</b><span>${esc(g.year)}</span></div>
+    <h2>${esc(g.name)}</h2>
+    <p>${esc(g.blurb)}</p>
+    <div class="stats"><span><b>${n(g.counts.weapons)}</b>weapons</span><span><b>${n(g.counts.armor)}</b>armor pieces</span><span><b>${n(g.counts.items)}</b>items</span></div>
+    <span class="go">Open the builder →</span></a>`).join('');
+})();
+</script>
+</body>
+</html>

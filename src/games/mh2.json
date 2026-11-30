@@ -1,0 +1,36 @@
+{
+ "id": "mh2",
+ "name": "Monster Hunter 2 (Dos)",
+ "short": "MH2",
+ "sub": "ドス",
+ "year": "2006 · PS2",
+ "blurb": "The second-generation classic: seasons, day and night, armor levels and upgrade trees.",
+ "storageKey": "mhdos-item-counter-v3",
+ "legacyKeys": [
+  "mhdos-item-counter-v2"
+ ],
+ "share": "https://edfariamaia.github.io/Monster-Hunter-2-Set-Builder/mh2/",
+ "base": "https://wiki.mholdschool.com/mh2/",
+ "links": {
+  "item": "items#item-{i}",
+  "weapon": "weapons",
+  "armor": "armor",
+  "deco": "armor"
+ },
+ "wikiName": "wiki",
+ "ranks": {
+  "LR": "Village / Low Rank",
+  "HR": "High Rank",
+  "Dojo": "Dojo"
+ },
+ "hubs": {
+  "Village": "Village (Jumbo)",
+  "Town": "Town (Dundorma)"
+ },
+ "seasons": true,
+ "torso": "Torso Up",
+ "armorLevels": true,
+ "weaponImages": true,
+ "armorImages": true,
+ "credits": "  <p><b>Data:</b> all equipment, item, skill and location data comes from the <a href=\"https://wiki.mholdschool.com/mh2/\" target=\"_blank\" rel=\"noopener\">Monster Hunter 2 Wiki at Monster Hunter Oldschool</a>, which sources it from <a href=\"http://mh2kaiseki.web.fc2.com/index.html\" target=\"_blank\" rel=\"noopener\">mmPotato's MH2 wiki</a> and data mined from the game by 2Tie, Yuzucchi and Vic. English names follow the <a href=\"https://break-arts.com/projects/mh2dos/\" target=\"_blank\" rel=\"noopener\">English language patch by Break Arts</a> and the <a href=\"https://monsterhunter.fandom.com/wiki/Monster_Hunter_Freedom_2\" target=\"_blank\" rel=\"noopener\">MHF2 wiki</a>. Weapon images are loaded from the Monster Hunter 2 Wiki and armor set renders from the <a href=\"https://monsterhunter.fandom.com/wiki/MH2:_Armors\" target=\"_blank\" rel=\"noopener\">Monster Hunter Wiki on Fandom</a>; they are not stored on this site. Thanks to the Monster Hunter Oldschool community.</p>\n  <p>Monster Hunter Set Builder is an unofficial fan tool. Monster Hunter is a trademark of Capcom; this site is not affiliated with or endorsed by Capcom. Your sets and bags are saved only in your own browser.</p>"
+}
