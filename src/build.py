@@ -26,3 +26,6 @@ for gid in order:
                   'counts': {k: len(data[k]) for k in ('weapons', 'armor', 'items')}})
     print(gid, round(len(page) / 1e6, 2), 'MB')
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(home.replace('__GAMES__', dump(cards)))
+# shared look for every page (rebuild it with: python3 -I theme/build_theme.py theme.css)
+import shutil
+shutil.copyfile(os.path.join(SRC, 'theme.css'), os.path.join(OUT, 'theme.css'))

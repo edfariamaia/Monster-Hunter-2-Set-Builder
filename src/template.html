@@ -295,6 +295,7 @@ details.grp>summary::before{content:"▸";color:var(--muted);transition:transfor
 details.grp[open]>summary::before{transform:rotate(90deg)}
 details.grp>summary .cnt{margin-left:auto;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);font-weight:400}
 .lines{display:grid;padding:0 12px 10px}
+.decobox{display:grid;gap:8px}
 .line{display:grid;grid-template-columns:1fr auto;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:.92rem}
 .line:first-child{border-top:0}
 .pct{font-family:var(--f-mono);font-size:.82rem;white-space:nowrap}
@@ -537,6 +538,8 @@ table.mq td{vertical-align:top}
 aside.drawer.wide .dbody,aside.drawer.wide .box{grid-template-columns:minmax(0,1fr)}
 @media (max-width:760px){.mtop{grid-template-columns:minmax(0,1fr)}.mpic{min-height:0}.mpic .mpic-r{max-height:240px}.mcrowns .kv{padding:6px 8px}.mcrowns .kv b{font-size:.82rem}.mcrowns .kv small{display:none}.mode button{padding:6px 10px}.mwrow{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- guild quest-board look, shared by every page (built by theme/build_theme.py) -->
+<link rel="stylesheet" href="../theme.css">
 
 <header class="top"><div class="wrap">
   <div class="brand"><a class="home" href="../index.html" title="Choose another game" aria-label="All games">◂</a><h1 id="game-title">Monster Hunter Set Builder</h1><span id="game-sub"></span></div>
@@ -1273,7 +1276,7 @@ function renderSets(){
     ${S.shareOpen?sharePanel(set):''}
     <div class="slots">${SLOTS.map(sl=>slotCard(set,sl)).join('')}${CHARMS_ON?charmCard(set):''}</div>
     ${CHARMS_ON&&S.charmOpen?charmPanel(set):''}
-    ${decoSection}
+    <div class="decobox">${decoSection}</div>
   </section>
   ${setStats(set)}
   <section class="panel pad"><div class="row" style="margin-bottom:10px"><h2>Materials</h2><span class="spacer"></span><label class="small ctl" for="mat-sort">Sort<select id="mat-sort" data-act="mat-sort">${MAT_SORTS.map(([v,l])=>`<option value="${v}"${(S.matSort||'need-desc')===v?' selected':''}>${l}</option>`).join('')}</select></label><label class="small"><input type="checkbox" id="only-missing" data-act="only-missing"${S.onlyMissing?' checked':''}> Only show what is missing</label></div>${matPicker(set)}${matTable(agg,'set',S.onlyMissing)}</section>`;
