@@ -32,6 +32,13 @@ for k, r in enumerate(Q("select _id,name from items where type not in ('Weapon',
     if k >= len(items) or items[k]['n'] != r['name']:
         sys.exit('item list does not match the data file at %d (%r): rerun convert_mh3u.py first' % (k, r['name']))
     IDX[r['_id']] = k
+# item category for the wiki's Type filter, from the database's item type
+TYPE_KIND = {'Consumable': 'cons', 'Supply': 'cons', 'Tool': 'tool', 'Ammo': 'ammo', 'Coating': 'ammo', 'Flesh': 'mon', 'Sac/Fluid': 'mon',
+             'Bone': 'bone', 'Ore': 'ore', 'Plant': 'plant', 'Bug': 'bug', 'Bait': 'bug', 'Fish': 'fish', 'Meat': 'meat',
+             'Coin/Ticket': 'coin', 'Account': 'sell', 'Commodity': 'sell', 'Monetary': 'sell', 'Fertilizer': 'farm', 'Hunting Fleet': 'farm'}
+for r in Q("select _id,type from items"):
+    if r['_id'] in IDX:
+        items[IDX[r['_id']]]['k'] = TYPE_KIND.get(r['type'], 'other')
 
 def png_uri(path, size=None):
     im = Image.open(path).convert('RGBA')

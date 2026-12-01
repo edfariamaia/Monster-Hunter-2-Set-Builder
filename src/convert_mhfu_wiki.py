@@ -70,6 +70,27 @@ for x in ITEMS_JSON['items']:
         if key:
             items[IDX[x['id']]]['ic'] = key
 data['itemIcons'] = icon_uris
+# item category for the wiki's Type filter, from the shape of the game's item icon
+ICON_KIND = {24: 'cons', 35: 'cons', 51: 'cons',
+             0: 'tool', 1: 'tool', 2: 'tool', 6: 'tool', 7: 'tool', 11: 'tool', 13: 'tool', 16: 'tool', 17: 'tool', 19: 'tool',
+             21: 'tool', 29: 'tool', 30: 'tool', 36: 'tool', 38: 'tool', 49: 'tool',
+             26: 'ammo', 50: 'ammo',
+             9: 'mon', 14: 'mon', 23: 'mon', 31: 'mon', 32: 'mon', 52: 'mon', 54: 'mon',
+             10: 'bone', 28: 'bone', 27: 'ore', 25: 'ore', 55: 'ore',
+             12: 'plant', 15: 'plant', 18: 'plant', 4: 'bug', 20: 'bug', 5: 'fish', 3: 'meat',
+             34: 'coin', 37: 'coin', 43: 'deco'}
+# items whose icon is shared with another kind (monster sacs use the potion bottle, charms the pill, and so on)
+NAME_KIND = {'Deodorant': 'cons', 'Map': 'cons', 'Portable Spit': 'cons', 'Mini Whetstone': 'cons', 'Ration': 'cons',
+             'Powercharm': 'tool', 'Armorcharm': 'tool', 'Powertalon': 'tool', 'Armortalon': 'tool', 'Tranquilizer': 'tool',
+             'Dung Bomb': 'tool', 'Net': 'tool', 'Wyvern Stone': 'mon', 'Rathian Ruby': 'mon', 'Rathalos Ruby': 'mon',
+             'Huskberry': 'plant', 'Honey': 'plant', 'Screamer': 'mon', 'ShakalakaTreasre': 'other', 'ShakalakaTreasr+': 'other', 'ShakaInheritance': 'other'}
+for x in ITEMS_JSON['items']:
+    if x['id'] in IDX and x.get('icon') is not None:
+        it = items[IDX[x['id']]]
+        k = ICON_KIND.get(x['icon'], 'other')
+        if k == 'cons' and re.search(r'Sac$|Fluid$|Broth$|Essence$|Extract$|Pwdr$', it['n']):
+            k = 'mon'
+        it['k'] = NAME_KIND.get(it['n'], k)
 
 # ---- combinations, in the order of the in-game Combination List
 CB = J('combinations.json')
