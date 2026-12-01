@@ -169,9 +169,6 @@ vt = J('veggie-trades.json')
 for e in vt['elders']:
     loc = ', '.join(name('map', m) or '' for m in e['maps'])
     for t in e['trades']:
-        got = [IDX[t[k]] for k in ('common', 'rare') if t.get(k) in IDX]
-        for g in set(got):
-            pass
         if t['give'] in IDX:
             for k in ('common', 'rare'):
                 if t.get(k) in IDX:
