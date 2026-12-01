@@ -112,6 +112,9 @@ details.menu>summary::-webkit-details-marker{display:none}
 .menu-list .danger{color:var(--warn)}
 details.filters{border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 details.filters>summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;cursor:pointer;font-weight:600}
+details.filters>summary{list-style:none}details.filters>summary::-webkit-details-marker{display:none}
+details.filters>summary::before{content:"▸";color:var(--accent);font-weight:700;transition:transform .15s}
+details.filters[open]>summary::before{transform:rotate(90deg)}
 details.filters>summary .fon{font-weight:500;color:var(--accent)}
 details.filters .fbody{display:grid;gap:10px;padding:4px 12px 12px}
 .mvpick{display:grid;gap:8px;margin:0 0 12px}
@@ -134,7 +137,10 @@ details.filters .fbody{display:grid;gap:10px;padding:4px 12px 12px}
 table.cmp .curcol{background:var(--accent-soft)}
 .curtag{color:var(--accent);font-weight:700}
 .gain{color:var(--ok);font-weight:700}.lose{color:var(--warn);font-weight:700}
-details.box>summary{cursor:pointer}
+details.box>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary::before{content:"▸";color:var(--accent);font-weight:700;transition:transform .15s}
+details.box[open]>summary::before{transform:rotate(90deg)}
 .el-blast,.el-slime{color:#c2410c}
 .settab.new{border-style:dashed;color:var(--muted);font-weight:500}
 .newset{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -396,7 +402,12 @@ main{padding-bottom:36px}
 #wtabs button{white-space:nowrap}
 .kviews{margin-left:auto}
 .wnote{flex-basis:100%}
-.khow summary{cursor:pointer}.khow ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.khow{padding:12px 16px}
+.khow>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center}
+.khow>summary::-webkit-details-marker{display:none}
+.khow>summary::before{content:"▸";color:var(--accent);font-weight:700;transition:transform .15s}
+.khow[open]>summary::before{transform:rotate(90deg)}
+.khow ol,.khow ul{margin:10px 0 0;padding-left:22px;display:grid;gap:4px}
 .kpick{display:grid;gap:10px}
 .kcats{display:grid;gap:8px}
 .kcat{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;align-items:start}
@@ -419,7 +430,8 @@ td.cur{background:var(--accent-soft);font-weight:700}
 .fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
 .fcard{display:grid;gap:4px;align-content:start;padding:10px 14px;border:1px solid var(--line);background:var(--panel);border-radius:10px;min-width:0}
 .feff{font-size:.92rem}
-.fcard summary{cursor:pointer}
+.fcard summary{cursor:pointer;list-style:none;display:flex;gap:6px;align-items:center}.fcard summary::-webkit-details-marker{display:none}
+.fcard summary::before{content:"▸";color:var(--accent);font-weight:700;transition:transform .15s}.fcard details[open]>summary::before{transform:rotate(90deg)}
 .skcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
 .skcard{display:grid;gap:6px;align-content:start;text-align:left;padding:10px 14px;border:1px solid var(--line);background:var(--panel);border-radius:10px;min-width:0}
 .skcard:hover{border-color:var(--accent)}
@@ -504,6 +516,8 @@ button.arcard{text-align:left;font:inherit;color:inherit;cursor:pointer;display:
 button.arcard:hover{border-color:var(--accent)}
 .armons{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.85rem}
 .arcoins{display:flex;flex-wrap:wrap;gap:5px}
+.farmic img{width:32px;height:32px}
+.farmfac table{margin:0}
 .hzbr.cut{background:var(--ok-soft);color:var(--ok)}
 table.mhz .hzbr{text-transform:none;letter-spacing:0}
 @media (max-width:640px){table.mhz th[scope=row]{white-space:normal;min-width:96px;max-width:124px;overflow-wrap:anywhere}table.mhz th[scope=row] .hzbr{display:table;margin:3px 0 0}}
@@ -527,7 +541,7 @@ aside.drawer.wide .dbody,aside.drawer.wide .box{grid-template-columns:minmax(0,1
 <header class="top"><div class="wrap">
   <div class="brand"><a class="home" href="../index.html" title="Choose another game" aria-label="All games">◂</a><h1 id="game-title">Monster Hunter Set Builder</h1><span id="game-sub"></span></div>
   <div class="mode" id="mode" role="group" aria-label="Set Builder or Wiki" hidden><button type="button" data-act="mode" data-mode="builder">Set Builder</button><button type="button" data-act="mode" data-mode="wiki">Wiki</button></div>
-  <nav class="tabs" id="wtabs" aria-label="Wiki sections" hidden><button type="button" data-act="wtab" data-wtab="monsters">Monsters</button><button type="button" data-act="wtab" data-wtab="items">Items</button><button type="button" data-act="wtab" data-wtab="combos">Combinations</button><button type="button" data-act="wtab" data-wtab="food">Food</button><button type="button" data-act="wtab" data-wtab="skills">Skills</button><button type="button" data-act="wtab" data-wtab="fleet">Argosy</button><button type="button" data-act="wtab" data-wtab="arena">Arena</button></nav>
+  <nav class="tabs" id="wtabs" aria-label="Wiki sections" hidden><button type="button" data-act="wtab" data-wtab="monsters">Monsters</button><button type="button" data-act="wtab" data-wtab="items">Items</button><button type="button" data-act="wtab" data-wtab="combos">Combinations</button><button type="button" data-act="wtab" data-wtab="food">Food</button><button type="button" data-act="wtab" data-wtab="skills">Skills</button><button type="button" data-act="wtab" data-wtab="fleet">Argosy</button><button type="button" data-act="wtab" data-wtab="arena">Arena</button><button type="button" data-act="wtab" data-wtab="farm">Moga Farm</button></nav>
   <nav class="tabs" id="btabs" aria-label="Sections">
     <button type="button" data-act="tab" data-tab="sets">Sets</button>
     <button type="button" data-act="tab" data-tab="bags">Item Bag</button>
@@ -601,10 +615,13 @@ const MSTATUS=[['poison','Poison'],['paralysis','Paralysis'],['sleep','Sleep'],[
 const ITEM_ICONS=D.itemIcons||{};
 const ISORTS=[['name','Name A–Z'],['rar-desc','Rarity: high to low'],['rar-asc','Rarity: low to high']];
 /* item type (data "k", from the game's own item type or icon) and where an item comes from, for the Items filters */
+/* Moga Farm (MH3U): facilities, levels, crops [item, points, by-product, sure], fertilizers {item: [effect, where]} */
+const FARM=D.farm||null;
+const FARM_GROW=new Map();if(FARM)FARM.fac.forEach((f,fi)=>f.crops.forEach(c=>{if(!FARM_GROW.has(c[0]))FARM_GROW.set(c[0],[fi,c]);}));
 const IKINDS=[['cons','Consumables'],['tool','Tools, bombs & traps'],['ammo','Ammo & coatings'],['mon','Monster materials'],['bone','Bones'],['ore','Ore & minerals'],['plant','Plants & mushrooms'],['bug','Bugs & bait'],['fish','Fish'],['meat','Meat'],['coin','Coins & tickets'],['deco','Decorations'],['sell','Valuables to sell'],['farm','Farm & fleet'],['other','Other']].filter(([k])=>items.some(o=>o.k===k));
 const gspot=(o,re)=>(o.g||[]).some(r=>re.test(String(r[3])));
 const IGETS=[['c','Monsters (carve, break, capture)',o=>o.c&&o.c.length],['gather','Gathering spots',o=>gspot(o,/^gather/i)],['mine','Mining spots',o=>gspot(o,/^min/i)],['bugs','Bug spots',o=>gspot(o,/^bug/i)],['fishing','Fishing',o=>gspot(o,/^fish/i)],
-  ['sh','Shop',o=>(o.sh&&o.sh.length)||o.b>0],['cf','Combination',o=>o.cf&&o.cf.length],['q','Quest rewards',o=>o.q&&o.q.length],['t','Veggie Elder trades',o=>o.t&&o.t.length]].filter(([,,f])=>items.some(f));
+  ['sh','Shop',o=>(o.sh&&o.sh.length)||o.b>0],['cf','Combination',o=>o.cf&&o.cf.length],['q','Quest rewards',o=>o.q&&o.q.length],['t','Veggie Elder trades',o=>o.t&&o.t.length],['farm','Moga Farm',o=>FARM_GROW.has(items.indexOf(o))]].filter(([,,f])=>items.some(f));
 const IRARS=['all',...[...new Set(items.map(x=>x.r))].sort((a,b)=>a-b).map(String)];
 /* Wiki combinations: the in-game Combination List (data "combos": [number, [ingredients], result, base %, [[amount, chance]], flag a/b/t]) */
 const COMBOS=D.combos||[];
@@ -724,7 +741,7 @@ function sanitizeState(){
   if(S.tab==='compare')S.tab='search';
   if(!['sets','bags','search'].includes(S.tab))S.tab='sets';
   S.mode=HAS_WIKI&&S.mode==='wiki'?'wiki':'builder';
-  {const w=isObj(S.wiki)?S.wiki:{};S.wiki={tab:['monsters','items',...(COMBOS.length?['combos']:[]),...(KITCHEN||CANTEEN?['food']:[]),...(SKILL_INFO?['skills']:[]),...(FLEET.length?['fleet']:[]),...(ARENA.length?['arena']:[])].includes(w.tab)?w.tab:'monsters',q:typeof w.q==='string'?w.q.slice(0,60):'',type:MTYPES.includes(w.type)?w.type:'all',size:['large','small','all'].includes(w.size)?w.size:'large',rank:['all','LR','HR','G'].includes(w.rank)?w.rank:'all',iq:typeof w.iq==='string'?w.iq.slice(0,60):'',ir:IRARS.includes(w.ir)?w.ir:'all',ikind:IKINDS.some(x=>x[0]===w.ikind)?w.ikind:'all',iget:IGETS.some(x=>x[0]===w.iget)?w.iget:'all',isort:ISORTS.some(x=>x[0]===w.isort)?w.isort:'name',cq:typeof w.cq==='string'?w.cq.slice(0,60):'',ccat:['all','b','t','a'].includes(w.ccat)?w.ccat:'all',cbooks:int(w.cbooks,0,Math.max(0,COMBO_BONUS.length-1),0),cskill:COMBO_SKILL.some(x=>x[0]===+w.cskill)?+w.cskill:0,cbomber:!!w.cbomber,ctrap:!!w.ctrap,csort:['list','name','rate'].includes(w.csort)?w.csort:'list',kview:['meals','fskills','odds','ingr'].includes(w.kview)?w.kview:'meals',kchefs:int(w.kchefs,1,KITCHEN?KITCHEN.tiers.length:1,1),ka:int(w.ka,-1,15,-1),kb:int(w.kb,-1,15,-1),kstat:KSTATS.includes(w.kstat)?w.kstat:'all',kq:typeof w.kq==='string'?w.kq.slice(0,60):'',sq:typeof w.sq==='string'?w.sq.slice(0,60):'',ssort:w.ssort==='name'?'name':'game',ka2:typeof w.ka2==='string'?w.ka2.slice(0,30):'',kb2:typeof w.kb2==='string'?w.kb2.slice(0,30):'',kexp:Array.isArray(w.kexp)?w.kexp.filter(x=>typeof x==='string').slice(0,8):[],khow:w.khow!==false,kst:int(w.kst,0,3,0),kq2:typeof w.kq2==='string'?w.kq2.slice(0,60):'',mq:typeof w.mq==='string'?w.mq.slice(0,60):'',mtime:['all','Day','Night'].includes(w.mtime)?w.mtime:'all',fq:typeof w.fq==='string'?w.fq.slice(0,60):'',ftype:typeof w.ftype==='string'?w.ftype.slice(0,20):'all',frank:['all','LR','HR','G'].includes(w.frank)?w.frank:'all'};}
+  {const w=isObj(S.wiki)?S.wiki:{};S.wiki={tab:['monsters','items',...(COMBOS.length?['combos']:[]),...(KITCHEN||CANTEEN?['food']:[]),...(SKILL_INFO?['skills']:[]),...(FLEET.length?['fleet']:[]),...(ARENA.length?['arena']:[]),...(FARM?['farm']:[])].includes(w.tab)?w.tab:'monsters',q:typeof w.q==='string'?w.q.slice(0,60):'',type:MTYPES.includes(w.type)?w.type:'all',size:['large','small','all'].includes(w.size)?w.size:'large',rank:['all','LR','HR','G'].includes(w.rank)?w.rank:'all',iq:typeof w.iq==='string'?w.iq.slice(0,60):'',ir:IRARS.includes(w.ir)?w.ir:'all',ikind:IKINDS.some(x=>x[0]===w.ikind)?w.ikind:'all',iget:IGETS.some(x=>x[0]===w.iget)?w.iget:'all',isort:ISORTS.some(x=>x[0]===w.isort)?w.isort:'name',cq:typeof w.cq==='string'?w.cq.slice(0,60):'',ccat:['all','b','t','a'].includes(w.ccat)?w.ccat:'all',cbooks:int(w.cbooks,0,Math.max(0,COMBO_BONUS.length-1),0),cskill:COMBO_SKILL.some(x=>x[0]===+w.cskill)?+w.cskill:0,cbomber:!!w.cbomber,ctrap:!!w.ctrap,csort:['list','name','rate'].includes(w.csort)?w.csort:'list',kview:['meals','fskills','odds','ingr'].includes(w.kview)?w.kview:'meals',kchefs:int(w.kchefs,1,KITCHEN?KITCHEN.tiers.length:1,1),ka:int(w.ka,-1,15,-1),kb:int(w.kb,-1,15,-1),kstat:KSTATS.includes(w.kstat)?w.kstat:'all',kq:typeof w.kq==='string'?w.kq.slice(0,60):'',sq:typeof w.sq==='string'?w.sq.slice(0,60):'',ssort:w.ssort==='name'?'name':'game',ka2:typeof w.ka2==='string'?w.ka2.slice(0,30):'',kb2:typeof w.kb2==='string'?w.kb2.slice(0,30):'',ffac:Number.isInteger(w.ffac)&&w.ffac>=-1&&w.ffac<4?w.ffac:-1,fhow:w.fhow!==false,kexp:Array.isArray(w.kexp)?w.kexp.filter(x=>typeof x==='string').slice(0,8):[],khow:w.khow!==false,kst:int(w.kst,0,3,0),kq2:typeof w.kq2==='string'?w.kq2.slice(0,60):'',mq:typeof w.mq==='string'?w.mq.slice(0,60):'',mtime:['all','Day','Night'].includes(w.mtime)?w.mtime:'all',fq:typeof w.fq==='string'?w.fq.slice(0,60):'',ftype:typeof w.ftype==='string'?w.ftype.slice(0,20):'all',frank:['all','LR','HR','G'].includes(w.frank)?w.frank:'all'};}
   const sr=isObj(S.search)?S.search:{};
   S.search={type:['all','w','a','d','i'].includes(sr.type)?sr.type:'all',wc:sr.wc==='Dual Swords'?'Dual Blades':WCLASSES.includes(sr.wc)?sr.wc:'all',ac:['all',...CATS].includes(sr.ac)?sr.ac:'all',q:typeof sr.q==='string'?sr.q.slice(0,60):'',skill:typeof sr.skill==='string'&&skills[sr.skill]?sr.skill:'',skill2:typeof sr.skill2==='string'&&skills[sr.skill2]?sr.skill2:'',slots:['all','0','1','2','3'].includes(sr.slots)?sr.slots:'all',el:typeof sr.el==='string'&&WELEMS.includes(sr.el)?sr.el:'all',elm:Array.isArray(sr.elm)?[...new Set(sr.elm.filter(v=>WELEMS.includes(v)&&v!=='all'))].slice(0,8):[],collapsed:isObj(sr.collapsed)?sr.collapsed:{},fOpen:!!sr.fOpen,ammo:SHOT_TYPES.some(x=>x[0]===sr.ammo)?sr.ammo:'',ammoLv:['all','1','2','3'].includes(sr.ammoLv)?sr.ammoLv:'all',ammoSkill:!!sr.ammoSkill,hc:['all','Blademaster','Gunner'].includes(sr.hc)?sr.hc:'all',rk:typeof sr.rk==='string'&&(sr.rk==='all'||armor.some(a=>a.rk===sr.rk))?sr.rk:'all',sort:RES_SORTS.some(x=>x[0]===sr.sort)?sr.sort:'default'};
   if(!isObj(S.target))S.target=null;
@@ -1565,7 +1582,7 @@ function renderInner(){
   $('#mode').hidden=!HAS_WIKI;
   document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode)));
   $('#btabs').hidden=wiki;$('#wtabs').hidden=!wiki;
-  document.querySelectorAll('#wtabs button').forEach(b=>{b.setAttribute('aria-current',String(b.dataset.wtab===S.wiki.tab));if(b.dataset.wtab==='combos')b.hidden=!COMBOS.length;if(b.dataset.wtab==='food')b.hidden=!(KITCHEN||CANTEEN);if(b.dataset.wtab==='moga')b.hidden=!MOGA.length;if(b.dataset.wtab==='fleet')b.hidden=!FLEET.length;if(b.dataset.wtab==='arena')b.hidden=!ARENA.length;if(b.dataset.wtab==='skills')b.hidden=!SKILL_INFO;});
+  document.querySelectorAll('#wtabs button').forEach(b=>{b.setAttribute('aria-current',String(b.dataset.wtab===S.wiki.tab));if(b.dataset.wtab==='combos')b.hidden=!COMBOS.length;if(b.dataset.wtab==='food')b.hidden=!(KITCHEN||CANTEEN);if(b.dataset.wtab==='moga')b.hidden=!MOGA.length;if(b.dataset.wtab==='fleet')b.hidden=!FLEET.length;if(b.dataset.wtab==='arena')b.hidden=!ARENA.length;if(b.dataset.wtab==='farm')b.hidden=!FARM;if(b.dataset.wtab==='skills')b.hidden=!SKILL_INFO;});
   document.body.classList.toggle('wiki',wiki);
   document.querySelectorAll('#btabs button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===S.tab)));
   document.body.classList.toggle('dock-left',!wiki&&S.tab==='search');
@@ -1679,6 +1696,8 @@ function itemView(v){
   if(o.cf){src.push(`<div class="src how">${howH('Combine')}<div class="lines" style="padding:0">`+o.cf.map(([ing,q,p])=>`<div class="line"><span class="chips">${ing.map(x=>`<button type="button" class="chip" data-act="item" data-i="${x}">${idot(x)}${esc(items[x].n)}</button>`).join('<span class="muted">+</span>')}</span><span class="pct">= ${esc(q)} · ${p}%</span></div>`).join('')+'</div></div>');}
   if(o.sh){src.push(`<div class="src how">${howH('Buy')}<div class="lines" style="padding:0">`+o.sh.map(([vil,shop,pr])=>`<div class="line"><span>${esc(vil)} · ${esc(shop)}</span><span class="pct">${fmt(pr)}z</span></div>`).join('')+'</div></div>');}
   if(o.t){src.push(`<div class="src how">${howH('Trade with the Veggie Elder')}<div class="lines" style="padding:0">`+o.t.map(([loc,idx])=>`<div class="line" style="grid-template-columns:1fr"><span class="small muted">${esc(loc)}: trade one of these</span><span class="chips">${[...new Set(idx)].map(x=>`<button type="button" class="chip" data-act="item" data-i="${x}">${idot(x)}${esc(items[x].n)}</button>`).join('')}</span></div>`).join('')+'</div></div>');}
+  if(FARM){const g=FARM_GROW.get(i);if(g){const [fi,c]=g,f=FARM.fac[fi];src.push(`<div class="src how">${howH('Grow at the Moga Farm')}<div class="lines" style="padding:0"><div class="line"><span>${esc(f.n)}${c[2]!=null?` · also gives <button type="button" class="ilink" data-act="item" data-i="${c[2]}">${esc(items[c[2]].n)}</button>`:''}</span><span class="pct">${c[1]} pts / cycle</span></div></div></div>`);}
+    const fz=FARM.fert[i];if(fz){const where=FARM.fac.filter(f=>f.fert.includes(i)).map(f=>f.n);src.push(`<div class="src how">${howH('Farm fertilizer')}<p style="margin:0" class="small">For the ${esc(where.join(', '))}: ${esc(fz[0])}. Get it from: ${esc(fz[1])}.</p></div>`);}}
   if(o.sp) src.push(`<div class="src how">${howH('Special condition')}<p style="margin:0">${esc(o.sp)}</p></div>`);
   if(o.su) src.push(`<div class="src how">${howH('Supply box')}<p style="margin:0">Comes in the supply box of some quests.</p></div>`);
   if(!src.length) src.push(`<p class="muted">The source lists no way to get this item. See its entry: <a href="${pageUrl('i',i)}" target="_blank" rel="noopener">${esc(o.n)} on ${esc(WIKI)}</a>.</p>`);
@@ -1765,7 +1784,7 @@ function mCard(i){const m=MONSTERS[i],W=mWeak(m);
   return `<button type="button" class="mcard" data-act="open-m" data-i="${i}"><span class="micon">${m.ic?`<img src="${m.ic}" alt="">`:''}</span><span class="t"><b>${esc(m.n)}</b><span class="small muted">${esc(m.t)}${m.sm?' · small monster':''}</span>${m.sm?'':`<span class="mweak">${W.top.length?`<span class="small muted">Weak to</span>${W.top.map(weakTag).join('')}`:'<span class="small muted">No standout weakness</span>'}</span>`}</span></button>`;}
 const mCardsHTML=list=>{if(!list.length)return '<p class="muted">No monster matches these filters.</p>';let last=null;
   return list.map(i=>{const ri=mProg(MONSTERS[i],S.wiki.rank)[0],h=ri!==last?`<h3 class="mgroup">${ri<9?esc(RANK[MRKS[ri]]||MRKS[ri]):'Other'}</h3>`:'';last=ri;return h+mCard(i);}).join('');};
-function renderWiki(){if(S.wiki.tab==='items')return renderItemsWiki();if(S.wiki.tab==='combos'&&COMBOS.length)return renderCombos();if(S.wiki.tab==='food'&&KITCHEN)return renderFood();if(S.wiki.tab==='food'&&CANTEEN)return renderCanteen();if(S.wiki.tab==='moga'&&MOGA.length)return renderMoga();if(S.wiki.tab==='fleet'&&FLEET.length)return renderFleet();if(S.wiki.tab==='arena'&&ARENA.length)return renderArena();if(S.wiki.tab==='skills'&&SKILL_INFO)return renderSkillsWiki();const w=S.wiki,list=monsterList();
+function renderWiki(){if(S.wiki.tab==='items')return renderItemsWiki();if(S.wiki.tab==='combos'&&COMBOS.length)return renderCombos();if(S.wiki.tab==='food'&&KITCHEN)return renderFood();if(S.wiki.tab==='food'&&CANTEEN)return renderCanteen();if(S.wiki.tab==='moga'&&MOGA.length)return renderMoga();if(S.wiki.tab==='fleet'&&FLEET.length)return renderFleet();if(S.wiki.tab==='arena'&&ARENA.length)return renderArena();if(S.wiki.tab==='farm'&&FARM)return renderFarm();if(S.wiki.tab==='skills'&&SKILL_INFO)return renderSkillsWiki();const w=S.wiki,list=monsterList();
   const opt=(k,vals,lab)=>`<label class="small muted wsel">${lab} <select data-act="wset" data-k="${k}">${vals.map(([v,t])=>`<option value="${esc(v)}"${w[k]===v?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
   return `<section class="stack">
     <div class="row"><h2>Monsters</h2><span class="small muted" id="mcount">${list.length} of ${MONSTERS.length}</span></div>
@@ -2039,6 +2058,29 @@ function renderFleet(){const w=S.wiki,q=norm(w.fq).trim(),types=[...new Set(FLEE
   </section>`;}
 /* ---- Wiki: arena quests (MH3U) ---- */
 const arChip=([it,p,a],showPct)=>items[it]?`<button type="button" class="chip" data-act="item" data-i="${it}">${idot(it)}${esc(items[it].n)}${a>1?` <span class="q">×${a}</span>`:''}${showPct||p>=100?` <span class="pct">${p}%</span>`:''}</button>`:'';
+const ichip=(i,q)=>items[i]?`<button type="button" class="chip" data-act="item" data-i="${i}">${idot(i)}${esc(items[i].n)}${q>1?` <span class="q">×${q}</span>`:''}</button>`:'';
+function farmUnlock(u){return Array.isArray(u)?`Clear Village ${'★'.repeat(u[0])} “${esc(u[1])}”`:esc(u);}
+function renderFarm(){const F=FARM,w=S.wiki,sel=w.ffac;
+  const facs=F.fac.map((f,fi)=>[f,fi]).filter(([,fi])=>sel<0||fi===sel);
+  return `<section class="stack">
+    <div class="row"><h2>Moga Farm</h2><span class="small muted">${F.fac.reduce((n,f)=>n+f.crops.length,0)} things to grow in ${F.fac.length} facilities</span></div>
+    <details class="panel khow" data-keep="fhow"${w.fhow?' open':''}><summary><b>How the farm works</b></summary>
+      <ul class="small">
+        <li>Talk to the Head Farmer, pick a facility, the item to grow and how many cycles. You need at least one of that item in your item box.</li>
+        <li>Each cycle costs Resource Points (earned in Moga Woods or by turning items into points) and gives one harvest; one cycle passes with each quest or day change.</li>
+        <li>A facility's level sets how many cycles you can order at once: ${F.cycles.map((c,k)=>`Lv${k+1} ${c}`).join(', ')}. More cycles at once give the same total harvest, but use only one fertilizer.</li>
+        <li>Fertilizer raises every harvest of that order. Some crops also leave a by-product (Huskberry, Worm, Insect Husk).</li>
+        <li>Felynes do the work, faster with more of them: ${F.felynes.map((t,k)=>`${k+1} — ${esc(t)}`).join('; ')}.</li>
+        <li>New levels are built through Village requests: pay the points and materials once the quest is cleared.</li>
+      </ul></details>
+    <div class="row"><span class="seg text" role="group" aria-label="Facility"><button type="button" data-act="kset" data-k="ffac" data-v="-1" aria-pressed="${sel<0}">All</button>${F.fac.map((f,fi)=>`<button type="button" data-act="kset" data-k="ffac" data-v="${fi}" aria-pressed="${sel===fi}">${idot(f.ic)}${esc(f.n)}</button>`).join('')}</span></div>
+    ${facs.map(([f])=>`<div class="panel pad stack farmfac"><div class="row"><span class="farmic">${itemIcon(f.ic,'lg')||''}</span><h3 style="margin:0">${esc(f.n)}</h3></div>
+      <div class="tscroll"><table class="grid"><thead><tr><th>Level</th><th class="n">Cycles</th><th class="n">Points</th><th>Materials</th><th>How to unlock</th></tr></thead><tbody>${f.lv.map((l,k)=>`<tr><th scope="row"><b>Lv${k+1}</b></th><td class="n">${F.cycles[k]}</td><td class="n">${l.pts!=null?fmt(l.pts)+' pts':'—'}</td><td><span class="chips">${l.mats.map(([i,q])=>ichip(i,q)).join('')||'<span class="muted small">none</span>'}</span></td><td class="small">${farmUnlock(l.unlock)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="tscroll"><table class="grid"><thead><tr><th>Grows</th><th class="n">Points per cycle</th><th class="n">10 cycles</th><th>By-product</th></tr></thead><tbody>${f.crops.map(([i,p,by,sure])=>`<tr><td>${ichip(i)}</td><td class="n">${p}</td><td class="n">${fmt(p*10)}</td><td>${by!=null?ichip(by)+(sure?'':' <span class="small muted" title="Only one of the two sources lists this by-product">(not confirmed)</span>'):'<span class="muted small">—</span>'}</td></tr>`).join('')}</tbody></table></div>
+      <div><b class="small">Fertilizers</b><div class="lines" style="padding:0">${f.fert.map(i=>{const x=F.fert[i]||['',''];return `<div class="line"><span>${ichip(i)}</span><span class="small muted">${esc(x[0])} · ${esc(x[1])}</span></div>`;}).join('')}</div></div>
+    </div>`).join('')}
+    <p class="small muted">Farm data from the <a href="https://w.atwiki.jp/mh3g/pages/123.html" target="_blank" rel="noopener">MH3G@Wiki</a>, checked against the <a href="https://monsterhunter.fandom.com/wiki/MH3U:_Moga_Farm" target="_blank" rel="noopener">Monster Hunter Wiki (Fandom)</a>.</p>
+  </section>`;}
 function renderArena(){
   return `<section class="stack">
     <div class="row"><h2>Arena</h2><span class="small muted">${ARENA.length} arena quests</span></div>
@@ -2173,10 +2215,10 @@ function onClick(t,act,d){
   switch(act){
     case 'tab':S.tab=d.tab;save();render();window.scrollTo(0,0);break;
     case 'mode':S.mode=d.mode==='wiki'&&HAS_WIKI?'wiki':'builder';closeDrawer();save();render();window.scrollTo(0,0);break;
-    case 'wtab':S.wiki.tab=['items','combos','food','skills','fleet','arena'].includes(d.wtab)?d.wtab:'monsters';itemLimit=240;save();render();window.scrollTo(0,0);break;
+    case 'wtab':S.wiki.tab=['items','combos','food','skills','fleet','arena','farm'].includes(d.wtab)?d.wtab:'monsters';itemLimit=240;save();render();window.scrollTo(0,0);break;
     case 'imore':itemLimit+=240;renderICards();break;
     case 'cset':S.wiki[d.k]=d.k==='cbooks'?+d.v:d.v;save();render();break;
-    case 'kset':if(d.k==='kchefs'){S.wiki.kchefs=+d.v;S.wiki.ka=-1;S.wiki.kb=-1;}else S.wiki[d.k]=d.k==='kst'?+d.v:d.v;save();render();break;
+    case 'kset':if(d.k==='kchefs'){S.wiki.kchefs=+d.v;S.wiki.ka=-1;S.wiki.kb=-1;}else S.wiki[d.k]=d.k==='kst'||d.k==='ffac'?+d.v:d.v;save();render();break;
     case 'king':{const g=+d.g,w=S.wiki;if(w.ka===g&&w.kb<0)w.ka=-1;else if(w.ka<0||w.kb>=0){w.ka=g;w.kb=-1;}else w.kb=g;save();render();break;}
     case 'kclear':S.wiki.ka=-1;S.wiki.kb=-1;save();render();break;
     case 'ctpick':S.wiki.ka2=d.n;S.wiki.kb2='';save();render();break;
@@ -2361,7 +2403,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length)closeDrawer();});
 document.addEventListener('toggle',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.keep)return;const k=t.dataset.keep;
-  if(k==='khow')S.wiki.khow=t.open;else if(k==='kexp'){const v=t.dataset.v,L=S.wiki.kexp.filter(x=>x!==v);if(t.open)L.push(v);S.wiki.kexp=L.slice(-8);}save();},true);
+  if(k==='khow')S.wiki.khow=t.open;else if(k==='fhow')S.wiki.fhow=t.open;else if(k==='kexp'){const v=t.dataset.v,L=S.wiki.kexp.filter(x=>x!==v);if(t.open)L.push(v);S.wiki.kexp=L.slice(-8);}save();},true);
 try{importShared();}catch(e){}
 render();
 if(DROPPED){save();const n=document.createElement('div');n.className='note';n.style.cssText='position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;max-width:min(560px,calc(100% - 32px));box-shadow:var(--shadow)';

@@ -315,6 +315,21 @@ def link_breaks(monsters, game):
         if unmatched:
             print('no hitzone row for', m['n'], unmatched)
 link_breaks(data['monsters'], 'mh3u')
+# ---- Moga Farm (mh3u_farm.json, next to this script): item names become item indexes
+FARM = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mh3u_farm.json'), encoding='utf-8'))
+INAME = {it['n']: k for k, it in enumerate(data['items'])}
+def iref(n):
+    if n not in INAME:
+        raise SystemExit('farm: unknown item %r' % n)
+    return INAME[n]
+data['farm'] = {
+    'cycles': FARM['cycles'], 'felynes': FARM['felynes'],
+    'fac': [{'n': f['n'], 'ic': iref(f['ic']),
+             'lv': [{'pts': l['pts'], 'mats': [[iref(m), q] for m, q in l['mats']], 'unlock': l['unlock']} for l in f['levels']],
+             'crops': [[iref(c[0]), c[1], iref(c[2]) if c[2] else None, c[3]] for c in f['crops']],
+             'fert': [iref(x) for x in f['fert']]} for f in FARM['facilities']],
+    'fert': {str(iref(k)): v for k, v in FARM['fertilizers'].items()}}
+print('farm:', ', '.join('%s %d crops' % (f['n'], len(f['crops'])) for f in data['farm']['fac']))
 # ---- status effectiveness ratings (stars) from mh3u_monster_status.json, next to this script
 STF = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mh3u_monster_status.json'), encoding='utf-8'))
 ST, STN = STF['monsters'], STF.get('numbers', {})

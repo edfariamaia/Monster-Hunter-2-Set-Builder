@@ -1,0 +1,52 @@
+{
+ "_source": "Moga Farm (MH3U). Facility levels, unlock quests, Felynes and fertilizer effects from the MH3G@Wiki farm page (w.atwiki.jp/mh3g/pages/123.html, the Japanese release of MH3U), translated and matched to this site's item and quest names. Checked against the Monster Hunter Fandom page MH3U: Moga Farm (CC BY-SA): the crops and points agree; where only one of the two lists a by-product, it is marked unsure (false). Unlock quests: [stars, quest name]. Crops: [item, resource points per cycle, by-product, by-product listed by both sources].",
+ "cycles": [3, 5, 10],
+ "felynes": ["From the start", "Clear 15 different Village quests", "Clear 25 different Village quests"],
+ "facilities": [
+  {"n": "Fields", "ic": "Herb",
+   "levels": [
+    {"pts": null, "mats": [], "unlock": "From the start"},
+    {"pts": 300, "mats": [["Dung", 2], ["Super-sized Dung", 1]], "unlock": [2, "Pain in the Plains"]},
+    {"pts": 500, "mats": [["Fertile Mud", 2], ["Super-sized Dung", 2], ["Catalyst", 2]], "unlock": [4, "Trial of the Sea Dragon"]}],
+   "crops": [["Herb", 5, null, true], ["Antidote Herb", 5, null, true], ["Needleberry", 5, "Huskberry", true],
+    ["Sap Plant", 10, null, true], ["Paintberry", 10, "Huskberry", true], ["Sleep Herb", 10, null, true], ["Airweed", 10, "Huskberry", false], ["Ivy", 10, null, true],
+    ["Fire Herb", 20, "Huskberry", true], ["Hot Pepper", 20, "Huskberry", false], ["Cactus Flower", 20, "Huskberry", true], ["Scatternut", 20, "Huskberry", true],
+    ["Bomberry", 20, "Huskberry", false], ["Nulberry", 20, "Huskberry", false],
+    ["Adamant Seed", 60, null, true], ["Might Seed", 80, null, true], ["Dragonfell Berry", 100, "Huskberry", false]],
+   "fert": ["Dung", "Super-sized Dung", "Fertile Mud", "Saturnian Trap"]},
+  {"n": "Shroom Box", "ic": "Blue Mushroom",
+   "levels": [
+    {"pts": null, "mats": [], "unlock": "From the start"},
+    {"pts": 80, "mats": [], "unlock": [1, "Guts: It's What's for Dinner"]},
+    {"pts": 500, "mats": [["Monster Fluid", 1], ["Shroom Germ+", 3], ["Big Fin", 1]], "unlock": [4, "Accident Investigation"]}],
+   "crops": [["Blue Mushroom", 5, "Worm", true], ["Toadstool", 10, null, true], ["Parashroom", 20, "Worm", true], ["Nitroshroom", 20, "Worm", true],
+    ["Exciteshroom", 30, null, true], ["Dragon Toadstool", 300, "Worm", false]],
+   "fert": ["Shroom Germ", "Shroom Germ+", "Saturnian Trap"]},
+  {"n": "Insect Box", "ic": "Flashbug",
+   "levels": [
+    {"pts": 150, "mats": [["Monster Fluid", 1]], "unlock": [2, "No Love for Ludroth!"]},
+    {"pts": 400, "mats": [["Funky Pheromones", 4], ["Carpenterbug", 3]], "unlock": [3, "Save Our Boat"]},
+    {"pts": 500, "mats": [["BugMaker! Pro", 4], ["Killer Beetle", 3]], "unlock": [5, "Fell the Lagiacrus!"]}],
+   "crops": [["Bughopper", 10, null, true], ["Yambug", 10, null, true], ["Bitterbug", 20, null, true], ["Snakebee Larva", 20, null, true],
+    ["Flashbug", 80, "Insect Husk", true], ["Godbug", 100, "Insect Husk", false], ["Thunderbug", 300, "Insect Husk", false]],
+   "fert": ["Funky Pheromones", "BugMaker! Pro", "Saturnian Trap"]},
+  {"n": "Bee Hive", "ic": "Honey",
+   "levels": [
+    {"pts": 300, "mats": [["Cactus Flower", 2], ["Earth Crystal", 2]], "unlock": [3, "Shakalaka Savior"]},
+    {"pts": 400, "mats": [["Dash Extract", 1], ["Cactus Flower", 2], ["Bizzy Bees", 2]], "unlock": [4, "Accident Investigation"]},
+    {"pts": 500, "mats": [["Pale Extract", 1], ["Cactus Flower", 4], ["Bizzy Bees", 2]], "unlock": [5, "The Volcano's Fury"]}],
+   "crops": [["Honey", 40, "Insect Husk", true]],
+   "fert": ["Bizzy Bees", "Saturnian Trap"]}
+ ],
+ "fertilizers": {
+  "Dung": ["+2 to 3 per harvest", "Gathering, the Port trader, Moga Woods (Aptonoth)"],
+  "Super-sized Dung": ["+3 to 4 per harvest", "Moga Woods (giant Aptonoth)"],
+  "Fertile Mud": ["+3 to 4 per harvest", "Barroth (carves, drops)"],
+  "Shroom Germ": ["more per harvest (amount not known)", "Moga Woods (Kelbi, Altaroth)"],
+  "Shroom Germ+": ["more per harvest (amount not known)", "Argosy trades"],
+  "Funky Pheromones": ["more per harvest (amount not known)", "Moga Woods (Kelbi, Bnahabra)"],
+  "BugMaker! Pro": ["more per harvest (amount not known)", "Argosy trades"],
+  "Bizzy Bees": ["+2 to 4 per harvest", "Argosy trades"],
+  "Saturnian Trap": ["no extra harvest; works in every facility and rarely brings a rare specialty item", "Argosy trades"]
+ }
+}
