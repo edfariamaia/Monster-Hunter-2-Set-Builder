@@ -180,7 +180,7 @@ body>header:not(.top) .wrap::after{content:none!important}
         RINGH=url(ring_v(12, 'drip')), CRUMH=url(crumple_corner(14, 'br')),
         ST_TITLE=ink('.mfacts .dtitle::after', 'APPROVED', 'right:6px;top:66px', rot=-11, size='.66rem', color='#9a1e17', shape='round'),
         QS_G1=img_stamp('a.game:nth-child(1)::after', 'var(--ro)', 74, 74, 'right:26px;bottom:22px', 16, .88),
-        QS_G3=img_stamp('a.game:nth-child(3)::after', url(mh_stamp('band', 'QUEST', 'CLEAR', 77)), 124, 76, 'right:26px;top:22px', -8),
+        QS_G3=img_stamp('a.game:nth-child(3)::after', 'var(--ro)', 62, 62, 'right:30px;bottom:58px', -22, .88),
         COMPLETE_G2=ink('a.game:nth-child(2)::after', 'COMPLETE', 'right:22px;top:34px', rot=13, size='.74rem', color='#2f5a2a'),
         WORN=url(worn_mask()), SEALMARK=url(emblem_svg('#ffd9c4', .55, 120)))
     css = theme_e2()
