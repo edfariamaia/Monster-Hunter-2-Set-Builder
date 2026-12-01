@@ -125,19 +125,26 @@ CLASS = {'Great Sword': ('Great Sword', 'greatsword', 4.8), 'Long Sword': ('Long
          'Switch Axe': ('Switch Axe', 'switchaxe', 5.4), 'Light Bowgun': ('Light Bowgun', 'lightbowgun', 1.3),
          'Heavy Bowgun': ('Heavy Bowgun', 'heavybowgun', 1.5), 'Bow': ('Bow', 'bow', 1.2)}
 ORDER = list(CLASS)
-EL = {'FI': 'Fire', 'WA': 'Water', 'TH': 'Thunder', 'IC': 'Ice', 'DR': 'Dragon', 'PA': 'Paralysis', 'PO': 'Poison', 'SL': 'Sleep', 'BL': 'Blast'}
+# the source writes Slime (Blast in later games) as SLM and Sleep as SLP; MH3U's English name is Slime
+EL = {'FI': 'Fire', 'WA': 'Water', 'TH': 'Thunder', 'IC': 'Ice', 'DR': 'Dragon', 'PA': 'Paralysis', 'PO': 'Poison', 'SLP': 'Sleep', 'SLM': 'Slime'}
 NOTE = {'W': 'white', 'R': 'red', 'B': 'blue', 'G': 'green', 'Y': 'yellow', 'P': 'purple', 'C': 'cyan', 'O': 'orange'}
 AMMO = {'Normal': 'normal', 'Pierce': 'pierce', 'Pellet': 'pellet', 'Crag': 'crag', 'Clust': 'clust', 'Flaming': 'flame',
         'Water': 'water', 'Thunder': 'thunder', 'Freeze': 'freeze', 'Dragon': 'dragon', 'Poison': 'poison', 'Para': 'para',
         'Sleep': 'sleep', 'Recov': 'recover', 'Paint': 'paint', 'Tranq': 'tranq', 'Demon': 'demon', 'Armor': 'armor',
-        'Slicing': 'slicing', 'Exhaust': 'exhaust', 'Slime': 'slime', 'Wyvern': 'wyvern'}
+        'Slicing': 'slicing', 'Exhaust': 'exhaust', 'Slime': 'slime', 'Sub': 'sub',
+        'WyvernFire': 'dragon'}   # the source's "WyvernFire" is Dragon S (checked against Kiranico and Fandom)
 COAT = {'Power': 'power', 'C.Range': 'close range', 'Poison': 'poison', 'Para': 'para', 'Sleep': 'sleep', 'Exhaust': 'exhaust', 'Slime': 'slime', 'Paint': 'paint'}
 
-def element(code):
-    if not code:
-        return None
-    m = re.match(r'([A-Z]{2})(\d+)', code)
-    return (EL.get(m.group(1), m.group(1)), int(m.group(2))) if m else None
+def elements(code):
+    """'FI140, IC250' -> [('Fire', 140), ('Ice', 250)]; unknown codes stop the build"""
+    out = []
+    for part in (code or '').split(','):
+        m = re.match(r'([A-Z]{2,3})(\d+)$', part.strip())
+        if part.strip():
+            if not m or m.group(1) not in EL:
+                raise SystemExit('unknown element code %r' % code)
+            out.append((EL[m.group(1)], int(m.group(2))))
+    return out
 def sharp(s):
     if not s:
         return None
@@ -159,12 +166,14 @@ for r in W:
     s = {'atk': r['attack'], 'dmg': round((r['attack'] or 0) / mult), 'sl': r['num_slots'] or 0, 'aff': r['affinity'] or 0}
     if r['defense']:
         s['def'] = r['defense']
-    e = element(r['elemental_attack'])
+    e = elements(r['elemental_attack'])
     if e:
-        s['el'], s['ev'] = e
-    aw = element(r['awakened_elemental_attack'])
+        s['el'], s['ev'] = e[0]
+    if len(e) > 1:
+        s['el2'], s['ev2'] = e[1]                         # dual-element Dual Blades
+    aw = elements(r['awakened_elemental_attack'])
     if aw and not e:
-        s['el'], s['ev'], s['awk'] = aw[0], aw[1], 1      # only with the Awaken skill
+        s['el'], s['ev'], s['awk'] = aw[0][0], aw[0][1], 1      # only with the Awaken skill
     sh = sharp(r['sharpness'])
     if sh:
         s['sh'] = sh
@@ -185,7 +194,9 @@ for r in W:
             m = re.match(r'([A-Za-z]+?)(\d?)\s+(\d+)', tok.strip())
             if not m:
                 continue
-            key = AMMO.get(m.group(1), m.group(1).lower()); lv = int(m.group(2) or 1)
+            if m.group(1) not in AMMO:
+                raise SystemExit('unknown ammo %r' % tok)
+            key = AMMO[m.group(1)]; lv = int(m.group(2) or 1)
             arr = am.setdefault(key, [])
             while len(arr) < lv:
                 arr.append('-')
@@ -237,7 +248,7 @@ for r in A:
     o = {'c': c, 'n': r['name'], 'j': '', 'r': r['rarity'] or 1, 'p': r['buy'] or 0,
          'f': mats(comp.get('Create')), 'lv': None, 'ul': None,
          'sex': r['gender'] if r['gender'] in ('Male', 'Female') else None,
-         'hc': ht if ht in ('Blademaster', 'Gunner') else None, 'from': None,
+         'hc': {'Blade': 'Blademaster', 'Blademaster': 'Blademaster', 'Gunner': 'Gunner'}.get(ht), 'from': None,   # the database writes 'Blade'
          'def': [r['defense'] or 0], 'dmax': r['max_defense'], 'sl': [r['num_slots'] or 0],
          'res': [r['fire_res'] or 0, r['water_res'] or 0, r['thunder_res'] or 0, r['ice_res'] or 0, r['dragon_res'] or 0],
          'sk': SKP.get(r['_id'], []), 'rk': rank_of(r['_id']),
@@ -264,6 +275,40 @@ fix_weapon('Night Owl', atk=260)
 for a in armor:
     if a['n'] == 'Lagiacrus Vest' and a['f']:
         a['f'] = [[i, 1 if items[i]['n'] == 'Lightcrystal' else q] for i, q in a['f']]
+# armor values where Kiranico and Fandom agree against the source, or where the source
+# is the odd one out in its own set and Kiranico matches the rest of the set
+ARMOR_FIX = {
+    'Gobul Helm': {'mat': {'Monster Bone M': 5}}, 'Gobul Cap': {'mat': {'Monster Bone M': 5}},
+    'Lagiacrus Mail': {'mat': {'Lightcrystal': 1}},
+    'Diablos Mail': {'mat': {'Diablos Shell': 3}}, 'Diablos Vest': {'mat': {'Diablos Shell': 3}},
+    'Bnahabra Gloves': {'mat': {'Bnahabra Spine': 2}}, 'Bnahabra Sleeves': {'mat': {'Bnahabra Spine': 2}},
+    'Lagiacrus Faulds': {'mat': {'Isisium': 2}}, 'Lagiacrus Coat': {'mat': {'Isisium': 2}},
+    'Rhenoplos Coil': {'sk': {'Mud/Snow': 3}},
+    'Duramboros Faulds': {'dmax': 102}, 'Diablos Coil': {'dmax': 102}, 'Uragaan Faulds': {'dmax': 102},
+    'Agnaktor Faulds': {'dmax': 102}, 'Helios Coil': {'dmax': 102}, 'Selene Coil': {'dmax': 102},
+    'Uragaan Greaves': {'res': [2, -4, 1, -1, -2]}, 'Uragaan Leggings': {'res': [3, -3, 2, 0, -1]},
+    'Qurupeco Mail S': {'p': 7200}, 'Vangis Vest': {'dmax': 63}, 'Helios Vest X': {'dmax': 65},
+    'Gobul Mail X': {'res': [-3, 4, -5, 0, 1]}, 'Gobul Vest X': {'res': [-2, 5, -4, 1, 2]},
+    'Rhopessa Manus': {'def': 23}, 'Rhopessa Alae X': {'dmax': 63}, 'Miralis Sheath': {'def': 59},
+    'Barroth Vambraces Z': {'res': [-4, 2, -2, 3, 0]}, 'Gigginox Vambraces Z': {'res': [0, -6, 4, 2, -1]},
+    'Gigginox Guards Z': {'res': [1, -5, 5, 3, 0]}, 'Rath Heart Greaves Z': {'res': [4, 0, -2, 0, -5]},
+    'Diablos Leggings U': {'dmax': 63}, 'Artian Leggings X': {'def': 46}, "Hunter's Helm S": {'def': 24},
+}
+for a in armor:
+    if a['n'] == 'Golden Luneoil':   # typo in the source
+        a['n'], a['wu'] = 'Golden Lunecoil', 'armor/waist/golden-lunecoil'
+    fx = ARMOR_FIX.get(a['n'])
+    if not fx:
+        continue
+    for k, v in fx.items():
+        if k == 'mat':
+            a['f'] = [[i, v.get(items[i]['n'], q)] for i, q in a['f']]
+        elif k == 'sk':
+            a['sk'] = [[t, v.get(t, p)] for t, p in a['sk']]
+        elif k == 'def':
+            a['def'] = [v]
+        else:
+            a[k] = v
 data = {'items': items, 'weapons': weapons, 'armor': armor, 'decos': decos, 'skills': skills,
         'meta': {'source': 'https://github.com/dbooga/MonsterHunter3UDatabase', 'extracted': datetime.now(timezone.utc).isoformat()}}
 json.dump(data, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

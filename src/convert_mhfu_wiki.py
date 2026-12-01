@@ -250,6 +250,34 @@ for f in sorted(glob.glob(os.path.join(SRC, 'monsters', '*.json'))):
 
 out.sort(key=lambda o: (o.get('sm', 0), o['n']))
 data['monsters'] = out
+
+# ---- each breakable part's hitzone rows (src/break_hitzones.json lists the ones whose names differ)
+def link_breaks(monsters, game):
+    bh = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'break_hitzones.json'), encoding='utf-8'))[game]
+    key = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
+    for m in monsters:
+        if not m.get('br'):
+            continue
+        rows = []
+        for st in ([h[1] for h in m['hzs']] if m.get('hzs') else [m.get('hz') or []]):
+            for r in st:
+                if r[0] not in rows:
+                    rows.append(r[0])
+        over = bh.get(m['n'], {})
+        for b in m['br']:
+            if b[0] in over:
+                got = over[b[0]]
+                bad = [x for x in got if x not in rows]
+                if bad:
+                    raise SystemExit('%s: break %s points at missing hitzone %s' % (m['n'], b[0], bad))
+            else:
+                k = key(b[0])
+                got = [r for r in rows if key(r) in (k, k.rstrip('s'), k + 's') or r.lower().startswith((b[0].lower() + '-', b[0].lower() + ' ('))]
+            b[5:] = [got]
+        unmatched = [b[0] for b in m['br'] if not b[5]]
+        if unmatched:
+            print('no hitzone row for', m['n'], unmatched)
+link_breaks(data['monsters'], 'mhfu')
 s = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
 open(DATA, 'w', encoding='utf-8').write(s)
 print('%d monsters (%d large), %d with quests, %d with images; icon fell back to the type icon for: %s; %d items with icons (%d icons)'

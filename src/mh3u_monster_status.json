@@ -1,0 +1,413 @@
+{
+ "_source": "Status effectiveness ratings (3 = very effective, 2 = effective, 1 = weak, -1 = no effect) from mhkita.com/mh3u monster pages (their symbols ◎ ○ △ --, which come from a Japanese MH3G wiki).",
+ "monsters": {
+  "Great Jaggi": {
+   "Poison": 3,
+   "Paralysis": 3,
+   "Sleep": 3,
+   "Exhaust": 3,
+   "Slime": 3,
+   "KO": 3
+  },
+  "Great Baggi": {
+   "Poison": 3,
+   "Paralysis": 3,
+   "Sleep": 1,
+   "Exhaust": 3,
+   "Slime": 3,
+   "KO": 3
+  },
+  "Great Wroggi": {
+   "Poison": 1,
+   "Paralysis": 3,
+   "Sleep": 3,
+   "Exhaust": 3,
+   "Slime": 3,
+   "KO": 3
+  },
+  "Qurupeco": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 3,
+   "Slime": 1,
+   "KO": 3
+  },
+  "Crimson Qurupeco": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 3,
+   "Slime": 1,
+   "KO": 3
+  },
+  "Arzuros": {
+   "Poison": 3,
+   "Paralysis": 3,
+   "Sleep": 3,
+   "Exhaust": 3,
+   "Slime": 3,
+   "KO": 3
+  },
+  "Lagombi": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 1,
+   "Exhaust": 1,
+   "Slime": 3,
+   "KO": 3
+  },
+  "Volvidon": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 2,
+   "Slime": 3,
+   "KO": 3
+  },
+  "Rathian": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 3,
+   "Slime": 2,
+   "KO": 2
+  },
+  "Pink Rathian": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 2,
+   "Slime": 2,
+   "KO": 2
+  },
+  "Gold Rathian": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 2,
+   "Slime": 2,
+   "KO": 2
+  },
+  "Rathalos": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 3,
+   "Slime": 2,
+   "KO": 2
+  },
+  "Azure Rathalos": {
+   "Poison": 2,
+   "Paralysis": 1,
+   "Sleep": 2,
+   "Exhaust": 2,
+   "Slime": 2,
+   "KO": 3
+  },
+  "Silver Rathalos": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 2,
+   "Slime": 2,
+   "KO": 3
+  },
+  "Gigginox": {
+   "Poison": 1,
+   "Paralysis": 2,
+   "Sleep": 1,
+   "Exhaust": 2,
+   "Slime": 2,
+   "KO": 2
+  },
+  "Baleful Gigginox": {
+   "Poison": 2,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 2,
+   "Slime": 2,
+   "KO": 2
+  },
+  "Barioth": {
+   "Poison": 2,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 3,
+   "Slime": 2,
+   "KO": 2
+  },
+  "Sand Barioth": {
+   "Poison": 2,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 3,
+   "Slime": 2,
+   "KO": 2
+  },
+  "Nargacuga": {
+   "Poison": 2,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 3,
+   "Slime": 2,
+   "KO": 1
+  },
+  "Green Nargacuga": {
+   "Poison": 2,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 3,
+   "Slime": 2,
+   "KO": 1
+  },
+  "Lucent Nargacuga": {
+   "Poison": 1,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 3,
+   "Slime": 3,
+   "KO": 1
+  },
+  "Diablos": {
+   "Poison": 3,
+   "Paralysis": 2,
+   "Sleep": 3,
+   "Exhaust": 1,
+   "Slime": 2,
+   "KO": 3
+  },
+  "Black Diablos": {
+   "Poison": 3,
+   "Paralysis": 2,
+   "Sleep": 3,
+   "Exhaust": 1,
+   "Slime": 2,
+   "KO": 3
+  },
+  "Royal Ludroth": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 1,
+   "Slime": 1,
+   "KO": 2
+  },
+  "Purple Ludroth": {
+   "Poison": 1,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 1,
+   "Slime": 1,
+   "KO": 1
+  },
+  "Gobul": {
+   "Poison": 2,
+   "Paralysis": 1,
+   "Sleep": 2,
+   "Exhaust": 2,
+   "Slime": 1,
+   "KO": 2
+  },
+  "Nibelsnarf": {
+   "Poison": 2,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 1,
+   "Slime": 3,
+   "KO": 1
+  },
+  "Lagiacrus": {
+   "Poison": 1,
+   "Paralysis": 2,
+   "Sleep": 1,
+   "Exhaust": 2,
+   "Slime": 1,
+   "KO": 2
+  },
+  "Ivory Lagiacrus": {
+   "Poison": 1,
+   "Paralysis": 2,
+   "Sleep": 1,
+   "Exhaust": 2,
+   "Slime": 2,
+   "KO": 2
+  },
+  "Abyssal Lagiacrus": {
+   "Poison": 1,
+   "Paralysis": 2,
+   "Sleep": 1,
+   "Exhaust": 2,
+   "Slime": 1,
+   "KO": 2
+  },
+  "Agnaktor": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 3,
+   "Slime": 3,
+   "KO": 2
+  },
+  "Glacial Agnaktor": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 3,
+   "Slime": 3,
+   "KO": 2
+  },
+  "Plesioth": {
+   "Poison": 3,
+   "Paralysis": 3,
+   "Sleep": 2,
+   "Exhaust": 2,
+   "Slime": 1,
+   "KO": 3
+  },
+  "Green Plesioth": {
+   "Poison": 3,
+   "Paralysis": 3,
+   "Sleep": 2,
+   "Exhaust": 2,
+   "Slime": 1,
+   "KO": 3
+  },
+  "Zinogre": {
+   "Poison": 2,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 1,
+   "Slime": 3,
+   "KO": 2
+  },
+  "Stygian Zinogre": {
+   "Poison": 2,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 1,
+   "Slime": 3,
+   "KO": 2
+  },
+  "Barroth": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 3,
+   "Slime": 3,
+   "KO": 3
+  },
+  "Jade Barroth": {
+   "Poison": 2,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 3,
+   "Slime": 3,
+   "KO": 3
+  },
+  "Uragaan": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 1,
+   "Exhaust": 1,
+   "Slime": 3,
+   "KO": 1
+  },
+  "Steel Uragaan": {
+   "Poison": 2,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 1,
+   "Slime": 3,
+   "KO": 1
+  },
+  "Duramboros": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 2,
+   "Slime": 3,
+   "KO": 2
+  },
+  "Rust Duramboros": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 2,
+   "Slime": 3,
+   "KO": 2
+  },
+  "Deviljho": {
+   "Poison": 3,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 1,
+   "Slime": 2,
+   "KO": 1
+  },
+  "Savage Deviljho": {
+   "Poison": 3,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": 1,
+   "Slime": 2,
+   "KO": 1
+  },
+  "Brachydios": {
+   "Poison": 2,
+   "Paralysis": 2,
+   "Sleep": 2,
+   "Exhaust": 2,
+   "Slime": 1,
+   "KO": 3
+  },
+  "Ceadeus": {
+   "Poison": -1,
+   "Paralysis": -1,
+   "Sleep": -1,
+   "Exhaust": -1,
+   "Slime": 3,
+   "KO": -1
+  },
+  "Goldbeard Ceadeus": {
+   "Poison": -1,
+   "Paralysis": -1,
+   "Sleep": -1,
+   "Exhaust": -1,
+   "Slime": 3,
+   "KO": -1
+  },
+  "Jhen Mohran": {
+   "Poison": -1,
+   "Paralysis": -1,
+   "Sleep": -1,
+   "Exhaust": -1,
+   "Slime": 3,
+   "KO": -1
+  },
+  "Hallowed Jhen Mohran": {
+   "Poison": -1,
+   "Paralysis": -1,
+   "Sleep": -1,
+   "Exhaust": -1,
+   "Slime": 3,
+   "KO": -1
+  },
+  "Alatreon": {
+   "Poison": 1,
+   "Paralysis": 1,
+   "Sleep": 1,
+   "Exhaust": -1,
+   "Slime": 2,
+   "KO": 2
+  },
+  "Dire Miralis": {
+   "Poison": 1,
+   "Paralysis": -1,
+   "Sleep": -1,
+   "Exhaust": -1,
+   "Slime": 3,
+   "KO": -1
+  }
+ }
+}

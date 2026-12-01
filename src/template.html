@@ -135,7 +135,7 @@ table.cmp .curcol{background:var(--accent-soft)}
 .curtag{color:var(--accent);font-weight:700}
 .gain{color:var(--ok);font-weight:700}.lose{color:var(--warn);font-weight:700}
 details.box>summary{cursor:pointer}
-.el-blast{color:#c2410c}
+.el-blast,.el-slime{color:#c2410c}
 .settab.new{border-style:dashed;color:var(--muted);font-weight:500}
 .newset{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 /* slot + result cards share one shape */
@@ -303,6 +303,16 @@ details.grp>summary .cnt{margin-left:auto;font-family:var(--f-mono);font-size:.8
 .pips .yes{color:var(--ink)}
 .pips .full{color:var(--accent)}
 .decorow{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:start}
+.charmic{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:var(--accent-soft,rgba(120,120,255,.15));color:var(--accent);font-size:.85rem;flex:none}
+.charmlist{display:grid;gap:8px}
+.charmrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.charmrow.on{border-color:var(--ok)}
+.charmrow .t{display:grid;gap:4px;min-width:0}
+.charmform{display:grid;gap:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.charmform input[type=text],.charmform select,.charmform input[type=number]{font:inherit;font-size:.85rem;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+.charmform .chpts{width:70px}
+.charmform .ctl>label{min-width:48px}
+.chip.neg .q{color:var(--warn)}
 .decorow .lab{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;padding-top:12px}
 .decocells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .decocells .card{min-height:52px}
@@ -344,6 +354,8 @@ main{padding-bottom:36px}
 .wsel{display:inline-flex;gap:6px;align-items:center}
 .wsel select{padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 .mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.mgroup{grid-column:1/-1;margin:10px 0 0;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:4px}
+.mgroup:first-child{margin-top:0}
 .mcard{display:flex;gap:14px;align-items:center;text-align:left;padding:14px 16px;border:1px solid var(--line);background:var(--panel);border-radius:12px;min-height:104px;min-width:0}
 .mcard:hover{border-color:var(--accent)}
 .mcard .t{display:grid;gap:3px;min-width:0;flex:1}
@@ -417,7 +429,43 @@ td.cur{background:var(--accent-soft);font-weight:700}
 .skp{font-size:.78rem;padding:1px 7px;border-radius:999px;background:var(--accent-soft)}.skp b{font-family:var(--f-mono)}
 .skp.neg{background:var(--sunk);color:#b3412f}
 .sktbl tr.neg td{color:#b3412f}
-@media (max-width:600px){.kcat{grid-template-columns:minmax(0,1fr)}.kcname{padding-top:0}.kviews{margin-left:0}}
+.ctlist{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.ctsk,.ctrand{font-size:.78rem;padding:1px 7px;border-radius:999px;background:var(--sunk);border:0;color:var(--ink);font-family:inherit;text-align:left}
+button.ctsk{cursor:pointer;border:1px solid var(--line)}button.ctsk:hover{border-color:var(--accent)}
+.ctic{width:20px;height:20px;vertical-align:-5px;margin-right:4px;image-rendering:pixelated}
+.ctstyle{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctstyle .seg button{font-weight:700;color:var(--ink);padding:6px 14px}
+.ctpicked{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctparts{display:grid;gap:8px}
+.ctpart{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.ctpart>summary{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:8px 34px 8px 12px;cursor:pointer;list-style:none;position:relative}
+.ctpart>summary::-webkit-details-marker{display:none}
+.ctpart>summary::after{content:'▸';position:absolute;right:12px;top:9px;color:var(--accent);font-weight:700}
+.ctpart[open]>summary::after{content:'▾'}
+.ctplus{font-weight:800;color:var(--accent);font-size:1.05rem}
+.ctsum{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctpbody{display:grid;gap:8px;padding:0 12px 12px}
+.ctmini td{vertical-align:top;min-width:140px}
+.cttbl th,.ctmini th{color:var(--ink);font-weight:800;font-size:.85rem}
+.cttbl th.cur,.ctmini th.cur{color:var(--accent)}
+button.fcard{text-align:left;cursor:pointer;font:inherit;color:inherit}
+button.fcard:hover{border-color:var(--accent)}
+.ctmore{color:var(--accent);font-weight:700}
+.ctway{display:grid;gap:3px;padding:8px 0;border-bottom:1px solid var(--line)}.ctway:last-child{border-bottom:0}
+.ctwhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctstylebadge{font-size:.75rem;font-weight:800;padding:1px 8px;border-radius:6px;background:var(--accent);color:var(--accent-ink)}
+.ctrand{font-style:italic;color:var(--muted)}
+.ctskills{display:grid;gap:4px}
+.cttbl td{vertical-align:top;min-width:150px}
+.mhzst button{font-size:.8rem}
+.mgcards,.arcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+.mgcard,.arcard{display:grid;gap:8px;align-content:start;padding:10px 14px;border:1px solid var(--line);background:var(--panel);border-radius:10px;min-width:0}
+.mgh{display:inline-flex;align-items:center;gap:8px;text-align:left;font-size:1rem;border:0;background:none;padding:0;color:inherit}
+.mgcard .chip,.arcard .chip{flex-wrap:wrap;max-width:100%;text-align:left}
+.mgcard .pct{white-space:normal}
+.mgh:hover b{text-decoration:underline}
+.artimes{display:flex;gap:10px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.85rem}
+@media (max-width:600px){.kcat{grid-template-columns:minmax(0,1fr)}.mgcards,.arcards{grid-template-columns:minmax(0,1fr)}.kcname{padding-top:0}.kviews{margin-left:0}}
 @media (max-width:600px){.ccard{grid-template-columns:minmax(0,1fr) auto;gap:8px}.cnum{grid-column:1/-1}.citem{font-size:.88rem}}
 /* ---- item page: How to get, larger and easier to read ---- */
 h2.howto{font-size:1.45rem;margin-top:6px;padding-top:12px;border-top:2px solid var(--line)}
@@ -451,9 +499,20 @@ aside.drawer.wide{width:min(1120px,100%)}
 .mimm{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .mhaz{display:flex;flex-wrap:wrap;gap:6px}
 .msec{margin-top:6px;padding-top:12px;border-top:2px solid var(--line)}
-.mhzsum{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hzbr{display:inline-block;margin-left:6px;font-size:.68rem;font-weight:700;padding:0 6px;border-radius:999px;background:var(--accent-soft);color:var(--ink);white-space:nowrap;vertical-align:1px}
+button.arcard{text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;gap:6px;align-content:start}
+button.arcard:hover{border-color:var(--accent)}
+.armons{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:.85rem}
+.arcoins{display:flex;flex-wrap:wrap;gap:5px}
+.hzbr.cut{background:var(--ok-soft);color:var(--ok)}
+table.mhz .hzbr{text-transform:none;letter-spacing:0}
+@media (max-width:640px){table.mhz th[scope=row]{white-space:normal;min-width:96px;max-width:124px;overflow-wrap:anywhere}table.mhz th[scope=row] .hzbr{display:table;margin:3px 0 0}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tscroll{overflow-x:auto;min-width:0}
 table.mhz th[scope=row]{font-weight:600;white-space:nowrap}
+table.mhz th[scope=row]{text-transform:none;letter-spacing:0;font-size:.92rem;color:var(--ink)}
+table.mhz th[scope=row] b{font-weight:800}
+table.mhz thead .gi{width:22px;height:22px;margin:0;image-rendering:auto}
 table.mhz td.hz{background:color-mix(in srgb,var(--accent) calc(var(--h,0)*60%),transparent);text-align:center}
 table.mhz th.n{text-align:center}
 table.mhz td.best{outline:2px solid var(--ink);outline-offset:-2px;font-weight:700}
@@ -468,7 +527,7 @@ aside.drawer.wide .dbody,aside.drawer.wide .box{grid-template-columns:minmax(0,1
 <header class="top"><div class="wrap">
   <div class="brand"><a class="home" href="../index.html" title="Choose another game" aria-label="All games">◂</a><h1 id="game-title">Monster Hunter Set Builder</h1><span id="game-sub"></span></div>
   <div class="mode" id="mode" role="group" aria-label="Set Builder or Wiki" hidden><button type="button" data-act="mode" data-mode="builder">Set Builder</button><button type="button" data-act="mode" data-mode="wiki">Wiki</button></div>
-  <nav class="tabs" id="wtabs" aria-label="Wiki sections" hidden><button type="button" data-act="wtab" data-wtab="monsters">Monsters</button><button type="button" data-act="wtab" data-wtab="items">Items</button><button type="button" data-act="wtab" data-wtab="combos">Combinations</button><button type="button" data-act="wtab" data-wtab="food">Food</button><button type="button" data-act="wtab" data-wtab="skills">Skills</button></nav>
+  <nav class="tabs" id="wtabs" aria-label="Wiki sections" hidden><button type="button" data-act="wtab" data-wtab="monsters">Monsters</button><button type="button" data-act="wtab" data-wtab="items">Items</button><button type="button" data-act="wtab" data-wtab="combos">Combinations</button><button type="button" data-act="wtab" data-wtab="food">Food</button><button type="button" data-act="wtab" data-wtab="skills">Skills</button><button type="button" data-act="wtab" data-wtab="fleet">Argosy</button><button type="button" data-act="wtab" data-wtab="arena">Arena</button></nav>
   <nav class="tabs" id="btabs" aria-label="Sections">
     <button type="button" data-act="tab" data-tab="sets">Sets</button>
     <button type="button" data-act="tab" data-tab="bags">Item Bag</button>
@@ -502,9 +561,18 @@ const SLOTS=['Weapon',...CATS];
 const MAX_CMP=4;
 const RES_SORTS=[['default','Default order'],['rar-desc','Rarity: high to low'],['rar-asc','Rarity: low to high'],['name','Name A–Z']];
 const MAT_SORTS=[['need-desc','Most needed first'],['need-asc','Fewest needed first'],['left-desc','Most left to gather'],['rar-desc','Rarity: high to low'],['rar-asc','Rarity: low to high'],['name','Name A–Z']];
-const SLOT_LABEL={Weapon:'Weapon',Headgear:'Head',Torso:'Torso',Arms:'Arms',Waist:'Waist',Legs:'Legs'};
-const WELEMS=['all','Fire','Water','Thunder','Ice','Dragon','Poison','Paralysis','Sleep',...(weapons.some(w=>(w.s||{}).el==='Blast')?['Blast']:[]),'none'];
-const AMMO_KEY={Fire:'flame',Water:'water',Thunder:'thunder',Ice:'freeze',Dragon:'dragon',Poison:'poison',Paralysis:'para',Sleep:'sleep'};
+const SLOT_LABEL={Weapon:'Weapon',Headgear:'Head',Torso:'Torso',Arms:'Arms',Waist:'Waist',Legs:'Legs',Talisman:'Talisman'};
+/* talismans (config talismans): the player keeps a list of the talismans they own; each set can wear one.
+   A talisman adds up to two skills and 0-3 decoration slots. */
+const CHARMS_ON=!!GAME.talismans,MAX_CHARMS=60,CHARM_MIN=-10,CHARM_MAX=20;
+const DSLOTS=CHARMS_ON?[...SLOTS,'Talisman']:SLOTS;
+const charmOf=set=>CHARMS_ON&&set&&set.charm!=null?(S.charms||[]).find(c=>c.id===set.charm)||null:null;
+const charmSkills=c=>(c.s||[]).map(([t,q])=>t+' '+(q>0?'+':'')+q).join(', ');
+const charmLabel=c=>c.n||[charmSkills(c),c.sl?'◯'.repeat(c.sl):''].filter(Boolean).join(' · ')||'Talisman';
+/* elements and statuses: the usual ones, plus any other the game's weapons have (Slime in MH3U, Blast elsewhere) */
+const WELEMS=(()=>{const base=['Fire','Water','Thunder','Ice','Dragon','Poison','Paralysis','Sleep'];const has=new Set();weapons.forEach(w=>{const s=w.s||{};if(s.el)has.add(s.el);if(s.el2)has.add(s.el2);});
+  return ['all',...base,...[...has].filter(e=>!base.includes(e)).sort(),'none'];})();
+const AMMO_KEY={Fire:'flame',Water:'water',Thunder:'thunder',Ice:'freeze',Dragon:'dragon',Poison:'poison',Paralysis:'para',Sleep:'sleep',Slime:'slime'};
 const isBowgun=w=>/Bowgun/.test(w.c);
 const bgClass=()=>/Bowgun/.test(S.search.wc||'');
 /* elements picked: several at once for bowgun classes, one otherwise */
@@ -522,7 +590,7 @@ const RANK=GAME.ranks||{};const TORSO=GAME.torso||'Torso Up';
 const ELEMS=['Fire','Water','Thunder','Ice','Dragon'];
 const RKS=[...new Set(armor.map(a=>a.rk).filter(Boolean))];const HAS_RK=RKS.length>0;
 const SHARP=['red','orange','yellow','green','blue','white','purple'];
-const AMMO={normal:'Normal',pierce:'Pierce',pellet:'Pellet',crag:'Crag',clust:'Clust',flame:'Flame',water:'Water',thunder:'Thunder',freeze:'Freeze',dragon:'Dragon',recover:'Recover',poison:'Poison',para:'Para',sleep:'Sleep',demon:'Demon',armor:'Armor',tranq:'Tranq',paint:'Paint',slicing:'Slicing',exhaust:'Exhaust',slime:'Slime',wyvern:'Wyvern'};
+const AMMO={normal:'Normal',pierce:'Pierce',pellet:'Pellet',crag:'Crag',clust:'Clust',flame:'Flame',water:'Water',thunder:'Thunder',freeze:'Freeze',dragon:'Dragon',recover:'Recover',poison:'Poison',para:'Para',sleep:'Sleep',demon:'Demon',armor:'Armor',tranq:'Tranq',paint:'Paint',slicing:'Slicing',exhaust:'Exhaust',slime:'Slime',sub:'Sub',wyvern:'Wyvern'};
 const NOTE={white:'#f2f2f2',purple:'#9c4fd6',red:'#d23b2f',blue:'#3d7fd8',green:'#4caf50',yellow:'#e6d02e',cyan:'#41bfc6',orange:'#e8862a'};
 const MAX_SETS=10,MAX_BAGS=5;
 /* ---- Wiki: only for games whose data has monsters (src/data/<id>.json "monsters") ---- */
@@ -538,10 +606,18 @@ const COMBOS=D.combos||[];
 const COMBO_BONUS=(D.comboBooks||{}).bonus||[0];
 const COMBO_BOOKS=(D.comboBooks||{}).items||[];
 /* the skill that changes the success rate, read from the skill data ("Combine Success +15%"...), and the skills that make bombs / traps always succeed */
-const COMBO_SKILL=[[0,'None'],...Object.values(skills).flat().filter(a=>/^Combine Success [+-]\d+%$/i.test(a[1])).map(a=>[parseInt(a[1].match(/[+-]\d+/)[0],10),a[1]]).sort((a,b)=>b[0]-a[0])];
+const COMBO_SKILL=[[0,'None'],...Object.values(skills).flat().filter(a=>/^(Combine Success|Combination) [+-]\d+%$/i.test(a[1])).map(a=>[parseInt(a[1].match(/[+-]\d+/)[0],10),a[1]]).sort((a,b)=>b[0]-a[0])];
 const skillByName=n=>Object.values(skills).flat().some(a=>a[1]===n);
+/* the skills that make bomb / trap combinations always succeed (MHFU: Bomber, MH3U: Bombardier) */
+const BOMB_SKILL=['Bomber','Bombardier'].find(skillByName)||'';
+const TRAP_SKILL=['Trap Master'].find(skillByName)||'';
 /* Wiki food: the Felyne Kitchen (data "kitchen") and skill texts (data "skillInfo": tree -> [full name, description, {activation: effect}]) */
 const KITCHEN=D.kitchen||null;
+/* MH3U: the Canteen, Moga Woods rewards, the Argosy hunting fleet and the arena quests */
+const CANTEEN=D.canteen||null;
+const MOGA=D.moga||[];
+const FLEET=D.fleet||[];
+const ARENA=D.arena||[];
 const SKILL_INFO=D.skillInfo||null;
 const KSTATS=['all','Attack','Defense','Health','Stamina','Res'];
 /* small item marker: the game icon when the game has one, else the rarity dot */
@@ -550,7 +626,7 @@ const itemIcon=(i,cls)=>{const u=ITEM_ICONS[(items[i]||{}).ic];return u?`<img cl
 /* game icons for elements, statuses and crowns: each game brings its own set (config "icons"), so names and pictures can differ per game */
 const ICONS=GAME.icons||{};
 /* put the game icon in front of an element or status followed by its value, in text that is already escaped */
-const elIcons=t=>Object.keys(ICONS).length?t.replace(/\b(Fire|Water|Thunder|Ice|Dragon|Poison|Paralysis|Sleep|Blast)(?= \d)/g,n=>gi(n)+n):t;
+const elIcons=t=>Object.keys(ICONS).length?t.replace(/\b(Fire|Water|Thunder|Ice|Dragon|Poison|Paralysis|Sleep|Blast|Slime)(?= \d)/g,n=>gi(n)+n):t;
 const gi=(name,cls)=>ICONS[name]?`<img class="gi${cls?' '+cls:''}" src="${ICONS[name]}" alt="${String(name).replace(/[<&"]/g,'')}" title="${String(name).replace(/[<&"]/g,'')}">`:'';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -574,7 +650,7 @@ function skillBonuses(act){
 /* ---------- state ---------- */
 const KEY=GAME.storageKey;
 const BAG_SIZE=20;
-const blankSet=(id,name)=>({id,name,slots:{Weapon:null,Headgear:null,Torso:null,Arms:null,Waist:null,Legs:null},decos:[],open:{},have:{},mv:{p:[],r:{}}});
+const blankSet=(id,name)=>({id,name,slots:{Weapon:null,Headgear:null,Torso:null,Arms:null,Waist:null,Legs:null},decos:[],charm:null,open:{},have:{},mv:{p:[],r:{}}});
 const blankBag=(id,name)=>({id,name,slots:Array(BAG_SIZE).fill(null)});
 let S={tab:'sets',sets:[blankSet(1,'Set 1')],cur:1,bags:[blankBag(1,'Bag 1')],curBag:1,have:{},onlyMissing:false,search:{type:'all',wc:'all',ac:'all',q:''},compare:{w:[],a:[]},cmpKind:'w',cmpLv:'max',target:null,newSet:false,newBag:false};
 let OLD=null;
@@ -589,6 +665,14 @@ let DROPPED=0;
 function refCount(st){let n=0;try{(st.sets||[]).forEach(s=>{if(s&&s.slots)Object.values(s.slots).forEach(g=>{if(g)n++;});n+=(s&&s.decos||[]).length;});
   (st.bags||[]).forEach(b=>(b&&b.slots||[]).forEach(x=>{if(x)n++;}));n+=((st.compare||{}).w||[]).length+((st.compare||{}).a||[]).length;}catch(e){}return n;}
 function cleanHave(h){const hv={};if(isObj(h))for(const [k,v] of Object.entries(h)){const i=+k,n=int(v,0,9999,0);if(isIdx(i,items)&&n>0)hv[i]=n;}return hv;}
+/* one saved talisman: {id, n name, s [[skill tree, points]] (up to two), sl slots}; null when unusable */
+function cleanCharm(c){
+  if(!isObj(c))return null;const id=parseInt(c.id,10);if(!Number.isInteger(id)||id<1)return null;
+  const sk=[];(Array.isArray(c.s)?c.s:[]).forEach(x=>{if(!Array.isArray(x)||sk.length>=2)return;const t=String(x[0]||''),q=int(x[1],CHARM_MIN,CHARM_MAX,0);
+    if(skills[t]&&t!==TORSO&&q&&!sk.some(y=>y[0]===t))sk.push([t,q]);});
+  const sl=int(c.sl,0,3,0);if(!sk.length&&!sl)return null;
+  return {id,n:typeof c.n==='string'?c.n.trim().slice(0,30):'',s:sk,sl};
+}
 function sanitizeState(){
   const r0=refCount(S);
   const maxLvA=a=>a.def&&a.def.length?a.def.length:1;
@@ -604,11 +688,13 @@ function sanitizeState(){
       else if(g.path&&ch.length>1)o.base={i:ch[0],lv:0};}
     return o;
   };
+  {const cids=new Set();S.charms=CHARMS_ON&&Array.isArray(S.charms)?S.charms.filter(isObj).slice(0,MAX_CHARMS).map(cleanCharm).filter(c=>{if(!c||cids.has(c.id))return false;cids.add(c.id);return true;}):[];}
   let sets=Array.isArray(S.sets)?S.sets.filter(isObj):[];const ids=new Set();
   sets=sets.slice(0,MAX_SETS).map((o,k)=>{let id=Number.isInteger(o.id)&&!ids.has(o.id)?o.id:null;if(id==null){id=1;while(ids.has(id))id++;}ids.add(id);
     const s=blankSet(id,typeof o.name==='string'&&o.name.trim()?o.name.slice(0,30):'Set '+(k+1));
     if(isObj(o.slots))SLOTS.forEach(sl=>s.slots[sl]=cleanSlot(sl,o.slots[sl]));
-    s.decos=(Array.isArray(o.decos)?o.decos:[]).filter(x=>isObj(x)&&SLOTS.includes(x.p)&&Number.isInteger(x.pos)&&x.pos>=0&&x.pos<3&&isIdx(x.i,decos)&&s.slots[x.p]).map(x=>({p:x.p,pos:x.pos,i:x.i}));
+    s.charm=CHARMS_ON&&S.charms.some(c=>c.id===o.charm)?o.charm:null;
+    s.decos=(Array.isArray(o.decos)?o.decos:[]).filter(x=>isObj(x)&&DSLOTS.includes(x.p)&&Number.isInteger(x.pos)&&x.pos>=0&&x.pos<3&&isIdx(x.i,decos)&&(x.p==='Talisman'?s.charm!=null:s.slots[x.p])).map(x=>({p:x.p,pos:x.pos,i:x.i}));
     s.open=isObj(o.open)?o.open:{};
     {const mv=isObj(o.mv)?o.mv:{};const P=[...SLOTS,'Decorations'];s.mv={p:Array.isArray(mv.p)?[...new Set(mv.p.filter(x=>P.includes(x)))]:[],r:{}};if(isObj(mv.r))for(const [k,v] of Object.entries(mv.r))if(P.includes(k)&&Array.isArray(v)&&v.length===2)s.mv.r[k]=[int(v[0],0,99,0),int(v[1],0,99,0)];}s.have=cleanHave(o.have);s._hadHave=isObj(o.have);return s;});
   S.sets=sets.length?sets:[blankSet(1,'Set 1')];
@@ -633,7 +719,7 @@ function sanitizeState(){
   if(S.tab==='compare')S.tab='search';
   if(!['sets','bags','search'].includes(S.tab))S.tab='sets';
   S.mode=HAS_WIKI&&S.mode==='wiki'?'wiki':'builder';
-  {const w=isObj(S.wiki)?S.wiki:{};S.wiki={tab:['monsters','items',...(COMBOS.length?['combos']:[]),...(KITCHEN?['food']:[]),...(SKILL_INFO?['skills']:[])].includes(w.tab)?w.tab:'monsters',q:typeof w.q==='string'?w.q.slice(0,60):'',type:MTYPES.includes(w.type)?w.type:'all',size:['large','small','all'].includes(w.size)?w.size:'large',rank:['all','LR','HR','G'].includes(w.rank)?w.rank:'all',iq:typeof w.iq==='string'?w.iq.slice(0,60):'',ir:IRARS.includes(w.ir)?w.ir:'all',isort:ISORTS.some(x=>x[0]===w.isort)?w.isort:'name',cq:typeof w.cq==='string'?w.cq.slice(0,60):'',ccat:['all','b','t','a'].includes(w.ccat)?w.ccat:'all',cbooks:int(w.cbooks,0,Math.max(0,COMBO_BONUS.length-1),0),cskill:COMBO_SKILL.some(x=>x[0]===+w.cskill)?+w.cskill:0,cbomber:!!w.cbomber,ctrap:!!w.ctrap,csort:['list','name','rate'].includes(w.csort)?w.csort:'list',kview:['meals','fskills','odds'].includes(w.kview)?w.kview:'meals',kchefs:int(w.kchefs,1,KITCHEN?KITCHEN.tiers.length:1,1),ka:int(w.ka,-1,15,-1),kb:int(w.kb,-1,15,-1),kstat:KSTATS.includes(w.kstat)?w.kstat:'all',kq:typeof w.kq==='string'?w.kq.slice(0,60):'',sq:typeof w.sq==='string'?w.sq.slice(0,60):'',ssort:w.ssort==='name'?'name':'game'};}
+  {const w=isObj(S.wiki)?S.wiki:{};S.wiki={tab:['monsters','items',...(COMBOS.length?['combos']:[]),...(KITCHEN||CANTEEN?['food']:[]),...(SKILL_INFO?['skills']:[]),...(FLEET.length?['fleet']:[]),...(ARENA.length?['arena']:[])].includes(w.tab)?w.tab:'monsters',q:typeof w.q==='string'?w.q.slice(0,60):'',type:MTYPES.includes(w.type)?w.type:'all',size:['large','small','all'].includes(w.size)?w.size:'large',rank:['all','LR','HR','G'].includes(w.rank)?w.rank:'all',iq:typeof w.iq==='string'?w.iq.slice(0,60):'',ir:IRARS.includes(w.ir)?w.ir:'all',isort:ISORTS.some(x=>x[0]===w.isort)?w.isort:'name',cq:typeof w.cq==='string'?w.cq.slice(0,60):'',ccat:['all','b','t','a'].includes(w.ccat)?w.ccat:'all',cbooks:int(w.cbooks,0,Math.max(0,COMBO_BONUS.length-1),0),cskill:COMBO_SKILL.some(x=>x[0]===+w.cskill)?+w.cskill:0,cbomber:!!w.cbomber,ctrap:!!w.ctrap,csort:['list','name','rate'].includes(w.csort)?w.csort:'list',kview:['meals','fskills','odds','ingr'].includes(w.kview)?w.kview:'meals',kchefs:int(w.kchefs,1,KITCHEN?KITCHEN.tiers.length:1,1),ka:int(w.ka,-1,15,-1),kb:int(w.kb,-1,15,-1),kstat:KSTATS.includes(w.kstat)?w.kstat:'all',kq:typeof w.kq==='string'?w.kq.slice(0,60):'',sq:typeof w.sq==='string'?w.sq.slice(0,60):'',ssort:w.ssort==='name'?'name':'game',ka2:typeof w.ka2==='string'?w.ka2.slice(0,30):'',kb2:typeof w.kb2==='string'?w.kb2.slice(0,30):'',kexp:Array.isArray(w.kexp)?w.kexp.filter(x=>typeof x==='string').slice(0,8):[],khow:w.khow!==false,kst:int(w.kst,0,3,0),kq2:typeof w.kq2==='string'?w.kq2.slice(0,60):'',mq:typeof w.mq==='string'?w.mq.slice(0,60):'',mtime:['all','Day','Night'].includes(w.mtime)?w.mtime:'all',fq:typeof w.fq==='string'?w.fq.slice(0,60):'',ftype:typeof w.ftype==='string'?w.ftype.slice(0,20):'all',frank:['all','LR','HR','G'].includes(w.frank)?w.frank:'all'};}
   const sr=isObj(S.search)?S.search:{};
   S.search={type:['all','w','a','d','i'].includes(sr.type)?sr.type:'all',wc:sr.wc==='Dual Swords'?'Dual Blades':WCLASSES.includes(sr.wc)?sr.wc:'all',ac:['all',...CATS].includes(sr.ac)?sr.ac:'all',q:typeof sr.q==='string'?sr.q.slice(0,60):'',skill:typeof sr.skill==='string'&&skills[sr.skill]?sr.skill:'',skill2:typeof sr.skill2==='string'&&skills[sr.skill2]?sr.skill2:'',slots:['all','0','1','2','3'].includes(sr.slots)?sr.slots:'all',el:typeof sr.el==='string'&&WELEMS.includes(sr.el)?sr.el:'all',elm:Array.isArray(sr.elm)?[...new Set(sr.elm.filter(v=>WELEMS.includes(v)&&v!=='all'))].slice(0,8):[],collapsed:isObj(sr.collapsed)?sr.collapsed:{},fOpen:!!sr.fOpen,ammo:SHOT_TYPES.some(x=>x[0]===sr.ammo)?sr.ammo:'',ammoLv:['all','1','2','3'].includes(sr.ammoLv)?sr.ammoLv:'all',ammoSkill:!!sr.ammoSkill,hc:['all','Blademaster','Gunner'].includes(sr.hc)?sr.hc:'all',rk:typeof sr.rk==='string'&&(sr.rk==='all'||armor.some(a=>a.rk===sr.rk))?sr.rk:'all',sort:RES_SORTS.some(x=>x[0]===sr.sort)?sr.sort:'default'};
   if(!isObj(S.target))S.target=null;
@@ -641,10 +727,10 @@ function sanitizeState(){
   if(!MAT_SORTS.some(x=>x[0]===S.matSort))S.matSort='need-desc';
   if(!S.sets.find(s=>s.id===S.cur))S.cur=S.sets[0].id;
   if(!S.bags.find(b=>b.id===S.curBag))S.curBag=S.bags[0].id;
-  S.newSet=false;S.newBag=false;S.shareOpen=false;
+  S.newSet=false;S.newBag=false;S.shareOpen=false;S.charmOpen=false;S.charmEdit=null;S.charmDel=null;
   if(refCount(S)<r0)DROPPED++;
 }
-try{sanitizeState();}catch(e){S={tab:'sets',mode:'builder',wiki:{tab:'monsters',q:'',type:'all',size:'large',rank:'all',iq:'',ir:'all',isort:'name',cq:'',ccat:'all',cbooks:0,cskill:0,cbomber:false,ctrap:false,csort:'list',kview:'meals',kchefs:1,ka:-1,kb:-1,kstat:'all',kq:'',sq:'',ssort:'game'},sets:[blankSet(1,'Set 1')],cur:1,bags:[blankBag(1,'Bag 1')],curBag:1,have:{},onlyMissing:false,search:{type:'all',wc:'all',ac:'all',q:''},compare:{w:[],a:[]},cmpKind:'w',cmpLv:'max',target:null,newSet:false,newBag:false};DROPPED++;}
+try{sanitizeState();}catch(e){S={tab:'sets',mode:'builder',wiki:{tab:'monsters',q:'',type:'all',size:'large',rank:'all',iq:'',ir:'all',isort:'name',cq:'',ccat:'all',cbooks:0,cskill:0,cbomber:false,ctrap:false,csort:'list',kview:'meals',kchefs:1,ka:-1,kb:-1,kstat:'all',kq:'',sq:'',ssort:'game',ka2:'',kb2:'',kst:0,kq2:'',mq:'',mtime:'all',fq:'',ftype:'all',frank:'all'},sets:[blankSet(1,'Set 1')],cur:1,bags:[blankBag(1,'Bag 1')],curBag:1,have:{},onlyMissing:false,search:{type:'all',wc:'all',ac:'all',q:''},compare:{w:[],a:[]},cmpKind:'w',cmpLv:'max',target:null,newSet:false,newBag:false};DROPPED++;}
 function save(){try{const c=Object.assign({},S,{newSet:false,newBag:false});localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}}
 const curSet=()=>S.sets.find(s=>s.id===S.cur)||S.sets[0];
 const curBag=()=>S.bags.find(b=>b.id===S.curBag)||S.bags[0];
@@ -741,6 +827,7 @@ function setGoals(set){
 }
 /* decoration slots: each piece has 0-3 slots at its target level */
 function pieceSlots(set,p){
+  if(p==='Talisman'){const c=charmOf(set);return c?c.sl:0;}
   const g=set.slots[p];if(!g)return 0;
   if(p==='Weapon')return (weapons[wEnd(g.i,g.end)].s||{}).sl||0;
   const a=armor[g.i];if(!a.sl)return 0;
@@ -748,7 +835,7 @@ function pieceSlots(set,p){
 }
 function decoLayout(set){
   const L={},fit=[],over=[];
-  SLOTS.forEach(p=>{L[p]={n:pieceSlots(set,p),cells:[]};L[p].cells=Array(L[p].n).fill(null);});
+  DSLOTS.forEach(p=>{L[p]={n:pieceSlots(set,p),cells:[]};L[p].cells=Array(L[p].n).fill(null);});
   set.decos.forEach((x,k)=>{const P=L[x.p],sl=decos[x.i].sl;
     let ok=P&&x.pos+sl<=P.n;
     if(ok)for(let c=x.pos;c<x.pos+sl;c++)if(P.cells[c]!==null){ok=false;break;}
@@ -761,7 +848,7 @@ function placeDeco(set,i,p,pos){
     const free=s=>{if(s<0||s+sl>P.n)return false;for(let c=s;c<s+sl;c++)if(P.cells[c]!==null)return false;return true;};
     if(start!=null&&free(start))return start;
     for(let s=0;s<P.n;s++)if(free(s))return s;return -1;};
-  const pieces=p?[p]:SLOTS;
+  const pieces=p?[p]:DSLOTS;
   for(const pc of pieces){const s=tryPiece(pc,pc===p?pos:null);if(s>=0){set.decos.push({p:pc,pos:s,i});return pc;}}
   return null;
 }
@@ -837,6 +924,7 @@ function setSkillTotals(set){
   CATS.forEach(c=>{const g=set.slots[c];if(!g)return;const a=armor[g.i];
     (a.sk||[]).forEach(([n,q])=>{if(n===TORSO){if(torso){(torso.sk||[]).forEach(([tn,tq])=>add(tn,tq));torsoJewels.forEach(x=>(decos[x.i].sk||[]).forEach(([dn,dq])=>add(dn,dq)));}}else add(n,q);});});
   fit.forEach(x=>(decos[x.i].sk||[]).forEach(([n,q])=>add(n,q)));
+  {const c=charmOf(set);if(c)c.s.forEach(([n,q])=>add(n,q));}
   return tot;
 }
 
@@ -1031,7 +1119,7 @@ function computeStats(set){
   const {raw:rawBonus,def:defBonus}=skillBonuses(act);
   const lay=decoLayout(set);
   return {w,atk:ws.atk||0,raw:(ws.dmg||0)+rawBonus,el:ws.el||'',ev:ws.ev||0,aff:ws.aff||0,def:def+(ws.def||0)+defBonus,res,
-    slotsUsed:lay.fit.reduce((n,x)=>n+decos[x.i].sl,0),slotsTotal:slotsArmor+(ws.sl||0),tot,act};
+    slotsUsed:lay.fit.reduce((n,x)=>n+decos[x.i].sl,0),slotsTotal:slotsArmor+(ws.sl||0)+pieceSlots(set,'Talisman'),tot,act};
 }
 function trySet(v,set){
   const alt=JSON.parse(JSON.stringify(set));let slot,dropped=0;
@@ -1079,7 +1167,7 @@ function setStats(set){
   const {raw:rawBonus,def:defBonus}=skillBonuses(Object.fromEntries(actives.map(([n,,a])=>[n,a])));
   const lay=decoLayout(set);
   const usedSlots=lay.fit.reduce((s,x)=>s+decos[x.i].sl,0);
-  const totalSlots=slotsArmor+(ws.sl||0);
+  const totalSlots=slotsArmor+(ws.sl||0)+pieceSlots(set,'Talisman');
   const isGunW=w&&/Bowgun|Bow/.test(w.c);
   const mismatch=(w&&classes.has(isGunW?'Blademaster':'Gunner'))||(classes.has('Blademaster')&&classes.has('Gunner'));
   return `<section class="panel pad stack"><div class="row"><h2>Set stats</h2><span class="spacer"></span><span class="small muted">${GAME.armorLevels?'Armor at its target level':'Armor before Armor Spheres'}</span></div>
@@ -1102,12 +1190,49 @@ function setStats(set){
       return `<tr><td>${esc(n)}</td><td class="n"><b${p<0?' style="color:var(--warn)"':''}>${sgn(p)}</b>${nx?` <span class="muted">/ ${sgn(nx[0])}</span>`:` <span class="muted">(${p<0?'worst':'max'})</span>`}<div class="progress" style="height:4px;margin-top:4px"><i style="width:${pct}%;${p<0?'background:var(--warn)':''}"></i></div></td><td>${a?`<span class="${a[0]<0?'skill-neg':'skill-on'}">${esc(a[1])}</span>`:'<span class="muted">—</span>'}</td><td class="small ${nx&&nx[0]<0?'':'muted'}">${nx?(nx[0]<0?`<span style="color:var(--warn)">${esc(nx[1])} · ${p-nx[0]} away</span>`:`${esc(nx[1])}${nx[0]-p>0?` · ${nx[0]-p} to go`:''}`):''}</td></tr>`;}).join('')}</tbody></table></div>`:''}
   </section>`;
 }
+/* ---------- talismans ---------- */
+function charmChips(c){return c.s.length?'<div class="chips">'+c.s.map(([n,q])=>`<span class="chip${q<0?' neg':''}">${esc(n)} <span class="q">${sgn(q)}</span></span>`).join('')+'</div>':'<span class="small muted">No skills</span>';}
+function charmCard(set){
+  const c=charmOf(set);
+  if(!c)return `<button type="button" class="card add" data-act="charm-open" aria-expanded="${!!S.charmOpen}"><span class="plus">+</span><span class="kind">Talisman</span></button>`;
+  return `<div class="panel slot charmslot"><div class="slot-head"><span class="charmic" aria-hidden="true">✦</span><div class="t"><button type="button" data-act="charm-open" aria-expanded="${!!S.charmOpen}">${esc(c.n||'Talisman')}</button><span class="kind">Talisman · ${c.sl?'◯'.repeat(c.sl)+' '+c.sl+' slot'+(c.sl>1?'s':''):'no slots'}</span></div><button type="button" class="btn ghost sm xbtn" data-act="charm-off" aria-label="Take off the talisman" title="Take off">✕</button></div>
+    ${charmChips(c)}<button type="button" class="ext-toggle" data-act="charm-open" aria-expanded="${!!S.charmOpen}">${S.charmOpen?'▾ Hide my talismans':'▸ Change talisman'}</button></div>`;
+}
+function charmForm(){
+  const e=S.charmEdit!=null?S.charms.find(c=>c.id===S.charmEdit):null;
+  const trees=Object.keys(skills).filter(t=>t!==TORSO).sort((a,b)=>a.localeCompare(b));
+  const sk=k=>{const v=e&&e.s[k]||['',''];return `<div class="ctl"><label for="ch-s${k}">Skill ${k+1}</label><select id="ch-s${k}"><option value="">${k?'None':'Pick a skill'}</option>${trees.map(t=>`<option${t===v[0]?' selected':''}>${esc(t)}</option>`).join('')}</select>
+      <input type="number" id="ch-p${k}" class="chpts" min="${CHARM_MIN}" max="${CHARM_MAX}" step="1" value="${v[1]}" placeholder="pts" aria-label="Skill ${k+1} points"></div>`;};
+  return `<form class="charmform" data-form="charm"><b class="small">${e?'Edit talisman':'Add a talisman you own'}</b>
+    <div class="ctls"><div class="ctl"><label for="ch-n">Name</label><input type="text" id="ch-n" maxlength="30" value="${e?esc(e.n):''}" placeholder="Optional"></div>
+    ${sk(0)}${sk(1)}
+    <div class="ctl"><label for="ch-sl">Slots</label><select id="ch-sl">${[0,1,2,3].map(n=>`<option value="${n}"${e&&e.sl===n?' selected':''}>${n?'◯'.repeat(n):'None'}</option>`).join('')}</select></div></div>
+    <div class="row"><button type="submit" class="btn primary sm">${e?'Save changes':'Add and wear in this set'}</button>${e?'<button type="button" class="btn ghost sm" data-act="charm-edit-cancel">Cancel</button>':''}<span id="charm-msg" class="small muted" role="status"></span></div>
+    <div class="small muted">Points go from ${CHARM_MIN} to +${CHARM_MAX}. A second skill can be negative.</div></form>`;
+}
+function charmPanel(set){
+  const list=S.charms.map(c=>{const on=set.charm===c.id,used=S.sets.filter(x=>x.charm===c.id).length;
+    const del=S.charmDel===c.id?`<span class="confirm"><span class="small">Delete it${used?' from '+used+' set'+(used>1?'s':''):''}?</span><button type="button" class="btn danger sm" data-act="charm-del-yes" data-id="${c.id}">Delete</button><button type="button" class="btn ghost sm" data-act="charm-del-no">Keep</button></span>`
+      :`<button type="button" class="btn ghost sm" data-act="charm-edit" data-id="${c.id}">Edit</button><button type="button" class="btn ghost sm" data-act="charm-del" data-id="${c.id}" aria-label="Delete ${esc(charmLabel(c))}">Delete</button>`;
+    return `<div class="charmrow${on?' on':''}"><div class="t"><b>${esc(c.n||'Talisman')}</b><span class="small muted">${c.sl?'◯'.repeat(c.sl):'no slots'}${used?' · in '+used+' set'+(used>1?'s':''):''}</span>${charmChips(c)}</div>
+      <div class="row">${on?'<span class="pill">Worn in this set</span>':`<button type="button" class="btn sm" data-act="charm-use" data-id="${c.id}">Wear in this set</button>`}${del}</div></div>`;}).join('');
+  return `<section class="panel pad stack charmpanel" id="charm-panel"><div class="row"><h3>My talismans</h3><span class="small muted">${S.charms.length} saved · used by every set in this game</span><span class="spacer"></span><button type="button" class="btn ghost sm" data-act="charm-close">✕ Close</button></div>
+    ${list?`<div class="charmlist">${list}</div>`:'<p class="small muted" style="margin:0">No talismans yet. Add the ones you own below, then pick one for each set.</p>'}
+    ${S.charms.length<MAX_CHARMS||S.charmEdit!=null?charmForm():`<p class="small muted">You have ${MAX_CHARMS} talismans saved. Delete one to add another.</p>`}</section>`;
+}
+function readCharmForm(){
+  const sk=[];for(const k of [0,1]){const t=$('#ch-s'+k).value,q=parseInt($('#ch-p'+k).value,10);
+    if(!t)continue;if(!Number.isFinite(q)||!q)return {err:`Give ${t} its points.`};if(q<CHARM_MIN||q>CHARM_MAX)return {err:`Points go from ${CHARM_MIN} to +${CHARM_MAX}.`};
+    if(sk.some(x=>x[0]===t))return {err:'Pick two different skills.'};sk.push([t,q]);}
+  const sl=+$('#ch-sl').value||0;if(!sk.length&&!sl)return {err:'Add a skill or at least one slot.'};
+  return {c:{n:$('#ch-n').value.trim().slice(0,30),s:sk,sl}};
+}
 function renderSets(){
   const set=curSet();
   const tabs=S.sets.map(s=>`<button type="button" class="settab" data-act="set-pick" data-id="${s.id}" aria-pressed="${s.id===set.id}">${esc(s.name)}</button>`).join('');
   const newBtn=S.sets.length<MAX_SETS?(S.newSet?`<form class="newset" data-form="newset"><input type="text" id="newset-name" maxlength="30" placeholder="Name the new set" aria-label="New set name" required><button type="submit" class="btn primary">Create set</button><button type="button" class="btn ghost" data-act="newset-cancel">Cancel</button></form>`:`<button type="button" class="settab new" data-act="newset">+ New set</button>`):`<span class="small muted">${MAX_SETS} of ${MAX_SETS} sets</span>`;
   const lay=decoLayout(set);
-  const rows=SLOTS.filter(p=>lay.L[p].n>0).map(p=>{
+  const rows=DSLOTS.filter(p=>lay.L[p].n>0).map(p=>{
     const P=lay.L[p];let cells='';
     for(let c=0;c<P.n;c++){const v=P.cells[c];
       if(v===null) cells+=`<button type="button" class="card add" data-act="goto-deco" data-piece="${p}" data-pos="${c}" aria-label="Add decoration to ${SLOT_LABEL[p]} slot ${c+1}"><span class="plus">+</span><span class="kind">Slot ${c+1}</span></button>`;
@@ -1115,16 +1240,17 @@ function renderSets(){
     }
     return `<div class="decorow"><div class="lab">${SLOT_LABEL[p]}</div><div class="decocells">${cells}</div></div>`;}).join('');
   const over=lay.over.map(k=>{const x=set.decos[k],dd=decos[x.i];return `<div class="card bad">${dot(dd.r)}<span class="t"><b>${esc(dd.n)}</b><span class="kind">No room in ${SLOT_LABEL[x.p]||x.p} at this level · skills not counted</span></span><button type="button" class="btn ghost sm" data-act="deco-remove" data-k="${k}" aria-label="Remove">✕</button></div>`;}).join('');
-  const totalSl=SLOTS.reduce((s,p)=>s+lay.L[p].n,0);
+  const totalSl=DSLOTS.reduce((s,p)=>s+lay.L[p].n,0);
   const decoSection=`<div class="row"><h3>Decorations</h3><span class="small muted">${lay.fit.reduce((s,x)=>s+decos[x.i].sl,0)} of ${totalSl} slots used</span></div>
-    ${totalSl?`<div class="stack">${rows}</div>`:'<p class="muted small" style="margin:0">No decoration slots yet. Slots come from the weapon and from armor pieces at their target level.</p>'}
+    ${totalSl?`<div class="stack">${rows}</div>`:`<p class="muted small" style="margin:0">No decoration slots yet. Slots come from the weapon${CHARMS_ON?', the talisman':''} and from armor pieces at their target level.</p>`}
     ${over?`<div class="cards">${over}</div>`:''}`;
   const agg=aggSteps(viewSteps(set).steps);
   return `<section class="stack">
     <div class="setbar">${tabs}${newBtn}</div>
     <div class="row"><h2 id="set-title">${esc(set.name)}</h2><details id="set-actions" class="menu"><summary class="btn ghost sm" aria-label="Set options" title="Set options">⋯</summary><div class="menu-list" role="menu"><button type="button" role="menuitem" data-act="share-set">Share set</button><button type="button" role="menuitem" data-act="rename">Rename</button><button type="button" role="menuitem" data-act="clear-set">Clear all pieces</button>${S.sets.length>1?`<button type="button" role="menuitem" class="danger" data-act="del-set">Delete set</button>`:''}</div></details></div>
     ${S.shareOpen?sharePanel(set):''}
-    <div class="slots">${SLOTS.map(sl=>slotCard(set,sl)).join('')}</div>
+    <div class="slots">${SLOTS.map(sl=>slotCard(set,sl)).join('')}${CHARMS_ON?charmCard(set):''}</div>
+    ${CHARMS_ON&&S.charmOpen?charmPanel(set):''}
     ${decoSection}
   </section>
   ${setStats(set)}
@@ -1307,9 +1433,9 @@ function buildIndex(){
 }
 function slotMap(set,decoI){
   const lay=decoLayout(set);const rows=[];
-  SLOTS.forEach(p=>{const P=lay.L[p];const g=set.slots[p];
+  DSLOTS.forEach(p=>{const P=lay.L[p];const g=p==='Talisman'?charmOf(set):set.slots[p];
     let cells='';
-    if(!g) cells='<span class="cell na">no piece</span>';
+    if(!g) cells=`<span class="cell na">${p==='Talisman'?'no talisman':'no piece'}</span>`;
     else if(!P.n) cells='<span class="cell na">no slots</span>';
     else for(let c=0;c<P.n;c++){const v=P.cells[c];
       if(v===null) cells+=decoI!=null?`<button type="button" class="cell free" data-act="sock" data-set="${set.id}" data-piece="${p}" data-pos="${c}" title="Socket here">◯ Socket here</button>`:'<span class="cell free">◯ free</span>';
@@ -1323,7 +1449,9 @@ function miniSet(){
     if(!g) return `<div class="mrow"><span class="lab">${SLOT_LABEL[p]}</span><span class="empty">empty</span><span></span></div>`;
     const isW=p==='Weapon',x=isW?weapons[wEnd(g.i,g.end)]:armor[g.i];
     const P=lay.L[p];let dc='';for(let c=0;c<P.n;c++){const v=P.cells[c];if(v===null)dc+='<span class="dchip free">◯</span>';else if(v>=0)dc+=`<span class="dchip">${esc(decos[set.decos[v].i].n)}</span>`;}
-    return `<div class="mrow"><span class="lab">${SLOT_LABEL[p]}</span><button type="button" class="nm" data-act="open-${isW?'w':'a'}" data-i="${isW?wEnd(g.i,g.end):g.i}">${dot(x.r)} ${esc(x.n)}</button><span class="lv">${(isW?g.got:(g.cur||0)>=(g.to||1)&&(g.cur||0)>0)?'<span class="gotmark" title="You have it">✓</span> ':''}${isW||maxLv(x)===1?'':'Lv'+Math.max(g.to||1,g.cur||0)}</span>${dc?`<div class="mdecos">${dc}</div>`:''}</div>`;}).join('');
+    return `<div class="mrow"><span class="lab">${SLOT_LABEL[p]}</span><button type="button" class="nm" data-act="open-${isW?'w':'a'}" data-i="${isW?wEnd(g.i,g.end):g.i}">${dot(x.r)} ${esc(x.n)}</button><span class="lv">${(isW?g.got:(g.cur||0)>=(g.to||1)&&(g.cur||0)>0)?'<span class="gotmark" title="You have it">✓</span> ':''}${isW||maxLv(x)===1?'':'Lv'+Math.max(g.to||1,g.cur||0)}</span>${dc?`<div class="mdecos">${dc}</div>`:''}</div>`;}).join('')+(CHARMS_ON?(()=>{const c=charmOf(set);if(!c)return `<div class="mrow"><span class="lab">Talisman</span><span class="empty">none</span><span></span></div>`;
+      const P=lay.L.Talisman;let dc='';for(let k=0;k<P.n;k++){const v=P.cells[k];if(v===null)dc+='<span class="dchip free">◯</span>';else if(v>=0)dc+=`<span class="dchip">${esc(decos[set.decos[v].i].n)}</span>`;}
+      return `<div class="mrow"><span class="lab">Talisman</span><span class="nm">${esc(charmLabel(c))}</span><span class="lv"></span>${dc?`<div class="mdecos">${dc}</div>`:''}</div>`;})():'');
   const acts=Object.values(st.act);
   // decorations socketed in this set, grouped by jewel
   const byJ=new Map();lay.fit.forEach(x=>{const e=byJ.get(x.i)||{n:0,pieces:[]};e.n++;e.pieces.push(SLOT_LABEL[x.p]);byJ.set(x.i,e);});
@@ -1432,7 +1560,7 @@ function renderInner(){
   $('#mode').hidden=!HAS_WIKI;
   document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode)));
   $('#btabs').hidden=wiki;$('#wtabs').hidden=!wiki;
-  document.querySelectorAll('#wtabs button').forEach(b=>{b.setAttribute('aria-current',String(b.dataset.wtab===S.wiki.tab));if(b.dataset.wtab==='combos')b.hidden=!COMBOS.length;if(b.dataset.wtab==='food')b.hidden=!KITCHEN;if(b.dataset.wtab==='skills')b.hidden=!SKILL_INFO;});
+  document.querySelectorAll('#wtabs button').forEach(b=>{b.setAttribute('aria-current',String(b.dataset.wtab===S.wiki.tab));if(b.dataset.wtab==='combos')b.hidden=!COMBOS.length;if(b.dataset.wtab==='food')b.hidden=!(KITCHEN||CANTEEN);if(b.dataset.wtab==='moga')b.hidden=!MOGA.length;if(b.dataset.wtab==='fleet')b.hidden=!FLEET.length;if(b.dataset.wtab==='arena')b.hidden=!ARENA.length;if(b.dataset.wtab==='skills')b.hidden=!SKILL_INFO;});
   document.body.classList.toggle('wiki',wiki);
   document.querySelectorAll('#btabs button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===S.tab)));
   document.body.classList.toggle('dock-left',!wiki&&S.tab==='search');
@@ -1454,14 +1582,15 @@ function renderDrawer(){
   $('#dhead').innerHTML=`${stack.length>1?'<button type="button" class="btn ghost" data-act="back">← Back</button>':''}<span class="spacer"></span><button type="button" class="btn ghost" data-act="close" aria-label="Close">Close ✕</button>`;
   const body=$('#dbody');const keep=v._r?body.scrollTop:0;
   LAZY=new Map();
-  try{body.innerHTML=v.t==='item'?itemView(v):v.t==='m'?monsterView(v):v.t==='sk'?skillView(v):equipView(v);}catch(err){body.innerHTML=`<p class="muted">This entry could not be shown (${esc(String(err&&err.message||err)).slice(0,120)}).</p>`;}
+  try{body.innerHTML=v.t==='item'?itemView(v):v.t==='m'?monsterView(v):v.t==='sk'?skillView(v):v.t==='ct'?ctSkillView(v):v.t==='ar'?arenaView(v):equipView(v);}catch(err){body.innerHTML=`<p class="muted">This entry could not be shown (${esc(String(err&&err.message||err)).slice(0,120)}).</p>`;}
   body.scrollTop=keep;v._r=true;
 }
 const SHARE_BASE=GAME.share;
 /* A shared set travels in the link itself: name, pieces, levels and decorations. Owned marks and item counts stay private. */
 function shareCode(set){
   const sl={};for(const [k,g] of Object.entries(set.slots||{})){if(!g)continue;const o={i:g.i};if(k==='Weapon'){if(g.mode)o.mode=g.mode;if(g.end!=null)o.end=g.end;}else{o.to=g.to||1;}sl[k]=o;}
-  const bytes=new TextEncoder().encode(JSON.stringify({v:1,n:set.name,s:sl,d:set.decos||[]}));
+  const c=charmOf(set);
+  const bytes=new TextEncoder().encode(JSON.stringify(Object.assign({v:1,n:set.name,s:sl,d:set.decos||[]},c?{c:{n:c.n,s:c.s,sl:c.sl}}:{})));
   let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));
   return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
@@ -1484,11 +1613,16 @@ function importShared(){
   const id=Math.max(0,...S.sets.map(x=>x.id))+1;
   let name=String(data.n||'Shared set').slice(0,30);if(S.sets.some(x=>x.name===name))name=(name.slice(0,22)+' (shared)');
   const set=blankSet(id,name);set.slots=data.s&&typeof data.s==='object'?data.s:{};set.decos=Array.isArray(data.d)?data.d:[];
+  let charmNote='';
+  if(CHARMS_ON&&isObj(data.c)){const c=cleanCharm(Object.assign({},data.c,{id:1}));
+    if(c){const same=S.charms.find(x=>JSON.stringify(x.s)===JSON.stringify(c.s)&&x.sl===c.sl);
+      if(same)set.charm=same.id;else if(S.charms.length<MAX_CHARMS){c.id=Math.max(0,...S.charms.map(x=>x.id))+1;S.charms.push(c);set.charm=c.id;charmNote=' Its talisman was added to your talismans.';}
+      else charmNote=' Its talisman was left out: your talisman list is full.';}}
   S.sets.push(set);const before=DROPPED;sanitizeState();
   const got=S.sets.find(x=>x.id===id);
   if(!got){DROPPED=before;notice('That shared set could not be read.');return;}
   S.cur=id;S.tab='sets';DROPPED=before;save();
-  notice(`Added "${got.name}" from a shared link.`);
+  notice(`Added "${got.name}" from a shared link.${charmNote}`);
 }
 function addToSet(v){
   const isBag=v.t==='item';const list=isBag?S.bags:S.sets;const T=S.target;
@@ -1606,7 +1740,7 @@ const stStars=t=>!t?-1:t[0]<=110?3:t[0]<=175?2:t[0]<=250?1:0;
 const starHTML=n=>n<0?'<span class="mimm">Immune</span>':`<span class="mstars" aria-label="${n} of 3">${'★'.repeat(n)}<span class="off">${'★'.repeat(3-n)}</span></span>`;
 function mWeak(m){if(m._w)return m._w;
   const el=ELEMS.map(e=>[e,elStars(hzBest(m,HZK[e])[1])]);
-  const st=MSTATUS.map(([k,n])=>[n,stStars((m.tol||{})[k])]);
+  const st=m.tol?MSTATUS.map(([k,n])=>[n,stStars(m.tol[k])]):m.str?Object.entries(m.str):[];
   const wp=['Cut','Impact','Shot'].map(x=>[x,wpStars(hzBest(m,HZK[x])[1])]);
   return m._w={el,st,wp,top:[...el,...st].filter(x=>x[1]===3).map(x=>x[0])};}
 const weakTag=n=>gi(n,'lg')||`<span class="pill">${esc(n)}</span>`;
@@ -1616,11 +1750,17 @@ function monsterList(){const w=S.wiki,q=norm(w.q).trim();
     if(w.size==='large'&&m.sm)return false;if(w.size==='small'&&!m.sm)return false;
     if(w.type!=='all'&&m.t!==w.type)return false;
     if(w.rank!=='all'&&!(m.rk||[]).includes(w.rank))return false;
-    return !q||norm(m.n).includes(q)||norm(m.j).includes(q);});}
+    return !q||norm(m.n).includes(q)||norm(m.j).includes(q);}).sort((a,b)=>{const x=mProg(MONSTERS[a],w.rank),y=mProg(MONSTERS[b],w.rank);return x[0]-y[0]||x[1]-y[1]||MONSTERS[a].n.localeCompare(MONSTERS[b].n);});}
+/* game order: the first rank a monster shows up in (Low, High, G), then the lowest quest stars there */
+const MRKS=['LR','HR','G'];
+function mProg(m,only){const rks=only&&only!=='all'?[only]:MRKS;const r=rks.find(k=>(m.q||[]).some(q=>q[12]===k))||rks.find(k=>(m.rk||[]).includes(k));const ri=r?MRKS.indexOf(r):9;
+  const qs=(m.q||[]).filter(q=>q[12]===r);const main=qs.filter(q=>!/event|download/i.test(q[0]));const st=(main.length?main:qs).map(q=>q[1]||0);
+  return [ri,st.length?Math.min(...st):99];}
 function mCard(i){const m=MONSTERS[i],W=mWeak(m);
   return `<button type="button" class="mcard" data-act="open-m" data-i="${i}"><span class="micon">${m.ic?`<img src="${m.ic}" alt="">`:''}</span><span class="t"><b>${esc(m.n)}</b><span class="small muted">${esc(m.t)}${m.sm?' · small monster':''}</span>${m.sm?'':`<span class="mweak">${W.top.length?`<span class="small muted">Weak to</span>${W.top.map(weakTag).join('')}`:'<span class="small muted">No standout weakness</span>'}</span>`}</span></button>`;}
-const mCardsHTML=list=>list.map(mCard).join('')||'<p class="muted">No monster matches these filters.</p>';
-function renderWiki(){if(S.wiki.tab==='items')return renderItemsWiki();if(S.wiki.tab==='combos'&&COMBOS.length)return renderCombos();if(S.wiki.tab==='food'&&KITCHEN)return renderFood();if(S.wiki.tab==='skills'&&SKILL_INFO)return renderSkillsWiki();const w=S.wiki,list=monsterList();
+const mCardsHTML=list=>{if(!list.length)return '<p class="muted">No monster matches these filters.</p>';let last=null;
+  return list.map(i=>{const ri=mProg(MONSTERS[i],S.wiki.rank)[0],h=ri!==last?`<h3 class="mgroup">${ri<9?esc(RANK[MRKS[ri]]||MRKS[ri]):'Other'}</h3>`:'';last=ri;return h+mCard(i);}).join('');};
+function renderWiki(){if(S.wiki.tab==='items')return renderItemsWiki();if(S.wiki.tab==='combos'&&COMBOS.length)return renderCombos();if(S.wiki.tab==='food'&&KITCHEN)return renderFood();if(S.wiki.tab==='food'&&CANTEEN)return renderCanteen();if(S.wiki.tab==='moga'&&MOGA.length)return renderMoga();if(S.wiki.tab==='fleet'&&FLEET.length)return renderFleet();if(S.wiki.tab==='arena'&&ARENA.length)return renderArena();if(S.wiki.tab==='skills'&&SKILL_INFO)return renderSkillsWiki();const w=S.wiki,list=monsterList();
   const opt=(k,vals,lab)=>`<label class="small muted wsel">${lab} <select data-act="wset" data-k="${k}">${vals.map(([v,t])=>`<option value="${esc(v)}"${w[k]===v?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
   return `<section class="stack">
     <div class="row"><h2>Monsters</h2><span class="small muted" id="mcount">${list.length} of ${MONSTERS.length}</span></div>
@@ -1664,7 +1804,7 @@ const CFLAG={a:'Alchemy',b:'Bomb',t:'Trap'};
 /* success rate with the chosen Books of Combos and skill, capped at 100; Bomber / Trap Master make bombs / traps always succeed */
 function comboRate(c){const w=S.wiki;if((c[5]==='b'&&w.cbomber)||(c[5]==='t'&&w.ctrap))return 100;return Math.max(0,Math.min(100,c[3]+(COMBO_BONUS[w.cbooks]||0)+w.cskill));}
 const comboQty=q=>q.length===1?'×'+q[0][0]:'×'+q[0][0]+'–'+q[q.length-1][0];
-const comboQtyTip=q=>q.length===1?'':q.map(([a,ch])=>a+' ('+ch+'%)').join(' · ');
+const comboQtyTip=q=>q.length===1||!q.some(x=>x[1])?'':q.map(([a,ch])=>a+' ('+ch+'%)').join(' · ');
 function comboList(){const w=S.wiki,q=norm(w.cq).trim();
   const out=COMBOS.filter(c=>{if(w.ccat!=='all'&&c[5]!==w.ccat)return false;if(!q)return true;return [c[2],...c[1]].some(i=>norm(items[i].n).includes(q)||norm(items[i].j).includes(q));});
   if(w.csort==='name')out.sort((a,b)=>items[a[2]].n.localeCompare(items[b[2]].n));
@@ -1683,10 +1823,10 @@ function renderCombos(){const w=S.wiki,list=comboList();
       <label class="small muted wsel">Sort <select data-act="wset" data-k="csort"><option value="list"${w.csort==='list'?' selected':''}>Combination List order</option><option value="name"${w.csort==='name'?' selected':''}>Result A–Z</option><option value="rate"${w.csort==='rate'?' selected':''}>Success: high to low</option></select></label>
     </div>
     <div class="panel wfilters cbonus">
-      <span class="wsel small muted">Books of Combos <span class="seg" role="group" aria-label="Books of Combos owned">${COMBO_BONUS.map((b,k)=>`<button type="button" data-act="cset" data-k="cbooks" data-v="${k}" aria-pressed="${w.cbooks===k}" title="${k?'Books 1 to '+k+': +'+b+'%':'No books'}">${k}</button>`).join('')}</span></span>
+      ${COMBO_BONUS.length>1?`<span class="wsel small muted">Books of Combos <span class="seg" role="group" aria-label="Books of Combos owned">${COMBO_BONUS.map((b,k)=>`<button type="button" data-act="cset" data-k="cbooks" data-v="${k}" aria-pressed="${w.cbooks===k}" title="${k?'Books 1 to '+k+': +'+b+'%':'No books'}">${k}</button>`).join('')}</span></span>`:''}
       ${COMBO_SKILL.length>1?`<label class="small muted wsel">Skill <select data-act="wset" data-k="cskill">${COMBO_SKILL.map(([v,t])=>`<option value="${v}"${w.cskill===v?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`:''}
-      ${skillByName('Bomber')?`<label class="small wsel"><input type="checkbox" data-act="cchk" data-k="cbomber"${w.cbomber?' checked':''}> Bomber</label>`:''}
-      ${skillByName('Trap Master')?`<label class="small wsel"><input type="checkbox" data-act="cchk" data-k="ctrap"${w.ctrap?' checked':''}> Trap Master</label>`:''}
+      ${BOMB_SKILL?`<label class="small wsel"><input type="checkbox" data-act="cchk" data-k="cbomber"${w.cbomber?' checked':''}> ${esc(BOMB_SKILL)}</label>`:''}
+      ${TRAP_SKILL?`<label class="small wsel"><input type="checkbox" data-act="cchk" data-k="ctrap"${w.ctrap?' checked':''}> ${esc(TRAP_SKILL)}</label>`:''}
       <span class="small muted">${COMBO_BONUS[w.cbooks]||w.cskill?`Success = base rate${COMBO_BONUS[w.cbooks]?` + ${COMBO_BONUS[w.cbooks]}% from the books`:''}${w.cskill?` ${w.cskill>0?'+':'−'} ${Math.abs(w.cskill)}% from the skill`:''}, up to 100%.`:'Showing the base success rate. Pick your books and skills to see your own rate.'}${COMBOS.some(c=>c[5]==='a')?' Alchemy combinations need the Alchemy skill or the Alchemy Guide.':''}</span>
     </div>
     <div class="ccards" id="ccards">${cCardsHTML(list)}</div>
@@ -1793,6 +1933,121 @@ function skillView(v){const t=v.k,I=SKILL_INFO[t]||[t,'',{}],acts=skills[t]||[];
     ${I[1]?`<p>${esc(I[1])}</p>`:''}
     <div class="box"><h3>Skills in this tree</h3><table class="grid sktbl"><thead><tr><th class="n">Points</th><th>Skill</th><th>Effect</th></tr></thead><tbody>${acts.map(a=>`<tr${a[0]<0?' class="neg"':''}><td class="n">${sgn(a[0])}</td><td><b>${esc(a[1])}</b></td><td>${esc((I[2]||{})[a[1]]||'')}</td></tr>`).join('')}</tbody></table>
     <p class="small muted">Negative skills come from negative points, usually from armor that gives minus points in this tree.</p></div>`;}
+/* re-render the page and put the caret back in the search box that was typed in */
+function reRender(t){const id=t.id,pos=t.selectionStart;render();const n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}}}
+/* ---- Wiki: the MH3U Canteen ---- */
+const ctSkill=n=>(CANTEEN.skills||{})[n];
+const ctSlot=x=>x==='Daily'?'<span class="ctrand">random skill</span>':x==='Drink'?'<span class="ctrand">random drink skill</span>':`<button type="button" class="ctsk" data-act="open-ct" data-t="${esc(x)}" title="${esc((ctSkill(x)||[])[3]||'')}">${esc(x)}</button>`;
+const ctIc=c=>((CANTEEN||{}).catIc||{})[c]?`<img class="ctic" src="${CANTEEN.catIc[c]}" alt="">`:'';
+const ctIng=n=>(CANTEEN.ingredients||[]).find(g=>g[1]===n)||null;
+const ctStars=n=>n?`<span class="q">${'★'.repeat(n)}</span>`:'';
+function ctMeal(a,b){const C=CANTEEN.cats,ia=C.indexOf(a),ib=C.indexOf(b);if(ia<0||ib<0)return null;const [x,y]=ia<=ib?[a,b]:[b,a];return CANTEEN.meals.find(m=>m[0]===x&&m[1]===y)||null;}
+const ctBonus=(m,k)=>{const b=Array.isArray(m[2])?m[2][k]:m[2];return b?`<span class="keff${b==='Tipsy'?' neg':''}">${esc(b)}</span>`:'<span class="muted small">No bonus</span>';};
+function renderCanteen(){const w=S.wiki,C=CANTEEN,views=[['meals','Meals'],['fskills','Felyne skills'],['ingr','Ingredients']];const kv=views.some(x=>x[0]===w.kview)?w.kview:'meals';
+  let body='';
+  if(kv==='meals'){
+    const gA=ctIng(w.ka2),gB=gA?ctIng(w.kb2):null,A=gA?gA[0]:'',B=gB?gB[0]:'',meal=A&&B?ctMeal(A,B):null,k=w.kst;
+    const q=norm(w.kq2).trim();
+    const rows=C.meals.filter(m=>!q||m[3].some(st=>st.some(x=>norm(x).includes(q)))||norm(JSON.stringify(m[2])).includes(q));
+    const styleSeg=`<div class="ctstyle"><b>Cooking style</b><span class="seg text" role="group" aria-label="Cooking style">${C.styles.map((st,i)=>`<button type="button" data-act="kset" data-k="kst" data-v="${i}" aria-pressed="${k===i}">${esc(st)}</button>`).join('')}</span></div>`;
+    const skillsOf=(m,i)=>m[3][i].map(x=>x==='Daily'||x==='Drink'?ctSlot(x):`<button type="button" class="ctsk" data-act="open-ct" data-t="${esc(x)}">${esc(x)}</button>`).join('');
+    /* one row per ingredient type: the meal it makes with the picked ingredient, and each ingredient of that type */
+    const partner=c=>{const m=ctMeal(A,c);if(!m)return '';const open=w.kexp.includes(c);
+      return `<details class="ctpart" data-keep="kexp" data-v="${esc(c)}"${open?' open':''}><summary><span class="ctplus">+</span>${ctIc(c)}<b>${esc(c)}</b><span class="ctsum">${ctBonus(m,k)}<span class="ctlist">${skillsOf(m,k)}</span></span></summary>
+        <div class="ctpbody"><div class="small muted">${esc(gA[1])} with each ${esc(c.toLowerCase())}: pick one to see the meal.</div>
+        <div class="kings">${C.ingredients.filter(g=>g[0]===c&&g[1]!==gA[1]).map(g=>`<button type="button" class="king" data-act="ctpick2" data-n="${esc(g[1])}" aria-pressed="${!!(gB&&gB[1]===g[1])}" title="${esc(g[3])}">${ctIc(c)}${esc(g[1])} ${ctStars(g[2])} ${gA[2]+g[2]?`<span class="small muted">health +${(gA[2]+g[2])*10}</span>`:''}</button>`).join('')}</div>
+        <div class="tscroll"><table class="grid ctmini"><thead><tr>${C.styles.map((st,i)=>`<th${i===k?' class="cur"':''}>${esc(st)}</th>`).join('')}</tr></thead><tbody><tr>${C.styles.map((st,i)=>`<td${i===k?' class="cur"':''}><div class="keffs">${ctBonus(m,i)}</div><div class="ctlist">${skillsOf(m,i)}</div></td>`).join('')}</tr></tbody></table></div></div></details>`;};
+    body=`<div class="panel pad kpick">
+      <div class="row"><b>${gA?'Your ingredient':'Pick an ingredient'}</b><span class="small muted">${!gA?'Then see what it makes with every other type.':''}</span>${gA?'<button type="button" class="btn ghost sm" data-act="ctclear">Clear</button>':''}</div>
+      ${gA?`<div class="ctpicked"><span class="king" aria-pressed="true">${ctIc(A)}${esc(gA[1])} ${ctStars(gA[2])}</span>${gB?`<span class="cop">+</span><span class="king" aria-pressed="true">${ctIc(B)}${esc(gB[1])} ${ctStars(gB[2])}</span>`:''}<span class="small muted">${esc(A)}${gB?' + '+esc(B):''}</span></div>`
+        :`<div class="kcats">${C.cats.map(c=>`<div class="kcat"><span class="kcname">${ctIc(c)}${esc(c)}</span><div class="kings">${C.ingredients.filter(g=>g[0]===c).map(g=>`<button type="button" class="king" data-act="ctpick" data-n="${esc(g[1])}" title="${esc(g[3])}">${esc(g[1])} ${ctStars(g[2])}</button>`).join('')}</div></div>`).join('')}</div>`}
+      ${styleSeg}
+      ${meal?`<div class="kresult"><div class="kpair">${ctIc(A)}<b>${esc(gA[1])}</b><span class="cop">+</span>${ctIc(B)}<b>${esc(gB[1])}</b><span class="muted small">· ${esc(C.styles[k])}${gA[2]+gB[2]?` · health +${(gA[2]+gB[2])*10}`:''}</span></div><div class="keffs">${ctBonus(meal,k)}</div><div class="ctskills">${meal[3][k].map(x=>{const S2=ctSkill(x);return x==='Daily'||x==='Drink'?`<div>${ctSlot(x)} <span class="small muted">${x==='Drink'?'one of the skills drinks can give, changes daily':'one of the day’s random skills'}</span></div>`:`<div><button type="button" class="ctsk" data-act="open-ct" data-t="${esc(x)}">${esc(x)}</button> <span class="small muted">${esc(S2?S2[3]:'')}</span></div>`;}).join('')}</div></div>`:''}
+      ${gA?`<div class="ctparts"><div class="small muted">What ${esc(gA[1])} makes with each type (bonus and skills for ${esc(C.styles[k])}). Open a type to see each ingredient and every cooking style.</div>${C.cats.map(partner).join('')}</div>`:''}
+    </div>
+    <div class="panel pad">
+      <div class="row"><h3>All meals</h3><input id="wkq2" type="search" placeholder="Find a skill or bonus…" value="${esc(w.kq2)}" aria-label="Find a skill" autocomplete="off" style="max-width:260px"></div>
+      <p class="small muted">The meal depends on the two ingredient types and the cooking style. Fixed skills always come with the meal; random skills change from day to day. Click a skill to see every way to get it.</p>
+      <div class="tscroll"><table class="grid cttbl"><thead><tr><th>Ingredients</th>${C.styles.map((st,i)=>`<th${meal&&i===k?' class="cur"':''}>${esc(st)}</th>`).join('')}</tr></thead><tbody>${rows.map(m=>`<tr${meal===m?' class="hl"':''}><td class="kcpair">${ctIc(m[0])}${esc(m[0])} <span class="cop">+</span> ${ctIc(m[1])}${esc(m[1])}</td>${m[3].map((sk,i)=>`<td${meal===m&&i===k?' class="cur"':''}><div class="keffs">${ctBonus(m,i)}</div><div class="ctlist">${sk.map(ctSlot).join('')}</div></td>`).join('')}</tr>`).join('')||'<tr><td colspan="5" class="muted">No meal gives that.</td></tr>'}</tbody></table></div>
+    </div>`;
+  }else if(kv==='fskills'){
+    const q=norm(w.kq).trim(),list=Object.entries(C.skills).filter(([n,x])=>!q||norm(n).includes(q)||norm(x[3]).includes(q));
+    body=`<div class="panel wfilters"><input id="wkq" type="search" placeholder="Search Felyne skills…" value="${esc(w.kq)}" aria-label="Search Felyne skills" autocomplete="off"><span class="small muted wnote">Skills come from the meal for the next quest. "Fixed" skills always come with a certain meal (see Meals); the others only show up as the day's random skills, from food, drinks or both.</span></div>
+    <div class="fcards" id="fcards">${ctCardsHTML(list)}</div>`;
+  }else{
+    body=`<div class="panel"><h3>Ingredients</h3><p class="small muted">Each ingredient type has better ingredients you unlock with quests and Village requests. Each star adds +10 to maximum health (up to +50 in total, health 150). Unlocking a better ingredient replaces the weaker ones.</p>
+      <div class="tscroll"><table class="grid"><thead><tr><th>Type</th><th>Ingredient</th><th>Quality</th><th>How to unlock</th></tr></thead><tbody>${C.ingredients.map(g=>`<tr><td>${esc(g[0])}</td><td><b>${esc(g[1])}</b></td><td>${g[2]?'★'.repeat(g[2]):'—'}</td><td class="small">${esc(g[3])}</td></tr>`).join('')}</tbody></table></div></div>`;
+  }
+  return `<section class="stack">
+    <div class="row"><h2>Food</h2><span class="small muted">Canteen</span></div>
+    <details class="panel khow" data-keep="khow"${w.khow?' open':''}><summary><b>How the Canteen works</b></summary><ol class="small">
+      <li>Pick two ingredients and a cooking style (Saute, Stew, Steam or Fry). The two ingredient types and the style decide the meal's bonus (Attack Up, Defense Up…) and its skills.</li>
+      <li>Some meals always give certain Felyne skills ("fixed"); the other skill slots are random and change every day.</li>
+      <li>Better ingredients (more stars) raise your maximum health: +10 for each star, up to +50.</li>
+      <li>"Fresh" ingredients add +25 stamina each and make the meal's skills more likely; a meal voucher makes every ingredient fresh.</li>
+      <li>Meal bonuses and skills last for the next quest. If you faint you lose the stat bonuses, unless you have Felyne Foodie.</li></ol></details>
+    <div class="panel wfilters"><span class="seg kviews" role="group" aria-label="Food section">${views.map(([v,t])=>`<button type="button" data-act="kset" data-k="kview" data-v="${v}" aria-pressed="${kv===v}">${t}</button>`).join('')}</span></div>
+    ${body}
+  </section>`;}
+const ctCard=([n,x])=>`<button type="button" class="fcard" data-act="open-ct" data-t="${esc(n)}"><b>${esc(n)}</b><span class="feff">${esc(x[3])}</span><span class="iways">${x[0]?'<span>Food</span>':''}${x[1]?'<span>Drink</span>':''}${x[2]?'<span>Fixed</span>':''}</span><span class="small ctmore">How to get it ›</span></button>`;
+/* drawer: every way to get one Canteen skill */
+function ctSkillView(v){const n=v.k,x=ctSkill(n)||[0,0,0,''],C=CANTEEN;
+  const ways=[];C.meals.forEach(m=>m[3].forEach((sk,i)=>{if(sk.includes(n))ways.push([i,m]);}));ways.sort((a,b)=>a[0]-b[0]);
+  const ingList=c=>C.ingredients.filter(g=>g[0]===c).map(g=>esc(g[1])+(g[2]?' '+'★'.repeat(g[2]):'')).join(', ');
+  return `<div class="dtitle"><h2>${esc(n)}</h2><div class="small muted">Felyne skill (Canteen)</div></div>
+    <p>${esc(x[3])}</p>
+    <div class="box"><h3>Fixed: always comes with these meals</h3>${ways.length?`<div class="lines" style="padding:0">${ways.map(([i,m])=>`<div class="ctway"><div class="ctwhead"><span class="ctstylebadge">${esc(C.styles[i])}</span>${ctIc(m[0])}<b>${esc(m[0])}</b><span class="cop">+</span>${ctIc(m[1])}<b>${esc(m[1])}</b><span class="spacer"></span>${ctBonus(m,i)}</div>
+      <div class="small muted">${esc(m[0])}: ${ingList(m[0])}</div>${m[0]!==m[1]?`<div class="small muted">${esc(m[1])}: ${ingList(m[1])}</div>`:''}</div>`).join('')}</div>`:'<p class="small muted" style="margin:0">No meal always gives it.</p>'}</div>
+    <div class="box"><h3>Random</h3><p class="small muted" style="margin:0">${x[0]||x[1]?`It can also be one of the day's random skills from ${x[0]&&x[1]?'food or drinks':x[0]?'food':'drinks'}: any meal with a random skill slot may give it that day. Fresh ingredients make the meal's skills more likely.`:'It never comes as a random skill.'}</p></div>`;}
+const ctCardsHTML=list=>list.map(ctCard).join('')||'<p class="muted">No Felyne skill matches.</p>';
+function renderCTRows(){render();}
+/* ---- Wiki: Moga Woods (MH3U) ---- */
+function renderMoga(){const w=S.wiki,q=norm(w.mq).trim(),tl={Both:'Any time',Day:'Day',Night:'Night'};
+  const list=MOGA.map(([n,rows])=>[n,rows.filter(r=>(w.mtime==='all'||r[0]===w.mtime||r[0]==='Both')&&(!q||norm(n).includes(q)||norm((items[r[2]]||{}).n).includes(q)))]).filter(([n,rows])=>rows.length);
+  return `<section class="stack">
+    <div class="row"><h2>Moga Woods</h2><span class="small muted" id="mgcount">${list.length} monsters</span></div>
+    <div class="panel wfilters">
+      <input id="wmq" type="search" placeholder="Search a monster or an item…" value="${esc(w.mq)}" aria-label="Search Moga Woods" autocomplete="off">
+      <span class="wsel small muted">Time <span class="seg" role="group" aria-label="Time of day">${[['all','All'],['Day','Day'],['Night','Night']].map(([v,t])=>`<button type="button" data-act="kset" data-k="mtime" data-v="${v}" aria-pressed="${w.mtime===v}">${t}</button>`).join('')}</span></span>
+      <span class="small muted wnote">What each monster gives when you slay or capture it in Moga Woods, and at what time of day. Stars mark rare commodities (★ to ★★★★★), which the Argosy takes in Rare Trades.</span>
+    </div>
+    <div class="mgcards">${list.map(([n,rows])=>{const mi=mByName.get(n),m=MONSTERS[mi]||{};return `<div class="mgcard"><button type="button" class="mgh" data-act="open-m" data-i="${mi}">${m.ic?`<img class="micon-sm" src="${m.ic}" alt="">`:''}<b>${esc(n)}</b></button><div class="chips">${rows.map(([t,cs,it,k,c])=>items[it]?`<button type="button" class="chip" data-act="item" data-i="${it}">${idot(it)}${esc(items[it].n)}${cs?` <span class="q">${'★'.repeat(cs)}</span>`:''} <span class="pct">${t!=='Both'?esc(tl[t])+' · ':''}${k?'slay '+k+'%':''}${k&&c?' · ':''}${c?'capture '+c+'%':''}</span></button>`:'').join('')}</div></div>`;}).join('')||'<p class="muted">Nothing matches.</p>'}</div>
+  </section>`;}
+/* ---- Wiki: the Argosy hunting fleet (MH3U) ---- */
+function renderFleet(){const w=S.wiki,q=norm(w.fq).trim(),types=[...new Set(FLEET.map(r=>r[0]))];
+  const rows=FLEET.filter(r=>(w.ftype==='all'||r[0]===w.ftype)&&(w.frank==='all'||!r[3]||r[3]===w.frank)&&(!q||norm((items[r[4]]||{}).n).includes(q)||norm(r[2]).includes(q)));
+  const by={};rows.forEach(r=>{const k=r[0]+'|'+r[2];(by[k]=by[k]||[]).push(r);});
+  return `<section class="stack">
+    <div class="row"><h2>Argosy</h2><span class="small muted">Hunting fleet</span></div>
+    <div class="panel wfilters">
+      <input id="wfq" type="search" placeholder="Search an item or a place…" value="${esc(w.fq)}" aria-label="Search the hunting fleet" autocomplete="off">
+      <span class="wsel small muted">Type <span class="seg" role="group" aria-label="Fleet type">${[['all','All'],...types.map(t=>[t,t])].map(([v,t])=>`<button type="button" data-act="kset" data-k="ftype" data-v="${esc(v)}" aria-pressed="${w.ftype===v}">${esc(t)}</button>`).join('')}</span></span>
+      <span class="wsel small muted">Rank <span class="seg" role="group" aria-label="Rank">${[['all','All'],['LR','Low'],['HR','High'],['G','G']].map(([v,t])=>`<button type="button" data-act="kset" data-k="frank" data-v="${v}" aria-pressed="${w.frank===v}">${t}</button>`).join('')}</span></span>
+      <span class="small muted wnote">What the fleet can bring back from each place, by fleet level: amount and chance.</span>
+    </div>
+    ${Object.entries(by).map(([k,rs],x)=>{const [t,loc]=k.split('|');const lv=[...new Set(rs.map(r=>r[1]))].sort((a,b)=>a-b);
+      return `<details class="panel grp"${x<3||q?' open':''}><summary><b>${esc(loc)}</b> <span class="muted small">${esc(t)}</span><span class="cnt">${rs.length}</span></summary>${lv.map(l=>`<div class="mdrop"><div class="small muted">Level ${l}</div><div class="chips">${rs.filter(r=>r[1]===l).map(r=>items[r[4]]?`<button type="button" class="chip" data-act="item" data-i="${r[4]}">${idot(r[4])}${esc(items[r[4]].n)} <span class="q">×${r[5]}</span> <span class="pct">${r[6]}%</span>${r[3]?` <span class="rkb">${esc(r[3])}</span>`:''}</button>`:'').join('')}</div></div>`).join('')}</details>`;}).join('')||'<p class="muted">Nothing matches.</p>'}
+  </section>`;}
+/* ---- Wiki: arena quests (MH3U) ---- */
+const arChip=([it,p,a],showPct)=>items[it]?`<button type="button" class="chip" data-act="item" data-i="${it}">${idot(it)}${esc(items[it].n)}${a>1?` <span class="q">×${a}</span>`:''}${showPct||p>=100?` <span class="pct">${p}%</span>`:''}</button>`:'';
+function renderArena(){
+  return `<section class="stack">
+    <div class="row"><h2>Arena</h2><span class="small muted">${ARENA.length} arena quests</span></div>
+    <p class="small muted">S, A and B are the clear times for each grade. Each card shows the coins the quest gives (the chance only when it is 100%); open a quest for every reward and its chance.</p>
+    <div class="arcards">${ARENA.map(([n,goal,loc,rw,np,tm,rws,mons],k)=>{const coins=rws.filter(([it])=>items[it]&&/ Coin$/.test(items[it].n));
+      return `<button type="button" class="arcard" data-act="open-ar" data-i="${k}"><span class="row"><b>${esc(n)}</b><span class="spacer"></span><span class="small muted">${fmt(rw)}z</span></span>
+      <span class="small muted">${esc(String(goal).replace(/[\[\]]/g,''))} · ${esc(loc)}</span>
+      <span class="artimes">${['S','A','B'].map((g,j)=>tm[j]?`<span><b>${g}</b> ${esc(tm[j])}</span>`:'').join('')}</span>
+      ${mons.length?`<span class="armons">${mons.map(mn=>{const mi=mByName.get(mn);return mi!=null&&MONSTERS[mi].ic?`<img class="ii" src="${MONSTERS[mi].ic}" alt="">${esc(mn)}`:esc(mn);}).join(' · ')}</span>`:''}
+      ${coins.length?`<span class="arcoins">${coins.map(([it,p,a])=>`<span class="chip">${idot(it)}${esc(items[it].n)}${a>1?` <span class="q">×${a}</span>`:''}${p>=100?` <span class="pct">${p}%</span>`:''}</span>`).join('')}</span>`:''}</button>`;}).join('')}</div>
+  </section>`;}
+function arenaView(v){const [n,goal,loc,rw,np,tm,rws,mons]=ARENA[v.i];
+  return `<div class="dtitle"><h2>${esc(n)}</h2><div class="small muted">Arena quest · ${esc(loc)}</div></div>
+    <p>${esc(String(goal).replace(/[\[\]]/g,''))}</p>
+    <div class="box"><h3>Grades</h3><div class="statgrid">${['S','A','B'].map((g,j)=>tm[j]?`<div class="kv"><span>${g} rank</span><b>${esc(tm[j])}</b><small>clear within</small></div>`:'').join('')}<div class="kv"><span>Reward money</span><b>${fmt(rw)}z</b></div></div></div>
+    ${mons.length?`<div class="box"><h3>Monsters</h3><div class="chips">${mons.map(mn=>{const mi=mByName.get(mn);return mi!=null?`<button type="button" class="chip" data-act="open-m" data-i="${mi}">${MONSTERS[mi].ic?`<img class="ii" src="${MONSTERS[mi].ic}" alt="">`:''}${esc(mn)}</button>`:`<span class="chip">${esc(mn)}</span>`;}).join('')}</div></div>`:''}
+    <div class="box"><h3>Rewards</h3><div class="chips">${rws.map(r=>arChip(r,true)).join('')}</div>
+      <p class="small muted" style="margin:8px 0 0">The game's data has one reward list per arena quest, the same for every grade. Some players report getting more rewards with a better grade, but no source confirms it for this game.</p></div>`;}
 const skillName=(tree,pts,fb)=>((skills[tree]||[]).find(a=>a[0]===pts)||[0,fb])[1];
 function hazards(m){const out=[];
   if(m.roar)out.push(m.roar==='large'?['Loud roar',`stopped by ${skillName('HearProtct',15,'High Grade Earplug')}`]:['Roar',`stopped by ${skillName('HearProtct',10,'Earplug')}`]);
@@ -1801,37 +2056,34 @@ function hazards(m){const out=[];
   return out;}
 const cm1=v=>(Math.round(v*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
 const pctOf=x=>x>0?(Math.round(x*1000)/10)+'%':'—';
-function monsterView(v){const m=MONSTERS[v.i],W=mWeak(m),P=[];
+function monsterView(v){const m=MONSTERS[v.i],W=mWeak(m),P=[];const HZ=m.hzs?(m.hzs[v.hs|0]||m.hzs[0])[1]:m.hz;
   const qs=m.q||[];const hpq=qs.map(q=>Math.round(m.hp*(q[4]||1))).filter(Boolean);
   const pic=m.img?AIMG+m.img[0]+'/revision/latest/scale-to-width-down/560':'';
-  const crowns=m.cr&&m.sz?`<div class="mcrowns">${[['Mini crown','≤',0],['Silver crown','≥',1],['Gold crown','≥',2]].map(([n,s,k])=>`<div class="kv"><span>${gi(n)}${esc(n)}</span><b>${s} ${cm1(m.sz*m.cr[k]/100)} cm</b><small>${s} ${m.cr[k]}% of base size</small></div>`).join('')}</div>`:'';
+  const crowns=m.crc?`<div class="mcrowns">${[['Mini crown','≤',0],['Silver crown','≥',2],['Gold crown','≥',3]].map(([n,s,k])=>`<div class="kv"><span>${gi(n)}${esc(n)}</span><b>${s} ${cm1(m.crc[k])} cm</b><small>${s} ${Math.round(m.crc[k]/m.crc[1]*100)}% of average</small></div>`).join('')}</div>`:m.cr&&m.sz?`<div class="mcrowns">${[['Mini crown','≤',0],['Silver crown','≥',1],['Gold crown','≥',2]].map(([n,s,k])=>`<div class="kv"><span>${gi(n)}${esc(n)}</span><b>${s} ${cm1(m.sz*m.cr[k]/100)} cm</b><small>${s} ${m.cr[k]}% of base size</small></div>`).join('')}</div>`:'';
   const wrow=(label,arr,icon)=>`<div class="mwrow"><span class="small muted">${label}</span><div class="mwcells">${arr.map(([n,s])=>`<span class="mwcell">${icon?gi(n):''}<span>${esc(n)}</span>${starHTML(s)}</span>`).join('')}</div></div>`;
   P.push(`<div class="mtop">
     <figure class="mpic">${pic?`<img class="mpic-r" src="${pic}" alt="${esc(m.n)}">`:''}<img class="mpic-ic" src="${m.ic||''}" alt="${pic?'':esc(m.n)}"${pic?' hidden':''}>${m.img&&m.img[1]!==GAME.short?`<figcaption class="small muted">Picture from ${esc(m.img[1])}</figcaption>`:''}</figure>
     <div class="mfacts">
       <div class="dtitle"><div class="row">${m.ic?`<img class="micon-sm" src="${m.ic}" alt="">`:''}<h2>${esc(m.n)}</h2></div>${m.j?`<div class="jp">${esc(m.j)}</div>`:''}<div class="small muted">${esc(m.t)}${m.sm?' · small monster':''}</div></div>
       ${m.d?`<p class="mdesc">${esc(m.d)}</p>`:''}
-      <div class="statgrid"><div class="kv"><span>Base HP</span><b>${fmt(m.hp)}</b>${hpq.length?`<small>${fmt(Math.min(...hpq))} to ${fmt(Math.max(...hpq))} in quests</small>`:''}</div>${m.sz?`<div class="kv"><span>Base size</span><b>${cm1(m.sz)} cm</b></div>`:''}</div>
+      ${m.hp||m.sz||m.crc?`<div class="statgrid">${m.hp?`<div class="kv"><span>Base HP</span><b>${fmt(m.hp)}</b>${hpq.length?`<small>${fmt(Math.min(...hpq))} to ${fmt(Math.max(...hpq))} in quests</small>`:''}</div>`:''}${m.sz?`<div class="kv"><span>Base size</span><b>${cm1(m.sz)} cm</b></div>`:''}${m.crc?`<div class="kv"><span>Average size</span><b>${cm1(m.crc[1])} cm</b></div>`:''}</div>`:''}
+      ${m.loc?`<div class="small muted">Found in: ${esc(m.loc)}</div>`:''}
       ${crowns}
-      <div class="mweakbox">${wrow('Weapon',W.wp,false)}${wrow('Element',W.el,true)}${wrow('Status',W.st,true)}</div>
+      <div class="mweakbox">${wrow('Weapon',W.wp,!!ICONS.Cut)}${wrow('Element',W.el,true)}${W.st.length?wrow('Status',W.st,true):''}</div>${m.hzs?'<div class="small muted">Weak points use the first hitzone state ('+esc(m.hzs[0][0])+').</div>':''}
       ${hazards(m).length?`<div class="mhaz">${hazards(m).map(([a,b])=>`<span class="chip"><b>${esc(a)}</b> <span class="muted">${esc(b)}</span></span>`).join('')}</div>`:''}
     </div></div>`);
   P.push('<h2 class="msec">Detailed stats</h2>');
   /* hitzones */
-  if(m.hz&&m.hz.length){
+  if(HZ&&HZ.length){const mm={hz:HZ};
     const cols=[['Cut',1,100],['Impact',2,100],['Shot',3,100],...ELEMS.map((e,x)=>[e,4+x,50]),['KO',9,150]];
-    const best=cols.map(([,k])=>Math.max(...m.hz.map(r=>r[k])));
-    const bestEl=ELEMS.map(e=>[e,...hzBest(m,HZK[e])]).sort((a,b)=>b[2]-a[2])[0];
-    const sum=[['Cut',1],['Impact',2],['Shot',3]].map(([n,k])=>{const [p,val]=hzBest(m,k);return `<span class="chip"><b>${n}</b> ${esc(p)} <span class="muted">${val}</span></span>`;}).join('')
-      +(bestEl&&bestEl[2]>0?`<span class="chip"><b>Element</b> ${gi(bestEl[0])}${esc(bestEl[0])} on ${esc(bestEl[1])} <span class="muted">${bestEl[2]}</span></span>`:'')
-      +(hzBest(m,9)[1]>0?`<span class="chip"><b>KO</b> ${esc(hzBest(m,9)[0])} <span class="muted">${hzBest(m,9)[1]}</span></span>`:'');
-    P.push(`<div class="box"><h3>Hitzones</h3><div class="small muted">How much damage each part takes, in %. Higher is better; the best part for each column is outlined.</div>
-      <div class="mhzsum"><span class="small muted">Best place to hit</span>${sum}</div>
-      <div class="tscroll"><table class="grid mhz"><thead><tr><th>Part</th>${cols.map(([n],x)=>`<th class="n${x===3||x===8?' sep':''}" title="${esc(n)}">${ICONS[n]?gi(n):esc(n)}</th>`).join('')}</tr></thead><tbody>
-      ${m.hz.map(r=>`<tr><th scope="row">${esc(r[0])}</th>${cols.map(([,k,mx],x)=>`<td class="n hz${r[k]===best[x]&&r[k]>0?' best':''}${x===3||x===8?' sep':''}" style="--h:${Math.min(1,r[k]/mx).toFixed(2)}">${r[k]}</td>`).join('')}</tr>`).join('')}
+    const best=cols.map(([,k])=>Math.max(...HZ.map(r=>r[k])));
+    /* which rows hold a breakable part (br[5] lists the part's hitzone rows) */
+    const brk={};(m.br||[]).forEach(b=>(b[5]||[]).forEach(r=>(brk[r]=brk[r]||[]).push(b)));
+    const brTag=(r,b)=>`<span class="hzbr${b[2]==='cut'?' cut':''}" title="${esc(b[0])}: ${b[2]==='cut'?'can be cut off':'breakable'}">${b[2]==='cut'?'✂ cut off':'✦ breaks'}${b[0]!==r?' · '+esc(b[0]):''}</span>`;
+    P.push(`<div class="box"><div class="row"><h3>Hitzones</h3><span class="spacer"></span>${m.hzs?`<div class="seg mhzst" role="group" aria-label="Monster state">${m.hzs.map((h,k)=>`<button type="button" data-act="mhzs" data-v="${k}" aria-pressed="${k===(v.hs|0)}">${esc(h[0])}</button>`).join('')}</div>`:''}</div><div class="small muted">How much damage each part takes, in %. Higher is better; the best part for each column is outlined. ${gi('Cut')}Cut, ${gi('Impact')}Impact and ${gi('Shot')}Shot are the weapon damage types (blades, blunt weapons, bowguns and bows).${(m.br||[]).length?' <span class="hzbr">✦ breaks</span> marks the parts you can break.':''}${m.hzs?' The values change with the monster\'s state: pick one above.':''}</div>
+      <div class="tscroll"><table class="grid mhz"><thead><tr><th>Part</th>${cols.map(([n],x)=>`<th class="n${x===3||x===8?' sep':''}" title="${esc(n)}">${ICONS[n]?gi(n)+`<span class="sr">${esc(n)}</span>`:esc(n)}</th>`).join('')}</tr></thead><tbody>
+      ${HZ.map(r=>`<tr><th scope="row"><b>${esc(r[0])}</b>${(brk[r[0]]||[]).map(b=>brTag(r[0],b)).join('')}</th>${cols.map(([,k,mx],x)=>`<td class="n hz${r[k]===best[x]&&r[k]>0?' best':''}${x===3||x===8?' sep':''}" style="--h:${Math.min(1,r[k]/mx).toFixed(2)}">${r[k]}</td>`).join('')}</tr>`).join('')}
       </tbody></table></div></div>`);}
-  /* part breaks */
-  if(m.br&&m.br.length) P.push(`<div class="box"><h3>Breakable parts</h3><div class="lines" style="padding:0">${m.br.map(([n,fl,dmg,all,bh])=>`<div class="line"><span><b>${esc(n)}</b>${dmg==='cut'?' <span class="pill">cut it off</span>':''}</span><span class="small muted">${[fl?`breaks after ${fl} flinch${fl>1?'es':''}`:'',dmg==='cut'?'cutting damage only':dmg?esc(dmg)+' damage only':'',all?'needs every part of it broken':'',bh?`only below ${Math.round(bh*100)}% HP`:''].filter(Boolean).join(' · ')||'breaks with damage'}</span></div>`).join('')}</div></div>`);
   /* status tolerance */
   if(m.tol){const rows=MSTATUS.map(([k,n])=>{const t=m.tol[k];
       if(!t)return `<tr><th scope="row">${gi(n)}${esc(n)}</th><td colspan="5" class="muted">Immune</td></tr>`;
@@ -1839,15 +2091,26 @@ function monsterView(v){const m=MONSTERS[v.i],W=mWeak(m),P=[];
       return `<tr><th scope="row">${gi(n)}${esc(n)}</th><td class="n">${t[0]}</td><td class="n">+${t[1]}</td><td class="n">${secs(poison?t[6]:t[4])}</td><td>${t[2]} every ${secs(t[3])}</td><td>${poison?`${t[4]} every ${secs(t[5])} · ${fmt(t[4]*Math.floor(t[6]/(t[5]||1)))} total`:'—'}</td></tr>`;}).join('');
     P.push(`<div class="box"><h3>Status tolerance</h3><div class="tscroll"><table class="grid"><thead><tr><th>Status</th><th class="n">First time</th><th class="n">Each time after</th><th class="n">Lasts</th><th>Build-up wears off</th><th>Damage</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="small muted">The amount of status needed starts at "First time" and goes up by "Each time after" every time the monster is affected. Our source does not give the maximum, so it is not shown.</div></div>`);}
+  else if(m.str)P.push(`<div class="box"><h3>Status</h3><div class="mwcells mstcells">${Object.entries(m.str).map(([n,v])=>`<span class="mwcell">${gi(n)}<span>${esc(n)}</span>${starHTML(v)}</span>`).join('')}</div>
+      <div class="small muted">How well each status works on this monster: ★★★ works very well, ★ works poorly. Ratings from <a href="https://mhkita.com/mh3u/monster/big" target="_blank" rel="noopener">mhkita.com</a>; the exact numbers (how much it takes, how long it lasts) are not known for ${esc(GAME.short)}.</div></div>`);
+  else if(HZ&&HZ.length)P.push(`<div class="box"><h3>Status</h3><p class="small muted" style="margin:0">No status data yet for ${esc(GAME.short)} monsters (how much poison, paralysis, sleep, slime, KO or exhaust it takes, and how long it lasts). None of the sources this site uses has these numbers for this game.</p></div>`);
+  /* part breaks */
+  if(m.br&&m.br.length) P.push(`<div class="box"><h3>Breakable parts</h3><div class="lines" style="padding:0">${m.br.map(([n,fl,dmg,all,bh,hr])=>`<div class="line"><span><b>${esc(n)}</b>${dmg==='cut'?' <span class="pill">cut it off</span>':''}</span><span class="small muted">${[hr&&hr.length&&(hr.length>1||hr[0]!==n)?'hitzone: '+hr.map(esc).join(', '):'',fl?`breaks after ${fl} flinch${fl>1?'es':''}`:'',dmg==='cut'?'cutting damage only':dmg?esc(dmg)+' damage only':'',all?'needs every part of it broken':'',bh?`only below ${Math.round(bh*100)}% HP`:''].filter(Boolean).join(' · ')||'breaks with damage'}</span></div>`).join('')}</div></div>`);
   /* drops */
   if(m.dr){const rks=Object.keys(m.dr);if(!rks.includes(v.rk))v.rk=rks[0];
     const rl=k=>k==='1-2★'?'1–2★ quests':(RANK[k]||k);
     P.push(`<div class="box"><div class="row"><h3>Materials</h3><span class="spacer"></span><div class="seg" role="group" aria-label="Rank">${rks.map(k=>`<button type="button" data-act="mrank" data-v="${esc(k)}" aria-pressed="${k===v.rk}">${esc(rl(k))}</button>`).join('')}</div></div>
       ${m.dr[v.rk].map(([src,lst])=>`<div class="mdrop"><div class="small muted">${esc(src)}</div><div class="chips">${lst.map(([it,p,a])=>items[it]?`<button type="button" class="chip" data-act="item" data-i="${it}">${idot(it)}${esc(items[it].n)}${a>1?` <span class="q">×${a}</span>`:''} <span class="pct">${p}%</span></button>`:'').join('')}</div></div>`).join('')}</div>`);}
+  /* Moga Woods (MH3U) */
+  if(m.moga&&m.moga.length){const tl={Both:'Any time',Day:'Day',Night:'Night'};const by={};m.moga.forEach(r=>(by[r[0]]=by[r[0]]||[]).push(r));
+    P.push(`<div class="box"><h3>Moga Woods</h3><div class="small muted">Rewards for hunting this monster in Moga Woods: chance when you slay it and when you capture it.</div>${Object.keys(by).map(t=>`<div class="mdrop"><div class="small muted">${esc(tl[t]||t)}</div><div class="chips">${by[t].map(([,cs,it,k,c])=>items[it]?`<button type="button" class="chip" data-act="item" data-i="${it}">${idot(it)}${esc(items[it].n)}${cs?` <span class="q">${'★'.repeat(cs)}</span>`:''} <span class="pct">${k?'slay '+k+'%':''}${k&&c?' · ':''}${c?'capture '+c+'%':''}</span></button>`:'').join('')}</div></div>`).join('')}</div>`);}
   /* quests */
   if(qs.length){const by={};qs.forEach(q=>(by[q[0]]=by[q[0]]||[]).push(q));
     const order=Object.keys(GAME.hubs||{});const hubs=Object.keys(by).sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99);
-    P.push(`<div class="box"><h3>Quests</h3><div class="small muted">Every quest this monster appears in, with the quest's goal. HP is the monster's real HP in that quest; Attack, Defense and Status are that quest's multipliers.</div>${hubs.map((h,x)=>{const rows=by[h].sort((a,b)=>a[1]-b[1]||a[2].localeCompare(b[2]));
+    const mult=qs.some(q=>q[4]!=null);
+    if(!mult){P.push(`<div class="box"><h3>Quests</h3><div class="small muted">Every quest this monster appears in, with the quest's goal.${qs.some(q=>q[14])?' <span class="rkb">Intruder</span> means it can show up uninvited when the quest is unstable.':''}</div>${hubs.map((h,x)=>{const rows=by[h].sort((a,b)=>a[1]-b[1]||a[2].localeCompare(b[2]));
+      return `<details class="grp"${x===0?' open':''}><summary>${esc(hubName(h))}<span class="cnt">${rows.length}</span></summary><div class="lines" style="padding:0">${rows.map(q=>`<div class="line"><span>${q[12]?`<span class="rkb">${esc(RANK[q[12]]||q[12])}</span> `:''}<span class="stars">${'★'.repeat(q[1]||0)}</span> <b>${esc(q[2])}</b>${q[14]?' <span class="rkb">Intruder</span>':''}</span><span class="small muted">${esc(q[3])}${q[13]?' · '+esc(q[13].replace(/[\[\]]/g,'')):''}</span></div>`).join('')}</div></details>`;}).join('')}</div>`);}
+    else P.push(`<div class="box"><h3>Quests</h3><div class="small muted">Every quest this monster appears in, with the quest's goal. HP is the monster's real HP in that quest; Attack, Defense and Status are that quest's multipliers.</div>${hubs.map((h,x)=>{const rows=by[h].sort((a,b)=>a[1]-b[1]||a[2].localeCompare(b[2]));
       return `<details class="grp"${x===0?' open':''}><summary>${esc(hubName(h))}<span class="cnt">${rows.length}</span></summary><div class="tscroll"><table class="grid mq"><thead><tr><th>Quest</th><th class="n">HP</th><th class="n">Attack</th><th class="n">Defense</th><th class="n">Status</th><th>Crowns</th></tr></thead><tbody>
       ${rows.map(q=>`<tr><td>${['low-rank','high-rank','g-rank'].includes(h)||!q[12]?'':`<span class="rkb">${esc(RANK[q[12]]||q[12])}</span> `}<span class="stars">${q[12]==='G'&&h!=='village'?'G':''}${'★'.repeat(q[1]||0)}</span> ${esc(q[2])}${q[11]>1?` <span class="muted">(×${q[11]})</span>`:''}<div class="small muted">${esc(q[3])}${q[13]?' · '+esc(q[13]):''}</div></td><td class="n">${fmt(Math.round(m.hp*(q[4]||1)))}</td><td class="n">×${q[5]??'—'}</td><td class="n">×${q[6]??'—'}</td><td class="n">×${q[7]??'—'}</td><td class="small">${(q[8]||[]).some(x=>x>0)?[['Mini crown',0],['Silver crown',1],['Gold crown',2]].filter(([,k])=>q[8][k]>0).map(([n,k])=>`${gi(n)}${pctOf(q[8][k])}`).join(' '):'<span class="muted">—</span>'}</td></tr>`).join('')}
       </tbody></table></div></details>`;}).join('')}</div>`);}
@@ -1872,6 +2135,13 @@ document.addEventListener('submit',e=>{
   else if(f==='rename'){const name=$('#rename-name').value.trim();if(name){curSet().name=name;save();}render();}
   else if(f==='newbag'){const name=$('#newbag-name').value.trim();if(!name||S.bags.length>=MAX_BAGS)return;const id=Math.max(...S.bags.map(s=>s.id))+1;S.bags.push(blankBag(id,name));S.curBag=id;S.newBag=false;save();render();}
   else if(f==='bag-rename'){const name=$('#bag-rename-name').value.trim();if(name){curBag().name=name;save();}render();}
+  else if(f==='charm'){const r=readCharmForm();if(r.err){const m=$('#charm-msg');if(m)m.textContent=r.err;return;}
+    const set=curSet();
+    if(S.charmEdit!=null){const c=S.charms.find(x=>x.id===S.charmEdit);if(c){Object.assign(c,r.c);
+        S.sets.forEach(x=>{if(x.charm===c.id)x.decos=x.decos.filter(d=>d.p!=='Talisman'||d.pos+decos[d.i].sl<=c.sl);});}S.charmEdit=null;}
+    else if(S.charms.length<MAX_CHARMS){const id=Math.max(0,...S.charms.map(x=>x.id))+1;S.charms.push(Object.assign({id},r.c));
+      if(set.charm!=null)dropDecos(set,'Talisman');set.charm=id;}
+    save();render();}
 });
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]');if(!t||t.disabled)return;
@@ -1886,17 +2156,23 @@ function onClick(t,act,d){
   switch(act){
     case 'tab':S.tab=d.tab;save();render();window.scrollTo(0,0);break;
     case 'mode':S.mode=d.mode==='wiki'&&HAS_WIKI?'wiki':'builder';closeDrawer();save();render();window.scrollTo(0,0);break;
-    case 'wtab':S.wiki.tab=['items','combos','food','skills'].includes(d.wtab)?d.wtab:'monsters';itemLimit=240;save();render();window.scrollTo(0,0);break;
+    case 'wtab':S.wiki.tab=['items','combos','food','skills','fleet','arena'].includes(d.wtab)?d.wtab:'monsters';itemLimit=240;save();render();window.scrollTo(0,0);break;
     case 'imore':itemLimit+=240;renderICards();break;
     case 'cset':S.wiki[d.k]=d.k==='cbooks'?+d.v:d.v;save();render();break;
-    case 'kset':if(d.k==='kchefs'){S.wiki.kchefs=+d.v;S.wiki.ka=-1;S.wiki.kb=-1;}else S.wiki[d.k]=d.v;save();render();break;
+    case 'kset':if(d.k==='kchefs'){S.wiki.kchefs=+d.v;S.wiki.ka=-1;S.wiki.kb=-1;}else S.wiki[d.k]=d.k==='kst'?+d.v:d.v;save();render();break;
     case 'king':{const g=+d.g,w=S.wiki;if(w.ka===g&&w.kb<0)w.ka=-1;else if(w.ka<0||w.kb>=0){w.ka=g;w.kb=-1;}else w.kb=g;save();render();break;}
     case 'kclear':S.wiki.ka=-1;S.wiki.kb=-1;save();render();break;
+    case 'ctpick':S.wiki.ka2=d.n;S.wiki.kb2='';save();render();break;
+    case 'ctpick2':S.wiki.kb2=S.wiki.kb2===d.n?'':d.n;save();render();{const r=$('.kresult');if(r&&S.wiki.kb2)r.scrollIntoView({block:'nearest',behavior:'smooth'});}break;
+    case 'open-ct':openView({t:'ct',k:d.t});break;
+    case 'open-ar':openView({t:'ar',i:+d.i});break;
+    case 'ctclear':S.wiki.ka2='';S.wiki.kb2='';save();render();break;
     case 'open-sk':openView({t:'sk',k:d.t});break;
     case 'wsize':S.wiki.size=d.v;save();render();break;
     case 'wrank':S.wiki.rank=d.v;save();render();break;
     case 'open-m':openView({t:'m',i:+d.i});break;
     case 'mrank':if(v&&v.t==='m'){v.rk=d.v;renderDrawer();}break;
+    case 'mhzs':if(v&&v.t==='m'){v.hs=+d.v;renderDrawer();}break;
     case 'cmp-toggle':{const k=d.k,i=+d.i,P=pins();
       if(S.compare[k].includes(i)){S.compare[k]=S.compare[k].filter(x=>x!==i);save();render();break;}
       let msg='';
@@ -1936,8 +2212,18 @@ function onClick(t,act,d){
     case 'rename':$('#set-title').outerHTML=`<form class="newset" data-form="rename"><input type="text" id="rename-name" maxlength="30" value="${esc(set.name)}" aria-label="Set name" required><button type="submit" class="btn primary sm">Save</button><button type="button" class="btn ghost sm" data-act="cancel">Cancel</button></form>`;$('#set-actions').hidden=true;$('#rename-name').focus();break;
     case 'del-set':$('#set-actions').innerHTML=`<span class="confirm"><span class="small">Delete “${esc(set.name)}”?</span><button type="button" class="btn danger sm" data-act="del-set-yes">Delete</button><button type="button" class="btn ghost sm" data-act="cancel">Cancel</button></span>`;break;
     case 'del-set-yes':S.sets=S.sets.filter(s=>s.id!==set.id);S.cur=S.sets[0].id;save();render();break;
+    case 'charm-open':S.charmOpen=!S.charmOpen;S.charmEdit=null;S.charmDel=null;render();if(S.charmOpen){const x=$('#charm-panel');if(x)x.scrollIntoView({block:'nearest'});}break;
+    case 'charm-close':S.charmOpen=false;S.charmEdit=null;S.charmDel=null;render();break;
+    case 'charm-off':set.charm=null;dropDecos(set,'Talisman');save();render();break;
+    case 'charm-use':if(set.charm!==+d.id){dropDecos(set,'Talisman');set.charm=+d.id;}save();render();break;
+    case 'charm-edit':S.charmEdit=+d.id;S.charmDel=null;render();{const x=$('#ch-n');if(x)x.focus();}break;
+    case 'charm-edit-cancel':S.charmEdit=null;render();break;
+    case 'charm-del':S.charmDel=+d.id;render();break;
+    case 'charm-del-no':S.charmDel=null;render();break;
+    case 'charm-del-yes':{const id=+d.id;S.charms=S.charms.filter(c=>c.id!==id);S.sets.forEach(x=>{if(x.charm===id){x.charm=null;dropDecos(x,'Talisman');}});
+      if(S.charmEdit===id)S.charmEdit=null;S.charmDel=null;save();render();break;}
     case 'clear-set':$('#set-actions').innerHTML=`<span class="confirm"><span class="small">Empty every slot in “${esc(set.name)}”?</span><button type="button" class="btn danger sm" data-act="clear-set-yes">Clear</button><button type="button" class="btn ghost sm" data-act="cancel">Cancel</button></span>`;break;
-    case 'clear-set-yes':SLOTS.forEach(sl=>set.slots[sl]=null);set.decos=[];save();render();break;
+    case 'clear-set-yes':SLOTS.forEach(sl=>set.slots[sl]=null);set.charm=null;set.decos=[];save();render();break;
     case 'cancel':render();break;
     case 'goto-slot':{const sl=d.slot;if(sl==='Weapon')gotoSearch('w','all','a weapon',{kind:'slot',set:S.cur,slot:sl});else gotoSearch('a',sl,SLOT_LABEL[sl].toLowerCase()+' armor',{kind:'slot',set:S.cur,slot:sl});break;}
     case 'goto-deco':gotoSearch('d',null,'a decoration for '+SLOT_LABEL[d.piece]+' slot '+(+d.pos+1),{kind:'deco',set:S.cur,piece:d.piece,pos:+d.pos});break;
@@ -2047,13 +2333,18 @@ document.addEventListener('input',e=>{
     clearTimeout(qTimer);
     if(big) qTimer=setTimeout(()=>{save();renderResults();},120); else {save();renderResults();}}
   else if(t.id==='wq'){S.wiki.q=t.value;save();renderMCards();}
-  else if(t.id==='wkq'){S.wiki.kq=t.value;save();renderFCards();}
+  else if(t.id==='wkq'){S.wiki.kq=t.value;save();if(CANTEEN&&!KITCHEN)reRender(t);else renderFCards();}
+  else if(t.id==='wkq2'){S.wiki.kq2=t.value;save();reRender(t);}
+  else if(t.id==='wmq'){S.wiki.mq=t.value;save();reRender(t);}
+  else if(t.id==='wfq'){S.wiki.fq=t.value;save();reRender(t);}
   else if(t.id==='wsq'){S.wiki.sq=t.value;save();renderSkCards();}
   else if(t.id==='wcq'){S.wiki.cq=t.value;save();renderCCards();}
   else if(t.id==='wiq'){S.wiki.iq=t.value;itemLimit=240;clearTimeout(qTimer);qTimer=setTimeout(()=>{save();renderICards();},100);}
   else if(t.dataset.act==='have'){setHave(+t.dataset.i,t.value);}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length)closeDrawer();});
+document.addEventListener('toggle',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.keep)return;const k=t.dataset.keep;
+  if(k==='khow')S.wiki.khow=t.open;else if(k==='kexp'){const v=t.dataset.v,L=S.wiki.kexp.filter(x=>x!==v);if(t.open)L.push(v);S.wiki.kexp=L.slice(-8);}save();},true);
 try{importShared();}catch(e){}
 render();
 if(DROPPED){save();const n=document.createElement('div');n.className='note';n.style.cssText='position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;max-width:min(560px,calc(100% - 32px));box-shadow:var(--shadow)';
