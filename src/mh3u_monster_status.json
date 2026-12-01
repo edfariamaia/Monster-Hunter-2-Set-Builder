@@ -1,5 +1,5 @@
 {
- "_source": "Status effectiveness ratings (3 = very effective, 2 = effective, 1 = weak, -1 = no effect) from mhkita.com/mh3u monster pages (their symbols ◎ ○ △ --, which come from a Japanese MH3G wiki).",
+ "_source": "'monsters': status effectiveness ratings (3 = very effective, 2 = effective, 1 = weak, -1 = no effect) from mhkita.com/mh3u monster pages (symbols ◎ ○ △ --, from a Japanese MH3G wiki). 'numbers': [first threshold, increase each time, maximum, [build-up lost, every N seconds], duration in seconds, damage] per status, from the boss pages of the MH3G@Wiki (w.atwiki.jp/mh3g); null = not given there; 'immune' = no effect.",
  "monsters": {
   "Great Jaggi": {
    "Poison": 3,
@@ -408,6 +408,2798 @@
    "Exhaust": -1,
    "Slime": 3,
    "KO": -1
+  }
+ },
+ "jp": {
+  "Great Jaggi": "ドスジャギィ",
+  "Great Baggi": "ドスバギィ",
+  "Great Wroggi": "ドスフロギィ",
+  "Qurupeco": "クルペッコ",
+  "Crimson Qurupeco": "クルペッコ亜種",
+  "Arzuros": "アオアシラ",
+  "Lagombi": "ウルクスス",
+  "Volvidon": "ラングロトラ",
+  "Rathian": "リオレイア",
+  "Pink Rathian": "リオレイア亜種",
+  "Gold Rathian": "リオレイア希少種",
+  "Rathalos": "リオレウス",
+  "Azure Rathalos": "リオレウス亜種",
+  "Silver Rathalos": "リオレウス希少種",
+  "Gigginox": "ギギネブラ",
+  "Baleful Gigginox": "ギギネブラ亜種",
+  "Barioth": "ベリオロス",
+  "Sand Barioth": "ベリオロス亜種",
+  "Nargacuga": "ナルガクルガ",
+  "Green Nargacuga": "ナルガクルガ亜種",
+  "Lucent Nargacuga": "ナルガクルガ希少種",
+  "Diablos": "ディアブロス",
+  "Black Diablos": "ディアブロス亜種",
+  "Royal Ludroth": "ロアルドロス",
+  "Purple Ludroth": "ロアルドロス亜種",
+  "Gobul": "チャナガブル",
+  "Nibelsnarf": "ハプルボッカ",
+  "Lagiacrus": "ラギアクルス",
+  "Ivory Lagiacrus": "ラギアクルス亜種",
+  "Abyssal Lagiacrus": "ラギアクルス希少種",
+  "Agnaktor": "アグナコトル",
+  "Glacial Agnaktor": "アグナコトル亜種",
+  "Plesioth": "ガノトトス",
+  "Green Plesioth": "ガノトトス亜種",
+  "Zinogre": "ジンオウガ",
+  "Stygian Zinogre": "ジンオウガ亜種",
+  "Barroth": "ボルボロス",
+  "Jade Barroth": "ボルボロス亜種",
+  "Uragaan": "ウラガンキン",
+  "Steel Uragaan": "ウラガンキン亜種",
+  "Duramboros": "ドボルベルク",
+  "Rust Duramboros": "ドボルベルク亜種",
+  "Deviljho": "イビルジョー",
+  "Savage Deviljho": "イビルジョー飢餓",
+  "Brachydios": "ブラキディオス",
+  "Ceadeus": "ナバルデウス",
+  "Goldbeard Ceadeus": "ナバルデウス亜種",
+  "Jhen Mohran": "ジエン・モーラン",
+  "Hallowed Jhen Mohran": "ジエン・モーラン亜種",
+  "Alatreon": "アルバトリオン",
+  "Dire Miralis": "グラン・ミラオス"
+ },
+ "numbers": {
+  "Great Jaggi": {
+   "Poison": [
+    90,
+    30,
+    300,
+    [
+     5,
+     5
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    150,
+    20,
+    230,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    150,
+    15,
+    210,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    120,
+    30,
+    240,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    150,
+    50,
+    350,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    55,
+    45,
+    1180,
+    null,
+    null,
+    150
+   ]
+  },
+  "Great Baggi": {
+   "Poison": [
+    90,
+    30,
+    300,
+    [
+     5,
+     5
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    150,
+    20,
+    230,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    300,
+    50,
+    500,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    180,
+    50,
+    380,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    200,
+    50,
+    400,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    55,
+    45,
+    1180,
+    null,
+    null,
+    150
+   ]
+  },
+  "Great Wroggi": {
+   "Poison": [
+    300,
+    50,
+    500,
+    [
+     5,
+     5
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    150,
+    20,
+    230,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    150,
+    15,
+    210,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    120,
+    50,
+    270,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    150,
+    50,
+    350,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    55,
+    45,
+    1180,
+    null,
+    null,
+    150
+   ]
+  },
+  "Qurupeco": {
+   "Poison": [
+    150,
+    100,
+    550,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    150,
+    100,
+    550,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    150,
+    100,
+    550,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    100,
+    100,
+    500,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    150,
+    75,
+    450,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    175
+   ]
+  },
+  "Crimson Qurupeco": {
+   "Poison": [
+    150,
+    100,
+    550,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    150,
+    100,
+    550,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    150,
+    100,
+    550,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    130,
+    100,
+    530,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    150,
+    75,
+    450,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    175
+   ]
+  },
+  "Arzuros": {
+   "Poison": [
+    60,
+    80,
+    460,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    80,
+    80,
+    400,
+    [
+     5,
+     10
+    ],
+    12,
+    null
+   ],
+   "Sleep": [
+    80,
+    80,
+    400,
+    [
+     5,
+     10
+    ],
+    60,
+    null
+   ],
+   "KO": [
+    100,
+    80,
+    300,
+    [
+     5,
+     10
+    ],
+    14,
+    null
+   ],
+   "Exhaust": [
+    100,
+    80,
+    420,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    55,
+    45,
+    1180,
+    null,
+    null,
+    150
+   ]
+  },
+  "Lagombi": {
+   "Poison": [
+    150,
+    60,
+    300,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    100,
+    200,
+    500,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    200,
+    150,
+    600,
+    [
+     5,
+     10
+    ],
+    60,
+    null
+   ],
+   "KO": [
+    100,
+    150,
+    700,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    200,
+    150,
+    500,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    55,
+    45,
+    1180,
+    null,
+    null,
+    150
+   ]
+  },
+  "Volvidon": {
+   "Poison": [
+    150,
+    60,
+    300,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    200,
+    100,
+    500,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    200,
+    100,
+    400,
+    [
+     5,
+     10
+    ],
+    60,
+    null
+   ],
+   "KO": [
+    100,
+    100,
+    500,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    200,
+    100,
+    400,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    55,
+    45,
+    1180,
+    null,
+    null,
+    150
+   ]
+  },
+  "Rathian": {
+   "Poison": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    110,
+    730,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    150,
+    150,
+    750,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    75,
+    480,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    200
+   ]
+  },
+  "Pink Rathian": {
+   "Poison": [
+    180,
+    100,
+    580,
+    [
+     10,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    110,
+    730,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    130,
+    150,
+    730,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    200
+   ]
+  },
+  "Rathalos": {
+   "Poison": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    110,
+    730,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    150,
+    150,
+    750,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    75,
+    480,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    200
+   ]
+  },
+  "Azure Rathalos": {
+   "Poison": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    150,
+    730,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    100,
+    150,
+    700,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    200
+   ]
+  },
+  "Gigginox": {
+   "Poison": [
+    240,
+    140,
+    940,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    120,
+    780,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    200,
+    120,
+    800,
+    [
+     5,
+     10
+    ],
+    40,
+    null
+   ],
+   "KO": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    200
+   ]
+  },
+  "Baleful Gigginox": {
+   "Poison": [
+    200,
+    100,
+    700,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    240,
+    140,
+    940,
+    [
+     5,
+     10
+    ],
+    8,
+    null
+   ],
+   "Sleep": [
+    200,
+    120,
+    800,
+    [
+     5,
+     10
+    ],
+    40,
+    null
+   ],
+   "KO": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    200
+   ]
+  },
+  "Barioth": {
+   "Poison": [
+    180,
+    50,
+    580,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    130,
+    130,
+    650,
+    [
+     5,
+     15
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    150,
+    75,
+    450,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    200
+   ]
+  },
+  "Sand Barioth": {
+   "Poison": [
+    180,
+    50,
+    580,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    130,
+    130,
+    650,
+    [
+     5,
+     15
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    150,
+    75,
+    450,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    200
+   ]
+  },
+  "Nargacuga": {
+   "Poison": [
+    180,
+    55,
+    620,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    20,
+    null
+   ],
+   "KO": [
+    200,
+    150,
+    800,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    75,
+    480,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    200
+   ]
+  },
+  "Green Nargacuga": {
+   "Poison": [
+    180,
+    55,
+    620,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    20,
+    null
+   ],
+   "KO": [
+    200,
+    150,
+    800,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    75,
+    480,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    200
+   ]
+  },
+  "Lucent Nargacuga": {
+   "Slime": [
+    55,
+    45,
+    1180,
+    null,
+    null,
+    200
+   ]
+  },
+  "Diablos": {
+   "Poison": [
+    100,
+    50,
+    600,
+    [
+     10,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    200,
+    100,
+    700,
+    [
+     5,
+     15
+    ],
+    15,
+    null
+   ],
+   "Sleep": [
+    150,
+    50,
+    500,
+    [
+     5,
+     10
+    ],
+    40,
+    null
+   ],
+   "KO": [
+    150,
+    100,
+    650,
+    [
+     5,
+     15
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    300,
+    100,
+    800,
+    [
+     10,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    200
+   ]
+  },
+  "Black Diablos": {
+   "Poison": [
+    100,
+    50,
+    600,
+    [
+     10,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    200,
+    100,
+    700,
+    [
+     5,
+     15
+    ],
+    15,
+    null
+   ],
+   "Sleep": [
+    150,
+    50,
+    500,
+    [
+     5,
+     10
+    ],
+    40,
+    null
+   ],
+   "KO": [
+    150,
+    100,
+    650,
+    [
+     5,
+     15
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    300,
+    100,
+    800,
+    [
+     10,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    200
+   ]
+  },
+  "Royal Ludroth": {
+   "Poison": [
+    180,
+    60,
+    480,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    120,
+    780,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    120,
+    660,
+    [
+     5,
+     10
+    ],
+    60,
+    null
+   ],
+   "KO": [
+    200,
+    100,
+    600,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    200
+   ]
+  },
+  "Purple Ludroth": {
+   "Poison": [
+    250,
+    150,
+    850,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    200,
+    140,
+    760,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    200,
+    140,
+    760,
+    [
+     5,
+     10
+    ],
+    60,
+    null
+   ],
+   "KO": [
+    200,
+    120,
+    680,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    200
+   ]
+  },
+  "Gobul": {
+   "Poison": [
+    180,
+    110,
+    620,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    200,
+    160,
+    1000,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    120,
+    660,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    200,
+    100,
+    600,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    200
+   ]
+  },
+  "Nibelsnarf": {
+   "Poison": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    180,
+    900,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    180,
+    900,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    180,
+    200,
+    980,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    55,
+    45,
+    1180,
+    null,
+    null,
+    200
+   ]
+  },
+  "Lagiacrus": {
+   "Poison": [
+    180,
+    130,
+    700,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    150,
+    150,
+    830,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    130,
+    700,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    150,
+    150,
+    550,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    120,
+    780,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    200
+   ]
+  },
+  "Ivory Lagiacrus": {
+   "Poison": [
+    180,
+    130,
+    700,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    150,
+    150,
+    830,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    130,
+    700,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    150,
+    150,
+    550,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    120,
+    780,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    200
+   ]
+  },
+  "Abyssal Lagiacrus": {
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    200
+   ]
+  },
+  "Agnaktor": {
+   "Poison": [
+    180,
+    110,
+    620,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    120,
+    660,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    120,
+    660,
+    [
+     5,
+     10
+    ],
+    20,
+    null
+   ],
+   "KO": [
+    200,
+    100,
+    600,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    150,
+    75,
+    450,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    50,
+    40,
+    1050,
+    null,
+    null,
+    200
+   ]
+  },
+  "Glacial Agnaktor": {
+   "Poison": [
+    180,
+    110,
+    620,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    120,
+    660,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    120,
+    660,
+    [
+     5,
+     10
+    ],
+    20,
+    null
+   ],
+   "KO": [
+    200,
+    100,
+    600,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    150,
+    75,
+    450,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    50,
+    40,
+    1050,
+    null,
+    null,
+    200
+   ]
+  },
+  "Plesioth": {
+   "Poison": [
+    100,
+    75,
+    550,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    100,
+    75,
+    550,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    200,
+    100,
+    600,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    130,
+    50,
+    430,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    120,
+    780,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    200
+   ]
+  },
+  "Green Plesioth": {
+   "Poison": [
+    100,
+    75,
+    550,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    100,
+    75,
+    550,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    200,
+    100,
+    600,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    130,
+    50,
+    430,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    180,
+    120,
+    780,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    200
+   ]
+  },
+  "Zinogre": {
+   "Poison": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    80,
+    5
+   ],
+   "Paralysis": [
+    180,
+    180,
+    900,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    180,
+    900,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    150,
+    150,
+    750,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    250,
+    150,
+    850,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    55,
+    45,
+    1180,
+    null,
+    null,
+    200
+   ]
+  },
+  "Stygian Zinogre": {
+   "Poison": [
+    180,
+    100,
+    580,
+    [
+     5,
+     10
+    ],
+    80,
+    5
+   ],
+   "Paralysis": [
+    180,
+    180,
+    900,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    180,
+    900,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    150,
+    150,
+    750,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    250,
+    150,
+    850,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    50,
+    40,
+    1050,
+    null,
+    null,
+    200
+   ]
+  },
+  "Barroth": {
+   "Poison": [
+    150,
+    75,
+    450,
+    [
+     10,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    120,
+    660,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    180,
+    120,
+    660,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    90,
+    100,
+    490,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    150,
+    100,
+    550,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    55,
+    45,
+    1180,
+    null,
+    null,
+    200
+   ]
+  },
+  "Jade Barroth": {
+   "Poison": [
+    150,
+    75,
+    450,
+    [
+     10,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    200,
+    140,
+    760,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    200,
+    140,
+    760,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    120,
+    100,
+    520,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    150,
+    100,
+    550,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    55,
+    45,
+    1180,
+    null,
+    null,
+    200
+   ]
+  },
+  "Uragaan": {
+   "Poison": [
+    150,
+    75,
+    450,
+    [
+     10,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    200,
+    100,
+    600,
+    [
+     5,
+     10
+    ],
+    15,
+    null
+   ],
+   "Sleep": [
+    250,
+    50,
+    450,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    180,
+    180,
+    900,
+    [
+     5,
+     15
+    ],
+    15,
+    null
+   ],
+   "Exhaust": [
+    250,
+    100,
+    650,
+    [
+     10,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    50,
+    40,
+    1050,
+    null,
+    null,
+    200
+   ]
+  },
+  "Steel Uragaan": {
+   "Poison": [
+    150,
+    75,
+    600,
+    [
+     10,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    250,
+    100,
+    850,
+    [
+     5,
+     10
+    ],
+    15,
+    null
+   ],
+   "Sleep": [
+    250,
+    50,
+    550,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    180,
+    180,
+    900,
+    [
+     5,
+     15
+    ],
+    15,
+    null
+   ],
+   "Exhaust": [
+    300,
+    75,
+    750,
+    [
+     10,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    50,
+    40,
+    1050,
+    null,
+    null,
+    200
+   ]
+  },
+  "Duramboros": {
+   "Poison": [
+    120,
+    120,
+    720,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    90,
+    720,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    100,
+    150,
+    850,
+    [
+     5,
+     10
+    ],
+    60,
+    null
+   ],
+   "KO": [
+    150,
+    150,
+    900,
+    [
+     5,
+     10
+    ],
+    15,
+    null
+   ],
+   "Exhaust": [
+    200,
+    100,
+    700,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    50,
+    40,
+    1050,
+    null,
+    null,
+    250
+   ]
+  },
+  "Rust Duramboros": {
+   "Poison": [
+    120,
+    120,
+    720,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    90,
+    720,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    100,
+    150,
+    850,
+    [
+     5,
+     10
+    ],
+    60,
+    null
+   ],
+   "KO": [
+    150,
+    150,
+    900,
+    [
+     5,
+     10
+    ],
+    15,
+    null
+   ],
+   "Exhaust": [
+    200,
+    100,
+    700,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    50,
+    40,
+    1050,
+    null,
+    null,
+    250
+   ]
+  },
+  "Deviljho": {
+   "Poison": [
+    100,
+    50,
+    600,
+    [
+     10,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    180,
+    200,
+    980,
+    [
+     10,
+     10
+    ],
+    15,
+    null
+   ],
+   "Sleep": [
+    180,
+    200,
+    980,
+    [
+     10,
+     10
+    ],
+    60,
+    null
+   ],
+   "KO": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    15,
+    null
+   ],
+   "Exhaust": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    70,
+    55,
+    1445,
+    null,
+    null,
+    300
+   ]
+  },
+  "Brachydios": {
+   "Poison": [
+    150,
+    150,
+    750,
+    [
+     10,
+     10
+    ],
+    null,
+    null
+   ],
+   "Paralysis": [
+    200,
+    100,
+    600,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Sleep": [
+    150,
+    100,
+    550,
+    [
+     5,
+     10
+    ],
+    30,
+    null
+   ],
+   "KO": [
+    90,
+    100,
+    490,
+    [
+     5,
+     10
+    ],
+    10,
+    null
+   ],
+   "Exhaust": [
+    150,
+    100,
+    550,
+    [
+     5,
+     10
+    ],
+    null,
+    null
+   ],
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    150
+   ]
+  },
+  "Ceadeus": {
+   "Poison": "immune",
+   "Paralysis": "immune",
+   "Sleep": "immune",
+   "KO": "immune",
+   "Exhaust": "immune",
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    500
+   ]
+  },
+  "Goldbeard Ceadeus": {
+   "Poison": "immune",
+   "Paralysis": "immune",
+   "Sleep": "immune",
+   "KO": "immune",
+   "Exhaust": "immune",
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    500
+   ]
+  },
+  "Jhen Mohran": {
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    500
+   ]
+  },
+  "Alatreon": {
+   "Poison": [
+    180,
+    150,
+    780,
+    [
+     5,
+     10
+    ],
+    30,
+    150
+   ],
+   "Paralysis": [
+    150,
+    160,
+    950,
+    [
+     5,
+     10
+    ],
+    15,
+    null
+   ],
+   "Sleep": [
+    180,
+    170,
+    1030,
+    [
+     5,
+     10
+    ],
+    60,
+    null
+   ],
+   "KO": [
+    120,
+    120,
+    600,
+    [
+     5,
+     10
+    ],
+    15,
+    null
+   ],
+   "Exhaust": "immune",
+   "Slime": [
+    55,
+    45,
+    1180,
+    null,
+    null,
+    300
+   ]
+  },
+  "Dire Miralis": {
+   "Poison": [
+    200,
+    330,
+    2180,
+    null,
+    60,
+    null
+   ],
+   "Paralysis": "immune",
+   "Sleep": "immune",
+   "KO": "immune",
+   "Exhaust": "immune",
+   "Slime": [
+    140,
+    75,
+    2015,
+    null,
+    null,
+    300
+   ]
   }
  }
 }

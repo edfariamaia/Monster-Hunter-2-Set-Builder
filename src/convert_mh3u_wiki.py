@@ -316,10 +316,13 @@ def link_breaks(monsters, game):
             print('no hitzone row for', m['n'], unmatched)
 link_breaks(data['monsters'], 'mh3u')
 # ---- status effectiveness ratings (stars) from mh3u_monster_status.json, next to this script
-ST = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mh3u_monster_status.json'), encoding='utf-8'))['monsters']
+STF = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mh3u_monster_status.json'), encoding='utf-8'))
+ST, STN = STF['monsters'], STF.get('numbers', {})
 for m in data['monsters']:
     if m['n'] in ST:
         m['str'] = ST[m['n']]
+    if m['n'] in STN:
+        m['stn'] = STN[m['n']]
 print('status ratings for', sum(1 for m in data['monsters'] if m.get('str')), 'monsters')
 open(DATA, 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
 print('%d monsters (%d large), %d with hitzone states, %d with crowns, %d with images; no icon: %s' % (
