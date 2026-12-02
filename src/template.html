@@ -459,6 +459,7 @@ button.ctsk{cursor:pointer;border:1px solid var(--line)}button.ctsk:hover{border
 .tcls.tall{padding:4px 12px;min-height:38px}
 .tcls[aria-pressed="true"]{background:#6a4420;border-color:#ffd76a;box-shadow:inset 0 0 0 1px #ffd76a;color:#fff0c4;font-weight:700}
 .tcls .tci{width:28px;height:28px;image-rendering:pixelated}
+.card>.gic{width:30px;height:30px;flex:none;image-rendering:pixelated;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
 @media (max-width:600px){.tcls.tall span{position:static;width:auto;height:auto;clip:auto}.tcls{padding:4px}.tcls span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tcls .tci{width:30px;height:30px}}
 .treepage .tbar{display:grid;gap:8px;background:#4a321e;border:1px solid #8a6a44;color:#f3e6c8;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .treepage .tbar input{background:#2e1f12;color:#f6ead0;border:1px solid #8a6a44}.treepage .tbar input::placeholder{color:#a8916c}
@@ -631,6 +632,9 @@ const GAME=JSON.parse(document.getElementById('mh-game').textContent);
 document.getElementById('game-title').innerHTML='<span class="gl">'+GAME.name.replace(/[<&]/g,'')+'</span><span class="gs">'+GAME.short+'</span>';document.getElementById('game-sub').textContent=GAME.sub||'';
 document.getElementById('credits').innerHTML=GAME.credits;
 const {items,weapons,armor,decos,skills}=D;
+/* the games' own gear icons, by class or armor part and rarity: a weapon or armor piece shows what it is */
+const WICONS=D.wIcons||{},AICONS=D.aIcons||{};
+function gearIcon(k,i,cls){const x=k==='w'?weapons[i]:k==='a'?armor[i]:null;const u=x&&((k==='w'?WICONS:AICONS)[x.c]||{})[x.r];return u?`<img class="${cls||'gic'}" src="${u}" alt="">`:x?dot(x.r):'';}
 const BASE=GAME.base;
 /* link to an entry's own page when the data has one, else the game's list page */
 const pageUrl=(k,i)=>{const rec={i:items,w:weapons,a:armor,d:decos}[k][i]||{};const L=GAME.links||{};
@@ -1579,7 +1583,7 @@ function renderSearch(){
       if(am)on.push(SHOT_TYPES.find(x=>x[0]===am)[1]+(s.ammoLv!=='all'?' Lv'+s.ammoLv:'')+' ammo');
       flt+=`<div class="row"><label class="small muted" for="ammo-type">Ammo type</label><select id="ammo-type" data-act="ammo-type"><option value="">Any</option>${SHOT_TYPES.map(([v,l])=>`<option value="${v}"${am===v?' selected':''}>${l}</option>`).join('')}</select>${am&&levels>1?`<div class="subtabs" role="group" aria-label="Ammo level">${[['all','Any level'],...Array.from({length:levels},(_,j)=>[String(j+1),'Lv'+(j+1)])].map(([v,l])=>`<button type="button" data-act="ammo-lv" data-v="${v}" aria-pressed="${(s.ammoLv||'all')===v}">${l}</button>`).join('')}</div>`:''}${am?`<label class="small"><input type="checkbox" data-act="ammo-skill"${s.ammoSkill?' checked':''}> Count ammo that needs a skill, shown as (n)</label><span class="small muted">Most rounds first.</span>`:''}</div>`;}
     flt+=`<div class="row"><span class="small muted">${multi?'Ammo element / status (pick several)':'Element / status'}</span><div class="subtabs" role="group" aria-label="Element or status">${WELEMS.map(v=>`<button type="button" data-act="wel" data-v="${v}" aria-pressed="${v==='all'?!pk.length:pk.includes(v)}"${v!=='all'&&v!=='none'?` class="el-${v.toLowerCase()}"`:''}>${v==='all'?'Any':v==='none'?'No element':gi(v)+v}</button>`).join('')}</div>${multi&&pk.length>1&&!pk.includes('none')?'<span class="small muted">Bowguns that load all of these.</span>':''}</div>`;}
-  if(s.type==='a') sub=`<div class="subtabs" role="group" aria-label="Armor part">${[['all','All armor'],...CATS.map(c=>[c,SLOT_LABEL[c]])].map(([v,l])=>`<button type="button" data-act="ac" data-v="${v}" aria-pressed="${s.ac===v}">${l}</button>`).join('')}</div>`;
+  if(s.type==='a') sub=`<div class="tclasses tsearch" role="group" aria-label="Armor part">${[['all','All armor'],...CATS.map(c=>[c,SLOT_LABEL[c]])].map(([v,l])=>{const k=v==='all'?-1:armor.findIndex(a=>a.c===v);return `<button type="button" class="tcls${v==='all'?' tall':''}" data-act="ac" data-v="${esc(v)}" aria-pressed="${s.ac===v}" title="${esc(l)}">${k>=0?gearIcon('a',k,'tci'):''}<span>${esc(l)}</span></button>`;}).join('')}</div>`;
   if(s.type==='a'&&HAS_RK){const rv=s.rk||'all';if(rv!=='all')on.push(RANK[rv]||rv);
     flt+=`<div class="row"><span class="small muted">Rank</span><div class="subtabs" role="group" aria-label="Rank">${[['all','Any'],...RKS.map(r=>[r,RANK[r]||r])].map(([v,l])=>`<button type="button" data-act="ark" data-v="${v}" aria-pressed="${rv===v}">${esc(l)}</button>`).join('')}</div></div>`;}
   if(s.type==='a'){const hv=s.hc||'all';if(hv!=='all')on.push(hv);
@@ -1634,12 +1638,12 @@ function renderResults(){
     const anyOpen=[...groups.keys()].some(k=>!S.search.collapsed[k]);
     box.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="small muted">${hits.length} weapon${hits.length===1?'':'s'} in ${groups.size} group${groups.size===1?'':'s'}</span><span class="spacer"></span>${sortSel}<button type="button" class="btn sm" data-act="wgroup-all" data-v="${anyOpen?'1':'0'}">${anyOpen?'Collapse all':'Expand all'}</button></div><div class="groups">`+
       [...groups].map(([k,g])=>{const closed=!!S.search.collapsed[k];
-        return `<div class="wgroup"><button type="button" class="ghead" data-act="wgroup" data-g="${esc(k)}" aria-expanded="${!closed}"><span class="arr">${closed?'▸':'▾'}</span>${esc(weapons[g.r].n)} group <span class="cnt">${g.list.length}</span>${s.wc==='all'?`<span class="cnt">· ${esc(weapons[g.r].c)}</span>`:''}</button>${closed?'':`<div class="cards${NOTI}">`+g.list.map(e=>`<button type="button" class="card" data-act="open-w" data-i="${e.i}">${dot(weapons[e.i].r)}<span class="t"><b>${esc(weapons[e.i].n)}</b><span class="kind">${elIcons(esc(kindLine('w',e.i)))}</span></span></button>`).join('')+'</div>'}</div>`;}).join('')+'</div>';
+        return `<div class="wgroup"><button type="button" class="ghead" data-act="wgroup" data-g="${esc(k)}" aria-expanded="${!closed}"><span class="arr">${closed?'▸':'▾'}</span>${esc(weapons[g.r].n)} group <span class="cnt">${g.list.length}</span>${s.wc==='all'?`<span class="cnt">· ${esc(weapons[g.r].c)}</span>`:''}</button>${closed?'':`<div class="cards${NOTI}">`+g.list.map(e=>`<button type="button" class="card" data-act="open-w" data-i="${e.i}">${gearIcon('w',e.i)}<span class="t"><b>${esc(weapons[e.i].n)}</b><span class="kind">${elIcons(esc(kindLine('w',e.i)))}</span></span></button>`).join('')+'</div>'}</div>`;}).join('')+'</div>';
     return;
   }
   const shown=hits.slice(0,showLimit);
   const skTag=e=>SKF.length&&(e.k==='a'||e.k==='d')?SKF.map(t=>` · ${t} ${sgn(skPts(e.k,e.i,t))}`).join(''):'';
-  box.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="small muted">${hits.length} result${hits.length===1?'':'s'}</span><span class="spacer"></span>${sortSel}</div><div class="cards${NOTI}">`+shown.map(e=>`<button type="button" class="card" data-act="${openAct[e.k]}" data-i="${e.i}">${e.k==='i'?idot(e.i):dot(refR([e.k,e.i]))}<span class="t"><b>${esc(refName([e.k,e.i]))}</b><span class="kind">${elIcons(esc(kindLine(e.k,e.i)+skTag(e)))}</span></span></button>`).join('')+'</div>'+(hits.length>showLimit?`<div class="row" style="margin-top:12px"><button type="button" class="btn" data-act="more">Show ${Math.min(300,hits.length-showLimit)} more</button><span class="small muted">${hits.length-showLimit} not shown</span></div>`:'');
+  box.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="small muted">${hits.length} result${hits.length===1?'':'s'}</span><span class="spacer"></span>${sortSel}</div><div class="cards${NOTI}">`+shown.map(e=>`<button type="button" class="card" data-act="${openAct[e.k]}" data-i="${e.i}">${e.k==='i'?idot(e.i):e.k==='w'||e.k==='a'?gearIcon(e.k,e.i):dot(refR([e.k,e.i]))}<span class="t"><b>${esc(refName([e.k,e.i]))}</b><span class="kind">${elIcons(esc(kindLine(e.k,e.i)+skTag(e)))}</span></span></button>`).join('')+'</div>'+(hits.length>showLimit?`<div class="row" style="margin-top:12px"><button type="button" class="btn" data-act="more">Show ${Math.min(300,hits.length-showLimit)} more</button><span class="small muted">${hits.length-showLimit} not shown</span></div>`:'');
 }
 
 function showCrash(err){
@@ -1668,7 +1672,6 @@ function renderInner(){
 }
 
 /* ---------- weapon tree (Set Builder): every weapon of a class as icons, rows like the in-game tree ---------- */
-const WICONS=D.wIcons||{};
 const TC=60,TR=54,TS=42;   // column width, row height, node size (px)
 const TLAY={};
 function treeLayout(c){if(TLAY[c])return TLAY[c];
