@@ -68,7 +68,9 @@ data['itemIcons'] = icon_uris
 def qrank(hub, st):
     if hub == 'Village':
         return 'LR' if st <= 5 else 'HR'
-    return 'LR' if st <= 3 else 'HR' if st <= 6 else 'G'
+    # Port and Event quests: Low Rank ★1-2, High Rank ★3-5, G Rank ★6-8 (monsterhunterwiki.org's quest lists; the rewards agree:
+    # ★3 quests give '+' materials, ★6 quests give Cortex/Shard). The Village is Low Rank ★1-5 and High Rank ★6-9.
+    return 'LR' if st <= 2 else 'HR' if st <= 5 else 'G'
 HUB = {'Village': 'Village', 'Port': 'Port', 'DLC': 'Event'}
 LOC = {r['_id']: r['name'] for r in Q("select * from locations")}
 
@@ -265,9 +267,13 @@ data['skillInfo'] = sinfo
 CT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mh3u_canteen.json')
 if os.path.exists(CT):
     ct = json.load(open(CT, encoding='utf-8')); ct.pop('_source', None)
-    # one of the game's item icons for each ingredient type
+    # The Canteen's own ingredient icons (mh3u_canteen_icons/<ingredient>.png, cut from in-game screenshots).
+    # Each type shows the icon of one of its ingredients; types with no Canteen icon yet use one of the game's item icons.
+    ING_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mh3u_canteen_icons')
+    ct['ingIc'] = {f[:-4]: png_uri(os.path.join(ING_DIR, f)) for f in sorted(os.listdir(ING_DIR)) if f.endswith('.png')} if os.path.isdir(ING_DIR) else {}
+    CAT_OWN = {'Meat': 'Thorny Meat', 'Fish': 'Scalefish', 'Grain': 'Crustbread', 'Vegetable': 'Cudgel Onion', 'Dairy': 'Mossy Cheese'}
     CAT_ICON = {'Meat': 'Meat-Red', 'Fish': 'Fish-Orange', 'Grain': 'Seed-Yellow', 'Vegetable': 'Herb-Green', 'Dairy': 'Liquid-White', 'Drink': 'Bottle-Yellow'}
-    ct['catIc'] = {c: png_uri(os.path.join(ICON_DIR, CAT_ICON[c] + '.png'), 32) for c in ct['cats'] if c in CAT_ICON}
+    ct['catIc'] = {c: ct['ingIc'].get(CAT_OWN.get(c)) or png_uri(os.path.join(ICON_DIR, CAT_ICON[c] + '.png'), 32) for c in ct['cats'] if c in CAT_ICON}
     data['canteen'] = ct
 
 # ---- Moga Woods, Argosy, Arena

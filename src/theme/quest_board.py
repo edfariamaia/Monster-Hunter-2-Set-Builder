@@ -25,13 +25,14 @@ def img_stamp(sel, img, w, h, pos, rot, op=.86):
             f'background:{img} center/contain no-repeat;transform:rotate({rot:.1f}deg);opacity:{op};mix-blend-mode:multiply;'
             f'border:0;outline:0;padding:0;border-radius:0;box-shadow:none;font-size:0;-webkit-mask:none;mask:none;pointer-events:none}}')
 
-def cards():
+def cards(S='.mcards>.mcard.mcard', stamps=True, every=None):
+    """notices pinned to the board: rotation, offset, paper tone, torn edge, at most one imperfection, pins and
+    (with stamps) a stamp. every=K repeats the K looks for longer lists (nth-of-type(Kn+i))."""
     out = []
-    S = '.mcards>.mcard.mcard'
     tally = {}
-    for i in range(1, N + 1):
+    for i in range(1, (every or N) + 1):
         r = random.Random(7000 + i * 31)
-        sel = f'{S}:nth-of-type({i})'
+        sel = f'{S}:nth-of-type({every}n+{i})' if every else f'{S}:nth-of-type({i})'
         d = [f'--r:{r.uniform(-2.3, 2.3):.2f}deg', f'--y:{r.uniform(-4, 10):.0f}px', f'--x:{r.uniform(-5, 5):.0f}px',
              f'--pp:{r.choices(["#ead6ab", "#e2c896", "#f1e2bf", "#d9bb84", "#cfaa6e"], [3, 3, 3, 2, 1])[0]}']
         clip = torn(1000 + i, r.uniform(3, 7))
@@ -83,6 +84,8 @@ def cards():
         else:
             l, rr = r.uniform(5, 20), r.uniform(5, 22)
             out.append(f'{sel}::before{{content:"";position:absolute;z-index:3;top:{pt};left:{l:.0f}%;right:{rr:.0f}%;width:auto;height:13px;margin:0;border-radius:0;background:{PIN[a]} left center/13px 13px no-repeat,{PIN[b]} right center/13px 13px no-repeat;box-shadow:none;filter:drop-shadow(1px 3px 2px rgba(0,0,0,.45))}}')
+        if not stamps:
+            continue
         # stamp: often none; kinds and positions vary
         sk = r.choices(['none', 'quest', 'approved', 'complete', 'complete_r', 'guild', 'wax', 'waxg', 'qs', 'failed', 'rosette'], [52, 10, 6, 5, 3, 3, 0, 0, 13, 4, 6])[0]
         top = f'{r.uniform(4, 54):.0f}%'; right = f'{r.uniform(4, 16):.0f}px'; rot = r.uniform(-24, 24); fs = r.choice(['.68rem', '.76rem', '.84rem', '.92rem'])
@@ -90,6 +93,7 @@ def cards():
         if sk == 'quest':
             out.append(ink(f'{sel}:has(.mweak)::after', 'HUNT', pos, rot=rot, size=fs, color='#b3261e'))
             out.append(ink(f'{sel}:not(:has(.mweak))::after', 'SLAY', pos, rot=rot, size=fs, color='#7a4a12'))
+            out.append(ink(f'{sel}.qcard::after', 'QUEST', pos, rot=rot, size=fs, color='#b3261e'))   # quest notices (Quests tab)
         elif sk == 'approved':
             out.append(ink(f'{sel}::after', 'APPROVED', pos, rot=rot, size='.6rem', color='#9a1e17', shape='round'))
         elif sk == 'complete':
@@ -117,6 +121,39 @@ def cards():
             out.append(f'{sel}{{--fai:{url(faint_stamp(ft[0], r.uniform(-25, 25), ft[1]))} right {r.uniform(0, 12):.0f}px top calc({top} - 10px)/100px auto no-repeat}}')
     print('imperfections:', dict(sorted(tally.items(), key=lambda x: -x[1])))
     return ''.join(out)
+
+def tones():
+    """wiki item and skill cards and the Search results: each a slightly different paper tone (never too light or too dark), repeating every 60"""
+    pal = ['#e6cfa0', '#dcc28d', '#e9d5aa', '#d6ba86', '#e0c794', '#e3cb9b', '#d9bf8b', '#ebd8b0']
+    out = []
+    for sel in ('.icards:not(.notices)>.icard', '.skcards:not(.notices)>.skcard', '#results .cards:not(.notices)>.card:not(.bad)'):
+        for i in range(1, 61):
+            r = random.Random(9100 + i * 17)
+            out.append(f'{sel}:nth-of-type(60n+{i}){{background:@@GR2@@,{r.choice(pal)}}}')
+    return ''.join(out)
+
+# card lists drawn as notices pinned to the board, like the monsters but without stamps; a list becomes one
+# when the page gives its container the class "notices" (NOTICES in template.html)
+NOTE_LISTS = ['.icards.notices>.icard', '.skcards.notices>.skcard', '.fcards.notices>.fcard',
+              '#results .cards.notices>.card:not(.bad)']
+def notice_css():
+    """the per-card looks are written once, each rule for every list at the same time"""
+    raw = cards('@@S@@', stamps=False, every=60)
+    out = []
+    for piece in raw.split('@@S@@')[1:]:
+        k = piece.index('{')
+        out.append(','.join(c + piece[:k] for c in NOTE_LISTS) + piece[k:])
+    every = lambda tail: ','.join(c + tail for c in NOTE_LISTS)
+    conts = ','.join(c.split('>')[0] for c in NOTE_LISTS)
+    base = (f'{conts}{{filter:drop-shadow(0 6px 6px rgba(0,0,0,.45));gap:26px 20px;padding-top:8px}}'
+            f'{every("")}{{position:relative;border:0;border-radius:0;padding:24px 16px 18px;background:var(--fai,none),var(--imp,none),@@GR2@@,var(--pp,#ead6ab);transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg));transition:transform .15s}}'
+            f'{every(":hover")}{{border:0;transform:translate(var(--x,0px),calc(var(--y,0px) - 3px)) rotate(0deg) scale(1.02);z-index:2}}'
+            f'{every(" .t b")},{every(" .skh b")}{{font-family:"Cinzel",serif;font-weight:700;font-size:1rem;color:#2b1a0d}}'
+            f'{every(" .t>.small")}{{font-family:"IM Fell English",Georgia,serif;font-size:.92rem;font-style:italic}}')
+    # wide notices (the Search results) tilt less, or the long edge swings too far
+    wide = (('#results .cards.notices>.card:not(.bad)', .55),)
+    base += ''.join(f'{c}{{transform:translate(var(--x,0px),var(--y,0px)) rotate(calc(var(--r,0deg) * {k}))}}' for c, k in wide)
+    return base + ''.join(out)
 
 def theme():
     gr = url(grain(.2)); gr2 = url(grain(.12, 1.3)); gr22 = url(grain(.22))
@@ -164,6 +201,15 @@ h2.msec{transform:none;background:linear-gradient(#4a2c18,#2e1a0d)}
 .dtitle::before{content:none!important}
 .dbody .mfacts::after{content:"";position:absolute;right:10px;top:-8px;width:60px;height:60px;background:var(--ro) center/contain no-repeat;transform:rotate(18deg);opacity:.85;mix-blend-mode:multiply;pointer-events:none}
 @media (max-width:640px){.dbody .mfacts::after{right:8px;top:-4px;width:48px;height:48px}}
+/* ── wiki items and skills: varied paper; Sets slots and the ingredient picker a little darker ── */
+@@TONES@@
+.slots>.card{background:@@GR2@@,#d9bf8c;border-color:rgba(107,79,48,.55)}
+.slots>.card:hover{background:@@GR2@@,#d2b682}
+.slots>.card.add{background:@@GR2@@,#d4b985}
+.kpick{background:@@GR2@@,#cfb07b!important;box-shadow:0 4px 8px rgba(0,0,0,.35)}
+.kpick .king{background:#e8d4a8}
+/* ── card lists (wiki items, skills, food, Search results) as notices on the board, like the monsters, without stamps ── */
+@@NOTICES@@
 /* ── home ── */
 body>header:not(.top) .wrap{background:linear-gradient(#24150c,#33200f);box-shadow:0 2px 0 #a8834a,0 5px 0 #24150c,0 6px 0 #a8834a,0 18px 30px rgba(0,0,0,.5)}
 a.game:nth-child(1){background:@@GR2@@,#ead6ab}
@@ -175,7 +221,7 @@ a.game:nth-child(3){background:@@CRUMH@@ right bottom/150px auto no-repeat,@@GR2
 body>header:not(.top) .wrap::after{content:none!important}
 ''',
         ROSETTE=_png('rosette.png'), FAILED=_png('quest-failed.png'),
-        ORN=orn, GR22=gr22, GR2=gr2, CORK=url(cork2()), CARDS=cards(),
+        TONES=tones(), NOTICES=notice_css(), ORN=orn, GR22=gr22, GR2=gr2, CORK=url(cork2()), CARDS=cards(),
         PIN_IRON=PIN['iron'], RING=url(ring_v(5, 'broken')), CRUMC=url(crumple_corner(8, 'br')),
         RINGH=url(ring_v(12, 'drip')), CRUMH=url(crumple_corner(14, 'br')),
         ST_TITLE=ink('.mfacts .dtitle::after', 'APPROVED', 'right:6px;top:66px', rot=-11, size='.66rem', color='#9a1e17', shape='round'),

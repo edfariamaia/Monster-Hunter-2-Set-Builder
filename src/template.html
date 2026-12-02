@@ -445,7 +445,69 @@ td.cur{background:var(--accent-soft);font-weight:700}
 .ctlist{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .ctsk,.ctrand{font-size:.78rem;padding:1px 7px;border-radius:999px;background:var(--sunk);border:0;color:var(--ink);font-family:inherit;text-align:left}
 button.ctsk{cursor:pointer;border:1px solid var(--line)}button.ctsk:hover{border-color:var(--accent)}
-.ctic{width:20px;height:20px;vertical-align:-5px;margin-right:4px;image-rendering:pixelated}
+.qcard .qgoal{color:var(--ink);overflow-wrap:anywhere}
+.qlink{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.qlink:hover{text-decoration-thickness:2px}
+.qlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tclasses{display:flex;flex-wrap:wrap;gap:6px}
+.tcls{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border:1px solid #8a6a44;border-radius:10px;background:#4a321e;font:inherit;font-size:.85rem;cursor:pointer;color:#f3e6c8;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.tcls:hover{background:#5a3d24}
+.tsearch .tcls{background:#7a5836;border-color:#a88458;color:#fff3d6}
+.tsearch .tcls:nth-child(5n+2){background:#71502f}.tsearch .tcls:nth-child(5n+3){background:#82623f}.tsearch .tcls:nth-child(5n+4){background:#6e4f31}.tsearch .tcls:nth-child(5n){background:#7e5d3b}
+.tsearch .tcls:hover{background:#8d6a44}
+.tsearch .tcls[aria-pressed="true"]{background:#9a6a30;border-color:#ffd76a;color:#fff6dc}
+.tcls.tall{padding:4px 12px;min-height:38px}
+.tcls[aria-pressed="true"]{background:#6a4420;border-color:#ffd76a;box-shadow:inset 0 0 0 1px #ffd76a;color:#fff0c4;font-weight:700}
+.tcls .tci{width:28px;height:28px;image-rendering:pixelated}
+@media (max-width:600px){.tcls.tall span{position:static;width:auto;height:auto;clip:auto}.tcls{padding:4px}.tcls span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.tcls .tci{width:30px;height:30px}}
+.treepage .tbar{display:grid;gap:8px;background:#4a321e;border:1px solid #8a6a44;color:#f3e6c8;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.treepage .tbar input{background:#2e1f12;color:#f6ead0;border:1px solid #8a6a44}.treepage .tbar input::placeholder{color:#a8916c}
+.treepage .tbar b{color:#fff0c4}.treepage .tkey{color:#dccaa6}
+.tbar.tbar #tfind:empty{display:none}
+.tkey{display:flex;flex-wrap:wrap;gap:4px 16px}
+.tlayout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}.tlayout.sel{grid-template-columns:minmax(0,1fr) 360px}
+@media (max-width:900px){.tlayout,.tlayout.sel{grid-template-columns:minmax(0,1fr)}.tlayout .tpanel{order:-1;position:static}.tscrollbox{max-height:70vh}}
+.tscrollbox{overflow:auto;max-height:76vh;border:1px solid var(--line);border-radius:12px;background:rgba(30,18,10,.82);position:relative;overscroll-behavior:contain}
+.tgrid{position:relative;display:flex;width:max-content}
+.tlabels{position:sticky;left:0;z-index:3;width:200px;flex:none}
+@media (max-width:600px){.tlabels{width:118px}.trow{padding:0 6px}.tlab b{font-size:.7rem}.tlab .small{font-size:.64rem}}
+.trow{position:absolute;left:0;width:100%;display:flex;align-items:center;padding:0 10px;background:linear-gradient(90deg,rgba(30,18,10,.96) 80%,rgba(30,18,10,0));border-bottom:1px solid rgba(255,235,200,.07)}
+.tlab{display:grid;gap:1px;min-width:0;color:#f1e2bf;line-height:1.15}.tlab b{font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tlab .small{color:#c9b48e!important;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tlab .ii{width:14px;height:14px;margin-right:3px;vertical-align:-2px}
+.tcanvas{position:relative;flex:none}
+.tcanvas svg{position:absolute;inset:0;pointer-events:none}
+.tl{fill:none;stroke:rgba(241,226,191,.38);stroke-width:2}
+.tl.on{stroke:#ffd76a;stroke-width:3.5}
+.tnode{position:absolute;width:42px;height:42px;padding:0;border:1px solid rgba(241,226,191,.22);border-radius:6px;background:#140d07;cursor:pointer;display:grid;place-items:center;transition:transform .12s,box-shadow .12s,opacity .15s}
+.tnode:hover,.tnode:focus-visible{transform:scale(1.12);z-index:2;box-shadow:0 0 0 2px #ffd76a;outline:none}
+.tnode .twi{width:34px;height:34px;image-rendering:pixelated;filter:brightness(.78) saturate(1.05)}
+.tnode.on .twi,.tnode:hover .twi,.tnode.hit .twi{filter:none}
+.tlayout.sel .tnode:not(.on):not(.hit){opacity:.38}
+.tnode.on{border-color:#ffd76a;box-shadow:0 0 0 1px #ffd76a}
+.tnode.tgt{box-shadow:0 0 0 3px #ffd76a,0 0 14px rgba(255,215,106,.7)}
+.tnode.start{box-shadow:0 0 0 3px #7fd36b}
+.tnode.hit{box-shadow:0 0 0 3px #6ec6ff;opacity:1}
+.tnode.tgt.tgt{box-shadow:0 0 0 3px #ffd76a,0 0 14px rgba(255,215,106,.7)}
+.tnode.start.start{box-shadow:0 0 0 3px #7fd36b}
+.tfg{position:absolute;left:-4px;top:-4px;width:13px;height:13px;border-radius:3px;background:#8fb8ff;border:1px solid #1b120b;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25)}
+.tfg::after{content:"";position:absolute;left:3px;top:2px;width:5px;height:3px;background:#1b120b;box-shadow:2px 3px 0 -1px #1b120b}
+.tfg.demo{position:relative;display:inline-block;left:0;top:2px;margin-right:4px}
+.tel{position:absolute;right:-5px;bottom:-5px;line-height:0}.tel .gi{width:16px;height:16px}
+.tpanel{display:grid;gap:10px;position:sticky;top:10px}
+.tph{gap:10px;align-items:center}.tph .tpi{width:44px;height:44px;image-rendering:pixelated;background:#1b120b;border-radius:6px;padding:3px}
+.tsteps{margin:0;padding-left:22px;display:grid;gap:10px}.tsteps li{padding-left:2px}
+.chip.done{border-color:#4c9a3c;background:rgba(110,190,90,.18)}
+.elhid{opacity:.5;white-space:nowrap}
+.elhid .hidw{font-size:.72em;letter-spacing:.04em}
+.qnoic{font-family:var(--f-display);font-size:1.8rem;color:var(--muted)}
+.qgoalbig{display:grid;gap:2px;margin:0 0 10px;font-size:1.08rem}
+.qds{margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--sunk);border-radius:0 8px 8px 0;font-style:italic;white-space:pre-line}
+.qds .qcl{display:block;margin-top:6px;font-style:normal;font-size:.85rem;color:var(--muted)}
+.qrw td:first-child .chip{white-space:nowrap}
+.qrw td{vertical-align:middle}
+h3 .ii.cap{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.mdrop .ii.cap{width:18px;height:18px;vertical-align:-4px;margin-right:4px}
+.ctic{width:20px;height:20px;vertical-align:-5px;margin-right:4px;filter:drop-shadow(0 0 .6px rgba(60,35,10,.55))}
 .ctstyle{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ctstyle .seg button{font-weight:700;color:var(--ink);padding:6px 14px}
 .ctpicked{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -544,11 +606,12 @@ aside.drawer.wide .dbody,aside.drawer.wide .box{grid-template-columns:minmax(0,1
 <header class="top"><div class="wrap">
   <div class="brand"><a class="home" href="../index.html" title="Choose another game" aria-label="All games">◂</a><h1 id="game-title">Monster Hunter Set Builder</h1><span id="game-sub"></span></div>
   <div class="mode" id="mode" role="group" aria-label="Set Builder or Wiki" hidden><button type="button" data-act="mode" data-mode="builder">Set Builder</button><button type="button" data-act="mode" data-mode="wiki">Wiki</button></div>
-  <nav class="tabs" id="wtabs" aria-label="Wiki sections" hidden><button type="button" data-act="wtab" data-wtab="monsters">Monsters</button><button type="button" data-act="wtab" data-wtab="items">Items</button><button type="button" data-act="wtab" data-wtab="combos">Combinations</button><button type="button" data-act="wtab" data-wtab="food">Food</button><button type="button" data-act="wtab" data-wtab="skills">Skills</button><button type="button" data-act="wtab" data-wtab="fleet">Argosy</button><button type="button" data-act="wtab" data-wtab="arena">Arena</button><button type="button" data-act="wtab" data-wtab="farm">Moga Farm</button></nav>
+  <nav class="tabs" id="wtabs" aria-label="Wiki sections" hidden><button type="button" data-act="wtab" data-wtab="monsters">Monsters</button><button type="button" data-act="wtab" data-wtab="items">Items</button><button type="button" data-act="wtab" data-wtab="combos">Combinations</button><button type="button" data-act="wtab" data-wtab="farm">Moga Farm</button><button type="button" data-act="wtab" data-wtab="fleet">Argosy</button><button type="button" data-act="wtab" data-wtab="food">Food</button><button type="button" data-act="wtab" data-wtab="quests">Quests</button><button type="button" data-act="wtab" data-wtab="arena">Arena</button></nav>
   <nav class="tabs" id="btabs" aria-label="Sections">
     <button type="button" data-act="tab" data-tab="sets">Sets</button>
-    <button type="button" data-act="tab" data-tab="bags">Item Bag</button>
     <button type="button" data-act="tab" data-tab="search">Search</button>
+    <button type="button" data-act="tab" data-tab="tree">Weapon Tree</button>
+    <button type="button" data-act="tab" data-tab="skills">Skills</button>
   </nav>
 </div></header>
 <main class="wrap" id="main"></main>
@@ -616,7 +679,10 @@ const MTYPES=[...new Set(MONSTERS.map(m=>m.t))];
 const MSTATUS=[['poison','Poison'],['paralysis','Paralysis'],['sleep','Sleep'],['ko','KO']];
 /* Wiki items: the game's item icons (data "itemIcons", keyed by each item's "ic"), filters and sorts */
 const ITEM_ICONS=D.itemIcons||{};
-const ISORTS=[['name','Name A–Z'],['rar-desc','Rarity: high to low'],['rar-asc','Rarity: low to high']];
+/* card lists (wiki Items, Skills, Food and the Search results) look like the monster notices pinned to the board;
+   false brings back the plain cards */
+const NOTICES=true;const NOTI=NOTICES?' notices':'';
+const ISORTS=[['rar-asc','Rarity: low to high'],['rar-desc','Rarity: high to low'],['name','Name A–Z']];
 /* item type (data "k", from the game's own item type or icon) and where an item comes from, for the Items filters */
 /* Moga Farm (MH3U): facilities, levels, crops [item, points, by-product, sure], fertilizers {item: [effect, where]} */
 const FARM=D.farm||null;
@@ -643,6 +709,8 @@ const CANTEEN=D.canteen||null;
 const MOGA=D.moga||[];
 const FLEET=D.fleet||[];
 const ARENA=D.arena||[];
+const QUESTS=D.quests||[];const QIDX=new Map(QUESTS.map((q,k)=>[q.id,k]));
+const QHUBS=(()=>{const order=Object.keys(GAME.hubs||{});return [...new Set(QUESTS.map(q=>q.h))].sort((a,b)=>((order.indexOf(a)+99)%99)-((order.indexOf(b)+99)%99));})();
 const SKILL_INFO=D.skillInfo||null;
 const KSTATS=['all','Attack','Defense','Health','Stamina','Res'];
 /* small item marker: the game icon when the game has one, else the rarity dot */
@@ -651,7 +719,8 @@ const itemIcon=(i,cls)=>{const u=ITEM_ICONS[(items[i]||{}).ic];return u?`<img cl
 /* game icons for elements, statuses and crowns: each game brings its own set (config "icons"), so names and pictures can differ per game */
 const ICONS=GAME.icons||{};
 /* put the game icon in front of an element or status followed by its value, in text that is already escaped */
-const elIcons=t=>Object.keys(ICONS).length?t.replace(/\b(Fire|Water|Thunder|Ice|Dragon|Poison|Paralysis|Sleep|Blast|Slime)(?= \d)/g,n=>gi(n)+n):t;
+/* hidden elements (Awaken) come from kindLine between \u0001 and \u0002: shown faded */
+const elIcons=t=>(Object.keys(ICONS).length?t.replace(/\b(Fire|Water|Thunder|Ice|Dragon|Poison|Paralysis|Sleep|Blast|Slime)(?= \d)/g,n=>gi(n)+n):t).replace(/\u0001/g,'<span class="elhid">').replace(/\u0002/g,'</span>');
 const gi=(name,cls)=>ICONS[name]?`<img class="gi${cls?' '+cls:''}" src="${ICONS[name]}" alt="${String(name).replace(/[<&"]/g,'')}" title="${String(name).replace(/[<&"]/g,'')}">`:'';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -742,9 +811,10 @@ function sanitizeState(){
   if(!['w','all',...CATS].includes(S.cmpKind))S.cmpKind='w';
   if(!['1','2','3','4','5','6','7','max'].includes(S.cmpLv))S.cmpLv='max';
   if(S.tab==='compare')S.tab='search';
-  if(!['sets','bags','search'].includes(S.tab))S.tab='sets';
+  if(!['sets','search','tree','skills'].includes(S.tab))S.tab='sets';
+  {const t=isObj(S.tree)?S.tree:{};const cls=WCLASSES;const c=cls.includes(t.c)?t.c:cls[0];const ok=Number.isInteger(t.t)&&weapons[t.t]&&weapons[t.t].c===c;S.tree={c,t:ok?t.t:-1,st:ok&&typeof t.st==='string'?t.st.slice(0,20):'',q:typeof t.q==='string'?t.q.slice(0,40):''};}
   S.mode=HAS_WIKI&&S.mode==='wiki'?'wiki':'builder';
-  {const w=isObj(S.wiki)?S.wiki:{};S.wiki={tab:['monsters','items',...(COMBOS.length?['combos']:[]),...(KITCHEN||CANTEEN?['food']:[]),...(SKILL_INFO?['skills']:[]),...(FLEET.length?['fleet']:[]),...(ARENA.length?['arena']:[]),...(FARM?['farm']:[])].includes(w.tab)?w.tab:'monsters',q:typeof w.q==='string'?w.q.slice(0,60):'',type:MTYPES.includes(w.type)?w.type:'all',size:['large','small','all'].includes(w.size)?w.size:'large',rank:['all','LR','HR','G'].includes(w.rank)?w.rank:'all',iq:typeof w.iq==='string'?w.iq.slice(0,60):'',ir:IRARS.includes(w.ir)?w.ir:'all',ikind:IKINDS.some(x=>x[0]===w.ikind)?w.ikind:'all',iget:IGETS.some(x=>x[0]===w.iget)?w.iget:'all',isort:ISORTS.some(x=>x[0]===w.isort)?w.isort:'name',cq:typeof w.cq==='string'?w.cq.slice(0,60):'',ccat:['all','b','t','a'].includes(w.ccat)?w.ccat:'all',cbooks:int(w.cbooks,0,Math.max(0,COMBO_BONUS.length-1),0),cskill:COMBO_SKILL.some(x=>x[0]===+w.cskill)?+w.cskill:0,cbomber:!!w.cbomber,ctrap:!!w.ctrap,csort:['list','name','rate'].includes(w.csort)?w.csort:'list',kview:['meals','fskills','odds','ingr'].includes(w.kview)?w.kview:'meals',kchefs:int(w.kchefs,1,KITCHEN?KITCHEN.tiers.length:1,1),ka:int(w.ka,-1,15,-1),kb:int(w.kb,-1,15,-1),kstat:KSTATS.includes(w.kstat)?w.kstat:'all',kq:typeof w.kq==='string'?w.kq.slice(0,60):'',sq:typeof w.sq==='string'?w.sq.slice(0,60):'',ssort:w.ssort==='name'?'name':'game',ka2:typeof w.ka2==='string'?w.ka2.slice(0,30):'',kb2:typeof w.kb2==='string'?w.kb2.slice(0,30):'',ffac:Number.isInteger(w.ffac)&&w.ffac>=-1&&w.ffac<4?w.ffac:-1,fhow:w.fhow!==false,kexp:Array.isArray(w.kexp)?w.kexp.filter(x=>typeof x==='string').slice(0,8):[],khow:w.khow!==false,kst:int(w.kst,0,3,0),kq2:typeof w.kq2==='string'?w.kq2.slice(0,60):'',mq:typeof w.mq==='string'?w.mq.slice(0,60):'',mtime:['all','Day','Night'].includes(w.mtime)?w.mtime:'all',fq:typeof w.fq==='string'?w.fq.slice(0,60):'',ftype:typeof w.ftype==='string'?w.ftype.slice(0,20):'all',frank:['all','LR','HR','G'].includes(w.frank)?w.frank:'all'};}
+  {const w=isObj(S.wiki)?S.wiki:{};S.wiki={tab:['monsters',...(QUESTS.length?['quests']:[]),'items',...(COMBOS.length?['combos']:[]),...(KITCHEN||CANTEEN?['food']:[]),...(FLEET.length?['fleet']:[]),...(ARENA.length?['arena']:[]),...(FARM?['farm']:[])].includes(w.tab)?w.tab:'monsters',q:typeof w.q==='string'?w.q.slice(0,60):'',type:MTYPES.includes(w.type)?w.type:'all',size:['large','small','all'].includes(w.size)?w.size:'large',rank:['all','LR','HR','G'].includes(w.rank)?w.rank:'all',iq:typeof w.iq==='string'?w.iq.slice(0,60):'',ir:IRARS.includes(w.ir)?w.ir:'all',ikind:IKINDS.some(x=>x[0]===w.ikind)?w.ikind:'all',iget:IGETS.some(x=>x[0]===w.iget)?w.iget:'all',isort:w.isv&&ISORTS.some(x=>x[0]===w.isort)?w.isort:'rar-asc',isv:1,cq:typeof w.cq==='string'?w.cq.slice(0,60):'',ccat:['all','b','t','a'].includes(w.ccat)?w.ccat:'all',cbooks:int(w.cbooks,0,Math.max(0,COMBO_BONUS.length-1),0),cskill:COMBO_SKILL.some(x=>x[0]===+w.cskill)?+w.cskill:0,cbomber:!!w.cbomber,ctrap:!!w.ctrap,csort:['list','name','rate'].includes(w.csort)?w.csort:'list',kview:['meals','fskills','odds','ingr'].includes(w.kview)?w.kview:'meals',kchefs:int(w.kchefs,1,KITCHEN?KITCHEN.tiers.length:1,1),ka:int(w.ka,-1,15,-1),kb:int(w.kb,-1,15,-1),kstat:KSTATS.includes(w.kstat)?w.kstat:'all',kq:typeof w.kq==='string'?w.kq.slice(0,60):'',sq:typeof w.sq==='string'?w.sq.slice(0,60):'',ssort:w.ssort==='name'?'name':'game',ka2:typeof w.ka2==='string'?w.ka2.slice(0,30):'',kb2:typeof w.kb2==='string'?w.kb2.slice(0,30):'',ffac:Number.isInteger(w.ffac)&&w.ffac>=-1&&w.ffac<4?w.ffac:-1,fhow:w.fhow!==false,kexp:Array.isArray(w.kexp)?w.kexp.filter(x=>typeof x==='string').slice(0,8):[],khow:w.khow!==false,kst:int(w.kst,0,3,0),kq2:typeof w.kq2==='string'?w.kq2.slice(0,60):'',mq:typeof w.mq==='string'?w.mq.slice(0,60):'',mtime:['all','Day','Night'].includes(w.mtime)?w.mtime:'all',fq:typeof w.fq==='string'?w.fq.slice(0,60):'',ftype:typeof w.ftype==='string'?w.ftype.slice(0,20):'all',frank:['all','LR','HR','G'].includes(w.frank)?w.frank:'all',qq:typeof w.qq==='string'?w.qq.slice(0,60):'',qh:w.qh==='all'||QHUBS.includes(w.qh)?w.qh:(QHUBS[0]||'all'),qr:['all','LR','HR','G'].includes(w.qr)?w.qr:'all'};}
   const sr=isObj(S.search)?S.search:{};
   S.search={type:['all','w','a','d','i'].includes(sr.type)?sr.type:'all',wc:sr.wc==='Dual Swords'?'Dual Blades':WCLASSES.includes(sr.wc)?sr.wc:'all',ac:['all',...CATS].includes(sr.ac)?sr.ac:'all',q:typeof sr.q==='string'?sr.q.slice(0,60):'',skill:typeof sr.skill==='string'&&skills[sr.skill]?sr.skill:'',skill2:typeof sr.skill2==='string'&&skills[sr.skill2]?sr.skill2:'',slots:['all','0','1','2','3'].includes(sr.slots)?sr.slots:'all',el:typeof sr.el==='string'&&WELEMS.includes(sr.el)?sr.el:'all',elm:Array.isArray(sr.elm)?[...new Set(sr.elm.filter(v=>WELEMS.includes(v)&&v!=='all'))].slice(0,8):[],collapsed:isObj(sr.collapsed)?sr.collapsed:{},fOpen:!!sr.fOpen,ammo:SHOT_TYPES.some(x=>x[0]===sr.ammo)?sr.ammo:'',ammoLv:['all','1','2','3'].includes(sr.ammoLv)?sr.ammoLv:'all',ammoSkill:!!sr.ammoSkill,hc:['all','Blademaster','Gunner'].includes(sr.hc)?sr.hc:'all',rk:typeof sr.rk==='string'&&(sr.rk==='all'||armor.some(a=>a.rk===sr.rk))?sr.rk:'all',sort:RES_SORTS.some(x=>x[0]===sr.sort)?sr.sort:'default'};
   if(!isObj(S.target))S.target=null;
@@ -755,7 +825,7 @@ function sanitizeState(){
   S.newSet=false;S.newBag=false;S.shareOpen=false;S.charmOpen=false;S.charmEdit=null;S.charmDel=null;
   if(refCount(S)<r0)DROPPED++;
 }
-try{sanitizeState();}catch(e){S={tab:'sets',mode:'builder',wiki:{tab:'monsters',q:'',type:'all',size:'large',rank:'all',iq:'',ir:'all',ikind:'all',iget:'all',isort:'name',cq:'',ccat:'all',cbooks:0,cskill:0,cbomber:false,ctrap:false,csort:'list',kview:'meals',kchefs:1,ka:-1,kb:-1,kstat:'all',kq:'',sq:'',ssort:'game',ka2:'',kb2:'',kst:0,kq2:'',mq:'',mtime:'all',fq:'',ftype:'all',frank:'all'},sets:[blankSet(1,'Set 1')],cur:1,bags:[blankBag(1,'Bag 1')],curBag:1,have:{},onlyMissing:false,search:{type:'all',wc:'all',ac:'all',q:''},compare:{w:[],a:[]},cmpKind:'w',cmpLv:'max',target:null,newSet:false,newBag:false};DROPPED++;}
+try{sanitizeState();}catch(e){S={tab:'sets',mode:'builder',wiki:{tab:'monsters',q:'',type:'all',size:'large',rank:'all',iq:'',ir:'all',ikind:'all',iget:'all',isort:'rar-asc',isv:1,cq:'',ccat:'all',cbooks:0,cskill:0,cbomber:false,ctrap:false,csort:'list',kview:'meals',kchefs:1,ka:-1,kb:-1,kstat:'all',kq:'',sq:'',ssort:'game',ka2:'',kb2:'',kst:0,kq2:'',mq:'',mtime:'all',fq:'',ftype:'all',frank:'all',qq:'',qh:'all',qr:'all'},sets:[blankSet(1,'Set 1')],cur:1,bags:[blankBag(1,'Bag 1')],curBag:1,have:{},onlyMissing:false,search:{type:'all',wc:'all',ac:'all',q:''},compare:{w:[],a:[]},cmpKind:'w',cmpLv:'max',target:null,newSet:false,newBag:false};DROPPED++;}
 function save(){try{const c=Object.assign({},S,{newSet:false,newBag:false});localStorage.setItem(KEY,JSON.stringify(c));}catch(e){}}
 const curSet=()=>S.sets.find(s=>s.id===S.cur)||S.sets[0];
 const curBag=()=>S.bags.find(b=>b.id===S.curBag)||S.bags[0];
@@ -980,7 +1050,7 @@ const kindLine=(k,i)=>{
   if(k==='w'){const w=weapons[i],x=w.s||{};let am='';
     const sh=S.search.type==='w'&&S.search.ammo&&isBowgun(w)?((w.s||{}).ammo||{})[S.search.ammo]:null;
     if(isBowgun(w)&&S.search.type==='w')am=(sh?[SHOT_TYPES.find(x=>x[0]===S.search.ammo)[1]+' '+sh.map(x=>x==='-'?'–':x).join('/')]:[]).concat(pickedEls().filter(f=>f!=='none'&&ammoFor(w,f).length).map(f=>{const v=ammoFor(w,f),raw=((w.s||{}).ammo||{})[AMMO_KEY[f]];return f+' ammo '+raw.map(x=>x==='-'?'–':x).join('/')+(v.every(x=>/^\(/.test(String(x)))?' (needs Shot Add skill)':'');})).join(' · ');
-    return [w.c,'Rarity '+w.r,x.phial?x.phial+' phial':'',x.el?(x.awk?'('+x.el+' '+(x.ev||'')+')':x.el+' '+(x.ev||''))+(x.el2?' + '+x.el2+' '+(x.ev2||''):''):'',am].filter(Boolean).join(' · ');}
+    return [w.c,'Rarity '+w.r,x.phial?x.phial+' phial':'',x.el?(x.awk?'\u0001('+x.el+' '+(x.ev||'')+') hidden\u0002':x.el+' '+(x.ev||''))+(x.el2?' + '+x.el2+' '+(x.ev2||''):''):'',am].filter(Boolean).join(' · ');}
   if(k==='d'){const d=decos[i];return 'Decoration · '+d.sl+' slot'+(d.sl>1?'s':'');}
   return 'Item · Rarity '+items[i].r;
 };
@@ -1008,7 +1078,7 @@ function weaponStats(w){
   const s=w.s||{};const out=[];
   out.push(`<div class="statgrid">
     <div class="kv"><span>Attack</span><b>${s.atk??'—'}</b><small>True raw ${s.dmg??'—'}</small></div>
-    ${s.el?`<div class="kv"><span>Element${s.awk?' (hidden)':''}</span><b class="el-${String(s.el).toLowerCase()}">${s.awk?'(':''}${gi(s.el)}${esc(s.el)} ${s.ev||''}${s.awk?')':''}</b>${s.awk?'<small>needs the Awaken skill</small>':''}${s.el2?`<small class="el-${String(s.el2).toLowerCase()}">+ ${gi(s.el2)}${esc(s.el2)} ${s.ev2||''}</small>`:''}</div>`:''}
+    ${s.el?`<div class="kv"><span>Element</span><b class="el-${String(s.el).toLowerCase()}${s.awk?' elhid':''}">${s.awk?'(':''}${gi(s.el)}${esc(s.el)} ${s.ev||''}${s.awk?') <span class="hidw">hidden</span>':''}</b>${s.awk?'<small>needs the Awaken skill</small>':''}${s.el2?`<small class="el-${String(s.el2).toLowerCase()}">+ ${gi(s.el2)}${esc(s.el2)} ${s.ev2||''}</small>`:''}</div>`:''}
     <div class="kv"><span>Affinity</span><b>${s.aff?sgn(s.aff)+'%':'0%'}</b></div>
     <div class="kv"><span>Slots</span><b>${'◯'.repeat(s.sl||0)||'—'}</b></div>
     ${s.def?`<div class="kv"><span>Defense</span><b>+${s.def}</b></div>`:''}
@@ -1502,7 +1572,7 @@ function renderSearch(){
   const s=S.search;
   const types=[['all','All'],['w','Weapons'],['a','Armor'],['d','Decorations'],['i','Items']];
   let sub='',flt='',on=[];
-  if(s.type==='w'){sub=`<div class="subtabs" role="group" aria-label="Weapon type">${[['all','All weapons'],...WCLASSES.map(c=>[c,c])].map(([v,l])=>`<button type="button" data-act="wc" data-v="${v}" aria-pressed="${s.wc===v}">${l}</button>`).join('')}</div>`;
+  if(s.type==='w'){sub=`<div class="tclasses tsearch" role="group" aria-label="Weapon type">${[['all','All weapons'],...WCLASSES.map(c=>[c,c])].map(([v,l])=>{const sm=v==='all'?null:weapons.find(w=>w.c===v&&WICONS[v]&&WICONS[v][w.r]);return `<button type="button" class="tcls${v==='all'?' tall':''}" data-act="wc" data-v="${esc(v)}" aria-pressed="${s.wc===v}" title="${esc(l)}">${sm?wIcon(sm,'tci'):''}<span>${esc(l)}</span></button>`;}).join('')}</div>`;
     const pk=pickedEls(),multi=bgClass();
     if(pk.length)on.push(...pk.map(v=>v==='none'?'No element':v));
     if(multi){const am=s.ammo,levels=am?((weapons.find(w=>isBowgun(w))||{}).s||{}).ammo?.[am]?.length||3:3;
@@ -1564,12 +1634,12 @@ function renderResults(){
     const anyOpen=[...groups.keys()].some(k=>!S.search.collapsed[k]);
     box.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="small muted">${hits.length} weapon${hits.length===1?'':'s'} in ${groups.size} group${groups.size===1?'':'s'}</span><span class="spacer"></span>${sortSel}<button type="button" class="btn sm" data-act="wgroup-all" data-v="${anyOpen?'1':'0'}">${anyOpen?'Collapse all':'Expand all'}</button></div><div class="groups">`+
       [...groups].map(([k,g])=>{const closed=!!S.search.collapsed[k];
-        return `<div class="wgroup"><button type="button" class="ghead" data-act="wgroup" data-g="${esc(k)}" aria-expanded="${!closed}"><span class="arr">${closed?'▸':'▾'}</span>${esc(weapons[g.r].n)} group <span class="cnt">${g.list.length}</span>${s.wc==='all'?`<span class="cnt">· ${esc(weapons[g.r].c)}</span>`:''}</button>${closed?'':`<div class="cards">`+g.list.map(e=>`<button type="button" class="card" data-act="open-w" data-i="${e.i}">${dot(weapons[e.i].r)}<span class="t"><b>${esc(weapons[e.i].n)}</b><span class="kind">${elIcons(esc(kindLine('w',e.i)))}</span></span></button>`).join('')+'</div>'}</div>`;}).join('')+'</div>';
+        return `<div class="wgroup"><button type="button" class="ghead" data-act="wgroup" data-g="${esc(k)}" aria-expanded="${!closed}"><span class="arr">${closed?'▸':'▾'}</span>${esc(weapons[g.r].n)} group <span class="cnt">${g.list.length}</span>${s.wc==='all'?`<span class="cnt">· ${esc(weapons[g.r].c)}</span>`:''}</button>${closed?'':`<div class="cards${NOTI}">`+g.list.map(e=>`<button type="button" class="card" data-act="open-w" data-i="${e.i}">${dot(weapons[e.i].r)}<span class="t"><b>${esc(weapons[e.i].n)}</b><span class="kind">${elIcons(esc(kindLine('w',e.i)))}</span></span></button>`).join('')+'</div>'}</div>`;}).join('')+'</div>';
     return;
   }
   const shown=hits.slice(0,showLimit);
   const skTag=e=>SKF.length&&(e.k==='a'||e.k==='d')?SKF.map(t=>` · ${t} ${sgn(skPts(e.k,e.i,t))}`).join(''):'';
-  box.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="small muted">${hits.length} result${hits.length===1?'':'s'}</span><span class="spacer"></span>${sortSel}</div><div class="cards">`+shown.map(e=>`<button type="button" class="card" data-act="${openAct[e.k]}" data-i="${e.i}">${e.k==='i'?idot(e.i):dot(refR([e.k,e.i]))}<span class="t"><b>${esc(refName([e.k,e.i]))}</b><span class="kind">${elIcons(esc(kindLine(e.k,e.i)+skTag(e)))}</span></span></button>`).join('')+'</div>'+(hits.length>showLimit?`<div class="row" style="margin-top:12px"><button type="button" class="btn" data-act="more">Show ${Math.min(300,hits.length-showLimit)} more</button><span class="small muted">${hits.length-showLimit} not shown</span></div>`:'');
+  box.innerHTML=`<div class="row" style="margin-bottom:10px"><span class="small muted">${hits.length} result${hits.length===1?'':'s'}</span><span class="spacer"></span>${sortSel}</div><div class="cards${NOTI}">`+shown.map(e=>`<button type="button" class="card" data-act="${openAct[e.k]}" data-i="${e.i}">${e.k==='i'?idot(e.i):dot(refR([e.k,e.i]))}<span class="t"><b>${esc(refName([e.k,e.i]))}</b><span class="kind">${elIcons(esc(kindLine(e.k,e.i)+skTag(e)))}</span></span></button>`).join('')+'</div>'+(hits.length>showLimit?`<div class="row" style="margin-top:12px"><button type="button" class="btn" data-act="more">Show ${Math.min(300,hits.length-showLimit)} more</button><span class="small muted">${hits.length-showLimit} not shown</span></div>`:'');
 }
 
 function showCrash(err){
@@ -1585,17 +1655,92 @@ function renderInner(){
   $('#mode').hidden=!HAS_WIKI;
   document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode)));
   $('#btabs').hidden=wiki;$('#wtabs').hidden=!wiki;
-  document.querySelectorAll('#wtabs button').forEach(b=>{b.setAttribute('aria-current',String(b.dataset.wtab===S.wiki.tab));if(b.dataset.wtab==='combos')b.hidden=!COMBOS.length;if(b.dataset.wtab==='food')b.hidden=!(KITCHEN||CANTEEN);if(b.dataset.wtab==='moga')b.hidden=!MOGA.length;if(b.dataset.wtab==='fleet')b.hidden=!FLEET.length;if(b.dataset.wtab==='arena')b.hidden=!ARENA.length;if(b.dataset.wtab==='farm')b.hidden=!FARM;if(b.dataset.wtab==='skills')b.hidden=!SKILL_INFO;});
+  document.querySelectorAll('#wtabs button').forEach(b=>{b.setAttribute('aria-current',String(b.dataset.wtab===S.wiki.tab));if(b.dataset.wtab==='combos')b.hidden=!COMBOS.length;if(b.dataset.wtab==='quests')b.hidden=!QUESTS.length;if(b.dataset.wtab==='food')b.hidden=!(KITCHEN||CANTEEN);if(b.dataset.wtab==='moga')b.hidden=!MOGA.length;if(b.dataset.wtab==='fleet')b.hidden=!FLEET.length;if(b.dataset.wtab==='arena')b.hidden=!ARENA.length;if(b.dataset.wtab==='farm')b.hidden=!FARM;});
   document.body.classList.toggle('wiki',wiki);
   document.querySelectorAll('#btabs button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===S.tab)));
   document.body.classList.toggle('dock-left',!wiki&&S.tab==='search');
   const y=window.scrollY;
-  $('#main').innerHTML=wiki?renderWiki():S.tab==='sets'?renderSets():S.tab==='bags'?renderBags():renderSearch();
+  $('#main').innerHTML=wiki?renderWiki():S.tab==='sets'?renderSets():S.tab==='skills'?renderSkillsWiki():S.tab==='tree'?renderTree():renderSearch();
+  if(!wiki&&S.tab==='tree')treeAfter();
   if(!wiki&&S.tab==='search')renderResults();
   window.scrollTo(0,y);
   if(stack.length)renderDrawer();
 }
 
+/* ---------- weapon tree (Set Builder): every weapon of a class as icons, rows like the in-game tree ---------- */
+const WICONS=D.wIcons||{};
+const TC=60,TR=54,TS=42;   // column width, row height, node size (px)
+const TLAY={};
+function treeLayout(c){if(TLAY[c])return TLAY[c];
+  const ok=i=>weapons[i]&&weapons[i].c===c&&!weapons[i].dev;
+  const ids=weapons.map((w,i)=>i).filter(ok),kids=new Map();
+  ids.forEach(i=>{const p=weapons[i].from;if(p!=null&&ok(p)){if(!kids.has(p))kids.set(p,[]);kids.get(p).push(i);}});
+  const pos=new Map(),rows=[],seen=new Set();let row=-1,maxc=0;
+  const place=(i,col,nr)=>{if(seen.has(i))return;seen.add(i);if(nr){row++;rows.push({first:i,col,nodes:[]});}pos.set(i,{col,row});rows[row].nodes.push(i);maxc=Math.max(maxc,col);(kids.get(i)||[]).forEach((k,x)=>place(k,col+1,x>0));};
+  ids.filter(i=>{const p=weapons[i].from;return p==null||!ok(p);}).forEach(r=>place(r,0,true));
+  ids.forEach(i=>{if(!seen.has(i))place(i,0,true);});
+  rows.forEach(r=>r.mon=rowMonster(r.nodes));
+  return TLAY[c]={pos,rows,kids,cols:maxc+1};}
+/* the monster a row of weapons is made from: the one whose drops supply most of its materials (generic drops left out) */
+let MDROP=null;
+function rowMonster(nodes){if(!MDROP){MDROP=new Map();items.forEach((it,k)=>{const gat=(it.g||[]).filter(r=>!/^Argosy/.test(r[0])).length;if(gat>(it.c||[]).length||(it.sh&&it.sh.length))return;const ms=[...new Set((it.c||[]).map(r=>r[0]))];if(ms.length&&ms.length<=3)MDROP.set(k,ms);});   /* items mostly gathered or bought (ores, bones) don't name a monster */}
+  /* counts weapons, not materials: the row's first weapon names it if it is made from a monster, else a monster half of the row uses */
+  const uses=i=>{const w=weapons[i],o=new Set();[...(w.f||[]),...(w.u||[])].forEach(m=>(MDROP.get(m[0])||[]).forEach(n=>o.add(n)));return o;};
+  const cnt=new Map();nodes.forEach(i=>uses(i).forEach(n=>cnt.set(n,(cnt.get(n)||0)+1)));const first=uses(nodes[0]);
+  const top=L=>{let best=null,bc=0;L.forEach(n=>{const v=cnt.get(n);if(v>bc){best=n;bc=v;}});return best;};
+  return top([...first])||top([...cnt.keys()].filter(n=>cnt.get(n)>=Math.max(2,Math.ceil(nodes.length/2))));}
+const wIcon=(w,cls)=>{const u=(WICONS[w.c]||{})[w.r];return u?`<img class="${cls||'twi'}" src="${u}" alt="">`:dot(w.r);};
+/* how to reach the target: forge one of the weapons on its path (or it), or start from one you already have */
+function treeStarts(t){const ch=weaponChain(t),o=[];
+  ch.forEach((c,k)=>{if(weapons[c].f)o.push(['f:'+c,'Forge '+weapons[c].n+(c===t?' (this weapon)':'')]);});
+  ch.slice(0,-1).forEach(c=>o.push(['h:'+c,'I already have '+weapons[c].n]));
+  if(!o.some(x=>x[0].startsWith('f:'))&&ch.length)o.unshift(['b:'+ch[0],'Start from '+weapons[ch[0]].n+' (it can\'t be forged)']);
+  return o;}
+function treeDefaultStart(t){const ch=weaponChain(t);for(let k=ch.length-1;k>=0;k--)if(weapons[ch[k]].f)return 'f:'+ch[k];return ch.length?'b:'+ch[0]:'';}
+function treePlan(t,st){const ch=weaponChain(t);const o=treeStarts(t);if(!o.some(x=>x[0]===st))st=treeDefaultStart(t);
+  const [kind,v]=[st.slice(0,1),+st.slice(2)];const k=ch.indexOf(v);const steps=[];
+  if(kind==='f'){const x=weapons[v];steps.push({i:v,label:'Forge',mats:x.f||[],z:x.fp||x.p||0});}
+  ch.slice(k+1).forEach(c=>{const x=weapons[c];steps.push({i:c,label:'Upgrade to',mats:x.u||[],z:x.p||0});});
+  return {st,start:v,kind,path:ch.slice(k),steps};}
+/* the same plan in a set's weapon slot, when the slot's route can say it */
+function treeSlotMode(t,P){const ch=weaponChain(t);if(P.kind==='f'&&P.start===t)return 'f';if(P.kind==='f'&&P.start===ch[0])return 'path';if(P.kind==='h')return 'from:'+P.start;return null;}
+function treeFindHTML(){const q=norm(S.tree.q).trim();if(!q)return '';const L=weapons.map((w,i)=>i).filter(i=>weapons[i].c===S.tree.c&&!weapons[i].dev&&norm(weapons[i].n).includes(q));
+  return L.length?L.slice(0,12).map(i=>`<button type="button" class="chip" data-act="tfind" data-i="${i}">${wIcon(weapons[i],'ii')}${esc(weapons[i].n)}</button>`).join('')+(L.length>12?`<span class="small muted">+${L.length-12} more</span>`:''):'<span class="small muted">No weapon of this class has that name.</span>';}
+function treeMarkHits(){const q=norm(S.tree.q).trim();document.querySelectorAll('.tnode').forEach(b=>b.classList.toggle('hit',!!q&&norm(weapons[+b.dataset.i].n).includes(q)));}
+function treeElem(w){const x=w.s||{};if(!x.el)return '';return `<span class="tel${x.awk?' elhid':''}">${gi(x.el)||esc(String(x.el).slice(0,2))}</span>`;}
+function renderTree(){const T=S.tree,c=T.c,L=treeLayout(c);const P=T.t>=0?treePlan(T.t,T.st):null;const on=new Set(P?P.path:[]);
+  const W=L.cols*TC+10,H=L.rows.length*TR+6;
+  const xy=i=>{const p=L.pos.get(i);return [p.col*TC+TC/2,p.row*TR+TR/2];};
+  let lines='';L.pos.forEach((p,i)=>{const f=weapons[i].from;if(f==null||!L.pos.has(f))return;const [x0,y0]=xy(f),[x1,y1]=xy(i);const lit=on.has(i)&&on.has(f)?' on':'';
+    lines+=y0===y1?`<path class="tl${lit}" d="M${x0+TS/2} ${y0}H${x1-TS/2}"/>`:`<path class="tl${lit}" d="M${x0} ${y0+TS/2}V${y1}H${x1-TS/2}"/>`;});
+  const nodes=[...L.pos.entries()].map(([i,p])=>{const w=weapons[i];const cls=['tnode',on.has(i)?'on':'',i===T.t?'tgt':'',P&&i===P.start?'start':''].filter(Boolean).join(' ');
+    return `<button type="button" class="${cls}" data-act="tsel" data-i="${i}" style="left:${p.col*TC+(TC-TS)/2}px;top:${p.row*TR+(TR-TS)/2}px" title="${esc(w.n)}" aria-label="${esc(w.n)}">${wIcon(w)}${w.f?'<span class="tfg" title="Can be forged"></span>':''}${treeElem(w)}</button>`;}).join('');
+  const labels=L.rows.map((r,k)=>{const M=r.mon&&mByName.has(r.mon)?MONSTERS[mByName.get(r.mon)]:null;return `<div class="trow" style="top:${k*TR}px;height:${TR}px"><span class="tlab"><b>${esc(weapons[r.first].n)} Tree</b>${r.mon?`<span class="small muted">${M&&M.ic?`<img class="ii" src="${M.ic}" alt="">`:''}${esc(r.mon)}</span>`:''}</span></div>`;}).join('');
+  return `<section class="stack treepage">
+    <div class="row"><h2>Weapon Tree</h2><span class="small muted">${L.pos.size} ${esc(c)} weapons</span></div>
+    <div class="tclasses" role="group" aria-label="Weapon class">${WCLASSES.map(k=>{const sample=weapons.find(w=>w.c===k&&WICONS[k]&&WICONS[k][w.r]);return `<button type="button" class="tcls" data-act="tcls" data-c="${esc(k)}" aria-pressed="${k===c}" title="${esc(k)}">${sample?wIcon(sample,'tci'):''}<span>${esc(k)}</span></button>`;}).join('')}</div>
+    <div class="panel tbar"><input id="tq" type="search" placeholder="Find a ${esc(c)}…" value="${esc(T.q)}" aria-label="Find a weapon" autocomplete="off"><div class="chips" id="tfind">${treeFindHTML()}</div>
+      <div class="small tkey"><span><b>Pick a weapon in the tree</b> to see what you need to make it: where to start, each forge and upgrade, and every material.</span><span><span class="tfg demo"></span> can be forged</span><span>the others are upgraded from the weapon on their left</span></div></div>
+    <div class="tlayout${P?' sel':''}">
+      <div class="tscrollbox" id="tbox"><div class="tgrid" style="height:${H}px"><div class="tlabels" style="height:${H}px">${labels}</div>
+        <div class="tcanvas" style="width:${W}px;height:${H}px"><svg width="${W}" height="${H}" aria-hidden="true">${lines}</svg>${nodes}</div></div></div>
+      ${P?`<aside class="panel tpanel" id="tpanel">${treePanel(T.t,P)}</aside>`:''}
+    </div></section>`;}
+function treePanel(t,P){const w=weapons[t],x=w.s||{};const have=setHaveMap();const opts=treeStarts(t);
+  const tot=new Map();let z=0;P.steps.forEach(s=>{z+=s.z||0;s.mats.forEach(([i,q])=>tot.set(i,(tot.get(i)||0)+q));});
+  const mode=treeSlotMode(t,P);
+  const totals=[...tot.entries()].map(([i,q])=>{const h=have[i]||0;return `<button type="button" class="chip${h>=q?' done':''}" data-act="item" data-i="${i}">${idot(i)}${esc((items[i]||{}).n||'?')} <span class="q">${h?`${Math.min(h,q)}/`:'×'}${q}</span></button>`;}).join('');
+  return `<div class="row tph">${wIcon(w,'tpi')}<div><h3 style="margin:0">${esc(w.n)}</h3><div class="small muted">${esc(w.c)} · Rarity ${w.r}${x.atk?' · Attack '+x.atk:''}${x.el?` · <span class="${x.awk?'elhid':''}">${x.awk?'(':''}${gi(x.el)}${esc(x.el)} ${x.ev||''}${x.awk?') <span class="hidw">hidden</span>':''}</span>`:''}</div></div></div>
+    <div class="row" style="flex-wrap:wrap"><button type="button" class="btn sm" data-act="open-w" data-i="${t}">Weapon page</button>${mode?`<button type="button" class="btn sm primary" data-act="tuse" data-mode="${esc(mode)}">Add to ${esc(curSet().name)}</button>`:''}<span class="spacer"></span><button type="button" class="btn ghost sm" data-act="tclear">Clear</button></div>
+    ${opts.length>1?`<div class="ctl"><label for="tstart" class="small muted">Start from</label><select id="tstart" data-act="tstart">${opts.map(([v,l])=>`<option value="${v}"${v===P.st?' selected':''}>${esc(l)}</option>`).join('')}</select></div>`:''}
+    <ol class="tsteps">${P.kind!=='f'?`<li class="muted">You have <b>${esc(weapons[P.start].n)}</b></li>`:''}${P.steps.map(s=>`<li><div class="row"><span>${s.label} <button type="button" class="qlink" data-act="tfind" data-i="${s.i}">${esc(weapons[s.i].n)}</button></span><span class="spacer"></span><span class="z">${fmt(s.z)}z</span></div>${chips(s.mats)}</li>`).join('')}</ol>
+    ${P.steps.length?`<div class="box total"><div class="row"><h3>All materials</h3><span class="spacer"></span><span class="z">${fmt(z)}z</span></div><div class="chips">${totals||'<span class="muted small">No materials</span>'}</div><div class="small muted">Counts you have in <b>${esc(curSet().name)}</b> are taken off (have/need); green means you have enough.</div></div>`:'<p class="muted small">Nothing left to do: you already have it.</p>'}`;}
+function renderTreeKeep(){const b=$('#tbox');const sx=b?b.scrollLeft:0,sy=b?b.scrollTop:0,y=window.scrollY;render();const n=$('#tbox');if(n){n.scrollLeft=sx;n.scrollTop=sy;}window.scrollTo(0,y);}
+function treeScrollTo(i,page){requestAnimationFrame(()=>{const b=$('#tbox'),n=document.querySelector(`.tnode[data-i="${i}"]`);if(!b||!n)return;b.scrollLeft=Math.max(0,n.offsetLeft+($('.tlabels')||{}).offsetWidth-b.clientWidth/2);b.scrollTop=Math.max(0,n.offsetTop-b.clientHeight/2);if(page)b.scrollIntoView({block:'start'});});}
+function treeAfter(){treeMarkHits();}
+/* the side panel narrows the tree: keep the picked weapon in view */
+function treeEnsure(i){const b=$('#tbox'),n=document.querySelector(`.tnode[data-i="${i}"]`);if(!b||!n)return;const lw=($('.tlabels')||{}).offsetWidth||0;const x=n.offsetLeft+lw-b.scrollLeft;
+  if(x+60>b.clientWidth||x<lw)b.scrollLeft=Math.max(0,n.offsetLeft+lw-b.clientWidth/2);}
 /* ---------- drawer ---------- */
 let stack=[];
 function openView(v){stack.push(v);renderDrawer();}
@@ -1603,11 +1748,11 @@ function closeDrawer(){stack=[];$('#drawer').hidden=true;$('#backdrop').hidden=t
 function renderDrawer(){
   if(!stack.length){closeDrawer();return;}
   const v=stack[stack.length-1];
-  $('#drawer').hidden=false;$('#backdrop').hidden=false;$('#drawer').classList.toggle('wide',v.t==='m');
+  $('#drawer').hidden=false;$('#backdrop').hidden=false;$('#drawer').classList.toggle('wide',v.t==='m'||v.t==='q');
   $('#dhead').innerHTML=`${stack.length>1?'<button type="button" class="btn ghost" data-act="back">← Back</button>':''}<span class="spacer"></span><button type="button" class="btn ghost" data-act="close" aria-label="Close">Close ✕</button>`;
   const body=$('#dbody');const keep=v._r?body.scrollTop:0;
   LAZY=new Map();
-  try{body.innerHTML=v.t==='item'?itemView(v):v.t==='m'?monsterView(v):v.t==='sk'?skillView(v):v.t==='ct'?ctSkillView(v):v.t==='ar'?arenaView(v):equipView(v);}catch(err){body.innerHTML=`<p class="muted">This entry could not be shown (${esc(String(err&&err.message||err)).slice(0,120)}).</p>`;}
+  try{body.innerHTML=v.t==='item'?itemView(v):v.t==='m'?monsterView(v):v.t==='sk'?skillView(v):v.t==='ct'?ctSkillView(v):v.t==='ar'?arenaView(v):v.t==='q'?questView(v):equipView(v);}catch(err){body.innerHTML=`<p class="muted">This entry could not be shown (${esc(String(err&&err.message||err)).slice(0,120)}).</p>`;}
   body.scrollTop=keep;v._r=true;
 }
 const SHARE_BASE=GAME.share;
@@ -1650,6 +1795,7 @@ function importShared(){
   notice(`Added "${got.name}" from a shared link.${charmNote}`);
 }
 function addToSet(v){
+  if(v.t==='item')return '';   /* the Item Bag is gone from the site (saved bags stay in the browser) */
   const isBag=v.t==='item';const list=isBag?S.bags:S.sets;const T=S.target;
   const mark=id=>T&&(isBag?(T.kind==='bag'&&T.bag===id):(T.kind!=='bag'&&T.set===id));
   const opts=list.map(s=>`<button type="button" class="btn sm" data-act="add-to" data-id="${s.id}">${esc(s.name)}${mark(s.id)?' ★':''}</button>`).join('');
@@ -1692,7 +1838,7 @@ function itemView(v){
     const ms=Object.entries(by);
     src.push(`<div class="src how">${howH('Hunt',ms.length+' monster'+(ms.length>1?'s':''))}`+ms.map(([m,x])=>{const mi=mByName.get(m),mo=MONSTERS[mi];
       return linesGroup(mo?`<button type="button" class="ilink" data-act="open-m" data-i="${mi}">${mo.ic?`<img class="howmi" src="${mo.ic}" alt="">`:''}${esc(m)}</button>`:`<a href="${BASE}${esc(x.url)}" target="_blank" rel="noopener">${esc(m)} ↗</a>`,x.rows,ms.length<=6);}).join('')+'</div>');}
-  if(o.q){const by={};const seen=new Set();o.q.forEach(([hub,loc,st,name,season,rc,url])=>{const k=url+rc;if(seen.has(k))return;seen.add(k);(by[hub]=by[hub]||[]).push(`<div class="line"><span><span class="stars">${/g-rank|G Rank/.test(hub)?'G':''}${'★'.repeat(st||0)}</span><a href="${BASE}${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a> <span class="muted small">· ${esc(loc)}${season?' · '+esc(season):''}</span></span><span class="small muted">${esc(rc)}</span></div>`);});
+  if(o.q){const by={};const seen=new Set();o.q.forEach(([hub,loc,st,name,season,rc,url])=>{const k=url+rc;if(seen.has(k))return;seen.add(k);(by[hub]=by[hub]||[]).push(`<div class="line"><span><span class="stars">${/g-rank|G Rank/.test(hub)?'G':''}${'★'.repeat(st||0)}</span>${qFind(name,st,loc,hub)!=null?qLink(QUESTS[qFind(name,st,loc,hub)].id,name):`<a href="${BASE}${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>`} <span class="muted small">· ${esc(loc)}${season?' · '+esc(season):''}</span></span><span class="small muted">${esc(rc)}</span></div>`);});
     const ent=Object.entries(by);src.push(`<div class="src how">${howH('Quest reward')}`+ent.map(([h,rows])=>linesGroup(esc(hubName(h)),rows,ent.length<=2&&rows.length<=8)).join('')+'</div>');}
   if(o.g){const by={};o.g.forEach(([map,rk,zone,spot,p])=>{const k=map+'|'+rk;(by[k]=by[k]||[]).push(`<div class="line"><span>${esc(zone)} · ${esc(spot)}</span>${pctHTML(p)}</div>`);});
     const ent=Object.entries(by);src.push(`<div class="src how">${howH('Gather')}${GAME.seasons?'<div class="legend">Chance by season: <span class="w">Warm</span> · <span class="c">Cold</span> · <span class="b">Breeding</span></div>':''}`+ent.map(([k,rows])=>{const [map,rk]=k.split('|');return linesGroup(`${esc(map)} <span class="muted small">${esc(RANK[rk]||rk)}</span>`,rows,ent.length<=3);}).join('')+'</div>');}
@@ -1714,7 +1860,7 @@ function equipView(v){
   if(k==='w'){
     const w=weapons[i];
     parts.push(`<div class="dtitle"><div class="row">${dot(w.r)}<h2>${esc(w.n)}</h2></div><div class="jp">${esc(w.j)}</div><div class="small muted">${esc(w.c)} · Rarity ${w.r}${w.tk?' · ticket forge':''}</div></div>`);
-    parts.push(`<div class="row">${addToSet(v)}${cmpButton('w',i)}${tryButton(v)}<span class="spacer"></span><a class="btn sm" href="${pageUrl('w',i)}" target="_blank" rel="noopener">${weapons[i].wu?'Open on '+esc(WIKI):'Weapons on wiki'} ↗</a></div>`);parts.push(tryPanel(v));parts.push(compareBlock(v));
+    parts.push(`<div class="row">${addToSet(v)}${cmpButton('w',i)}${tryButton(v)}<button type="button" class="btn sm" data-act="tree-go" data-i="${i}">Show in tree</button><span class="spacer"></span><a class="btn sm" href="${pageUrl('w',i)}" target="_blank" rel="noopener">${weapons[i].wu?'Open on '+esc(WIKI):'Weapons on wiki'} ↗</a></div>`);parts.push(tryPanel(v));parts.push(compareBlock(v));
     parts.push(preview('w',w));parts.push(`<div class="box"><h3>Stats</h3>${weaponStats(w)}</div>`);
     const chain=weaponChain(i);
     if(w.from2&&w.from2.length) parts.push(`<div class="src"><h3>Also upgrades from</h3><div class="chips">${w.from2.map(c=>`<button type="button" class="chip" data-act="open-w" data-i="${c}">${dot(weapons[c].r)}${esc(weapons[c].n)}</button>`).join('')}</div></div>`);
@@ -1776,18 +1922,21 @@ function monsterList(){const w=S.wiki,q=norm(w.q).trim();
   return MONSTERS.map((m,i)=>i).filter(i=>{const m=MONSTERS[i];
     if(w.size==='large'&&m.sm)return false;if(w.size==='small'&&!m.sm)return false;
     if(w.type!=='all'&&m.t!==w.type)return false;
-    if(w.rank!=='all'&&!(m.rk||[]).includes(w.rank))return false;
+    if(w.rank!=='all'&&!mRanks(m).includes(w.rank))return false;
     return !q||norm(m.n).includes(q)||norm(m.j).includes(q);}).sort((a,b)=>{const x=mProg(MONSTERS[a],w.rank),y=mProg(MONSTERS[b],w.rank);return x[0]-y[0]||x[1]-y[1]||MONSTERS[a].n.localeCompare(MONSTERS[b].n);});}
 /* game order: the first rank a monster shows up in (Low, High, G), then the lowest quest stars there */
 const MRKS=['LR','HR','G'];
-function mProg(m,only){const rks=only&&only!=='all'?[only]:MRKS;const r=rks.find(k=>(m.q||[]).some(q=>q[12]===k))||rks.find(k=>(m.rk||[]).includes(k));const ri=r?MRKS.indexOf(r):9;
+/* the ranks a monster is hunted in: a large monster's come from its quests (some have drop tables for ranks
+   no quest uses); a small one lives on the maps of every rank it has drops for, quest or not */
+function mRanks(m){const qr=MRKS.filter(k=>(m.q||[]).some(q=>q[12]===k));return m.sm||!qr.length?MRKS.filter(k=>(m.rk||[]).includes(k)||qr.includes(k)):qr;}
+function mProg(m,only){const rks=only&&only!=='all'?[only]:MRKS;const R=mRanks(m);const r=rks.find(k=>R.includes(k));const ri=r?MRKS.indexOf(r):9;
   const qs=(m.q||[]).filter(q=>q[12]===r);const main=qs.filter(q=>!/event|download/i.test(q[0]));const st=(main.length?main:qs).map(q=>q[1]||0);
   return [ri,st.length?Math.min(...st):99];}
 function mCard(i){const m=MONSTERS[i],W=mWeak(m);
   return `<button type="button" class="mcard" data-act="open-m" data-i="${i}"><span class="micon">${m.ic?`<img src="${m.ic}" alt="">`:''}</span><span class="t"><b>${esc(m.n)}</b><span class="small muted">${esc(m.t)}${m.sm?' · small monster':''}</span>${m.sm?'':`<span class="mweak">${W.top.length?`<span class="small muted">Weak to</span>${W.top.map(weakTag).join('')}`:'<span class="small muted">No standout weakness</span>'}</span>`}</span></button>`;}
 const mCardsHTML=list=>{if(!list.length)return '<p class="muted">No monster matches these filters.</p>';let last=null;
   return list.map(i=>{const ri=mProg(MONSTERS[i],S.wiki.rank)[0],h=ri!==last?`<h3 class="mgroup">${ri<9?esc(RANK[MRKS[ri]]||MRKS[ri]):'Other'}</h3>`:'';last=ri;return h+mCard(i);}).join('');};
-function renderWiki(){if(S.wiki.tab==='items')return renderItemsWiki();if(S.wiki.tab==='combos'&&COMBOS.length)return renderCombos();if(S.wiki.tab==='food'&&KITCHEN)return renderFood();if(S.wiki.tab==='food'&&CANTEEN)return renderCanteen();if(S.wiki.tab==='moga'&&MOGA.length)return renderMoga();if(S.wiki.tab==='fleet'&&FLEET.length)return renderFleet();if(S.wiki.tab==='arena'&&ARENA.length)return renderArena();if(S.wiki.tab==='farm'&&FARM)return renderFarm();if(S.wiki.tab==='skills'&&SKILL_INFO)return renderSkillsWiki();const w=S.wiki,list=monsterList();
+function renderWiki(){if(S.wiki.tab==='quests'&&QUESTS.length)return renderQuests();if(S.wiki.tab==='items')return renderItemsWiki();if(S.wiki.tab==='combos'&&COMBOS.length)return renderCombos();if(S.wiki.tab==='food'&&KITCHEN)return renderFood();if(S.wiki.tab==='food'&&CANTEEN)return renderCanteen();if(S.wiki.tab==='moga'&&MOGA.length)return renderMoga();if(S.wiki.tab==='fleet'&&FLEET.length)return renderFleet();if(S.wiki.tab==='arena'&&ARENA.length)return renderArena();if(S.wiki.tab==='farm'&&FARM)return renderFarm();const w=S.wiki,list=monsterList();
   const opt=(k,vals,lab)=>`<label class="small muted wsel">${lab} <select data-act="wset" data-k="${k}">${vals.map(([v,t])=>`<option value="${esc(v)}"${w[k]===v?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
   return `<section class="stack">
     <div class="row"><h2>Monsters</h2><span class="small muted" id="mcount">${list.length} of ${MONSTERS.length}</span></div>
@@ -1827,7 +1976,7 @@ function renderItemsWiki(){const w=S.wiki,list=itemWikiList();
       ${opt('ir',IRARS.map(r=>[r,r==='all'?'Any':'Rarity '+r]),'Rarity')}
       ${opt('isort',ISORTS,'Sort')}
     </div>
-    <div class="icards" id="icards">${iCardsHTML(list)}</div>
+    <div class="icards${NOTI}" id="icards">${iCardsHTML(list)}</div>
   </section>`;}
 function renderICards(){const list=itemWikiList(),el=$('#icards');if(!el)return;el.innerHTML=iCardsHTML(list);const c=$('#icount');if(c)c.textContent=fmt(list.length)+' items';}
 /* ---- Wiki: combinations ---- */
@@ -1894,7 +2043,7 @@ function renderFood(){const w=S.wiki,K=KITCHEN,T=K.tiers[w.kchefs-1];
   }else if(w.kview==='fskills'){
     const q=norm(w.kq).trim(),list=K.skills.map((x,i)=>[x,i]).filter(([x])=>!q||norm(x[0]).includes(q)||norm(x[1]).includes(q)||norm(x[2]).includes(q));
     body=`<div class="panel wfilters"><input id="wkq" type="search" placeholder="Search Felyne skills…" value="${esc(w.kq)}" aria-label="Search Felyne skills" autocomplete="off"><span class="small muted wnote">After a meal, each chef on shift may give you one of their own three skills for the next quest. Which skills a chef has depends on the chef.</span></div>
-    <div class="fcards" id="fcards">${fCardsHTML(list)}</div>`;
+    <div class="fcards${NOTI}" id="fcards">${fCardsHTML(list)}</div>`;
   }else{
     const L=K.levels;
     body=`<div class="panel">
@@ -1938,14 +2087,14 @@ const fCard=([x,i])=>`<div class="fcard"><b>${esc(x[0])}</b>${x[2]?`<span class=
 const fCardsHTML=list=>list.map(fCard).join('')||'<p class="muted">No Felyne skill matches.</p>';
 function renderFCards(){const el=$('#fcards');if(!el)return;const q=norm(S.wiki.kq).trim();el.innerHTML=fCardsHTML(KITCHEN.skills.map((x,i)=>[x,i]).filter(([x])=>!q||norm(x[0]).includes(q)||norm(x[1]).includes(q)||norm(x[2]).includes(q)));}
 /* ---- Wiki: skills ---- */
-const SK_TREES=SKILL_INFO?Object.keys(skills):[];
-const skFull=t=>(SKILL_INFO&&SKILL_INFO[t]||[t])[0];
+const SK_TREES=Object.keys(skills||{});
+const skFull=t=>((SKILL_INFO||{})[t]||[t])[0];
 function skillList2(){const w=S.wiki,q=norm(w.sq).trim();
-  const out=SK_TREES.filter(t=>{if(!q)return true;const I=SKILL_INFO[t]||[t,''];return norm(t).includes(q)||norm(I[0]).includes(q)||norm(I[1]).includes(q)||skills[t].some(a=>norm(a[1]).includes(q));});
+  const out=SK_TREES.filter(t=>{if(!q)return true;const I=(SKILL_INFO||{})[t]||[t,''];return norm(t).includes(q)||norm(I[0]).includes(q)||norm(I[1]).includes(q)||skills[t].some(a=>norm(a[1]).includes(q));});
   if(w.ssort==='name')out.sort((a,b)=>skFull(a).localeCompare(skFull(b)));
   return out;}
 const skPill=a=>`<span class="skp${a[0]<0?' neg':''}"><b>${sgn(a[0])}</b> ${esc(a[1])}</span>`;
-function skCard(t){const I=SKILL_INFO[t]||[t,''],acts=skills[t];
+function skCard(t){const I=(SKILL_INFO||{})[t]||[t,''],acts=skills[t];
   return `<button type="button" class="skcard" data-act="open-sk" data-t="${esc(t)}"><span class="skh"><b>${esc(I[0])}</b>${I[0]!==t?`<span class="small muted">${esc(t)}</span>`:''}</span>${I[1]?`<span class="small muted skd">${esc(I[1])}</span>`:''}<span class="skps">${acts.map(skPill).join('')}</span></button>`;}
 const skCardsHTML=list=>list.map(skCard).join('')||'<p class="muted">No skill matches.</p>';
 function renderSkillsWiki(){const w=S.wiki,list=skillList2();
@@ -1956,10 +2105,10 @@ function renderSkillsWiki(){const w=S.wiki,list=skillList2();
       <label class="small muted wsel">Sort <select data-act="wset" data-k="ssort"><option value="game"${w.ssort==='game'?' selected':''}>Game order</option><option value="name"${w.ssort==='name'?' selected':''}>A–Z</option></select></label>
       <span class="small muted wnote">A skill activates when your armor and decorations add up to its points (for example +10 or −10) in that skill tree.</span>
     </div>
-    <div class="skcards" id="skcards">${skCardsHTML(list)}</div>
+    <div class="skcards${NOTI}" id="skcards">${skCardsHTML(list)}</div>
   </section>`;}
 function renderSkCards(){const list=skillList2(),el=$('#skcards');if(!el)return;el.innerHTML=skCardsHTML(list);const c=$('#skcount');if(c)c.textContent=list.length+' of '+SK_TREES.length+' skill trees';}
-function skillView(v){const t=v.k,I=SKILL_INFO[t]||[t,'',{}],acts=skills[t]||[];
+function skillView(v){const t=v.k,I=(SKILL_INFO||{})[t]||[t,'',{}],acts=skills[t]||[];
   return `<div class="dtitle"><h2>${esc(I[0])}</h2>${I[0]!==t?`<div class="small muted">In game: ${esc(t)}</div>`:''}</div>
     ${I[1]?`<p>${esc(I[1])}</p>`:''}
     <div class="box"><h3>Skills in this tree</h3><table class="grid sktbl"><thead><tr><th class="n">Points</th><th>Skill</th><th>Effect</th></tr></thead><tbody>${acts.map(a=>`<tr${a[0]<0?' class="neg"':''}><td class="n">${sgn(a[0])}</td><td><b>${esc(a[1])}</b></td><td>${esc((I[2]||{})[a[1]]||'')}</td></tr>`).join('')}</tbody></table>
@@ -1969,7 +2118,7 @@ function reRender(t){const id=t.id,pos=t.selectionStart;render();const n=documen
 /* ---- Wiki: the MH3U Canteen ---- */
 const ctSkill=n=>(CANTEEN.skills||{})[n];
 const ctSlot=x=>x==='Daily'?'<span class="ctrand">random skill</span>':x==='Drink'?'<span class="ctrand">random drink skill</span>':`<button type="button" class="ctsk" data-act="open-ct" data-t="${esc(x)}" title="${esc((ctSkill(x)||[])[3]||'')}">${esc(x)}</button>`;
-const ctIc=c=>((CANTEEN||{}).catIc||{})[c]?`<img class="ctic" src="${CANTEEN.catIc[c]}" alt="">`:'';
+const ctIc=(c,n)=>{const C=CANTEEN||{},u=(n&&(C.ingIc||{})[n])||(C.catIc||{})[c];return u?`<img class="ctic" src="${u}" alt="">`:'';};  /* an ingredient's own icon, else its type's */
 const ctIng=n=>(CANTEEN.ingredients||[]).find(g=>g[1]===n)||null;
 const ctStars=n=>n?`<span class="q">${'★'.repeat(n)}</span>`:'';
 function ctMeal(a,b){const C=CANTEEN.cats,ia=C.indexOf(a),ib=C.indexOf(b);if(ia<0||ib<0)return null;const [x,y]=ia<=ib?[a,b]:[b,a];return CANTEEN.meals.find(m=>m[0]===x&&m[1]===y)||null;}
@@ -1986,14 +2135,14 @@ function renderCanteen(){const w=S.wiki,C=CANTEEN,views=[['meals','Meals'],['fsk
     const partner=c=>{const m=ctMeal(A,c);if(!m)return '';const open=w.kexp.includes(c);
       return `<details class="ctpart" data-keep="kexp" data-v="${esc(c)}"${open?' open':''}><summary><span class="ctplus">+</span>${ctIc(c)}<b>${esc(c)}</b><span class="ctsum">${ctBonus(m,k)}<span class="ctlist">${skillsOf(m,k)}</span></span></summary>
         <div class="ctpbody"><div class="small muted">${esc(gA[1])} with each ${esc(c.toLowerCase())}: pick one to see the meal.</div>
-        <div class="kings">${C.ingredients.filter(g=>g[0]===c&&g[1]!==gA[1]).map(g=>`<button type="button" class="king" data-act="ctpick2" data-n="${esc(g[1])}" aria-pressed="${!!(gB&&gB[1]===g[1])}" title="${esc(g[3])}">${ctIc(c)}${esc(g[1])} ${ctStars(g[2])} ${gA[2]+g[2]?`<span class="small muted">health +${(gA[2]+g[2])*10}</span>`:''}</button>`).join('')}</div>
+        <div class="kings">${C.ingredients.filter(g=>g[0]===c&&g[1]!==gA[1]).map(g=>`<button type="button" class="king" data-act="ctpick2" data-n="${esc(g[1])}" aria-pressed="${!!(gB&&gB[1]===g[1])}" title="${esc(g[3])}">${ctIc(c,g[1])}${esc(g[1])} ${ctStars(g[2])} ${gA[2]+g[2]?`<span class="small muted">health +${(gA[2]+g[2])*10}</span>`:''}</button>`).join('')}</div>
         <div class="tscroll"><table class="grid ctmini"><thead><tr>${C.styles.map((st,i)=>`<th${i===k?' class="cur"':''}>${esc(st)}</th>`).join('')}</tr></thead><tbody><tr>${C.styles.map((st,i)=>`<td${i===k?' class="cur"':''}><div class="keffs">${ctBonus(m,i)}</div><div class="ctlist">${skillsOf(m,i)}</div></td>`).join('')}</tr></tbody></table></div></div></details>`;};
     body=`<div class="panel pad kpick">
       <div class="row"><b>${gA?'Your ingredient':'Pick an ingredient'}</b><span class="small muted">${!gA?'Then see what it makes with every other type.':''}</span>${gA?'<button type="button" class="btn ghost sm" data-act="ctclear">Clear</button>':''}</div>
-      ${gA?`<div class="ctpicked"><span class="king" aria-pressed="true">${ctIc(A)}${esc(gA[1])} ${ctStars(gA[2])}</span>${gB?`<span class="cop">+</span><span class="king" aria-pressed="true">${ctIc(B)}${esc(gB[1])} ${ctStars(gB[2])}</span>`:''}<span class="small muted">${esc(A)}${gB?' + '+esc(B):''}</span></div>`
-        :`<div class="kcats">${C.cats.map(c=>`<div class="kcat"><span class="kcname">${ctIc(c)}${esc(c)}</span><div class="kings">${C.ingredients.filter(g=>g[0]===c).map(g=>`<button type="button" class="king" data-act="ctpick" data-n="${esc(g[1])}" title="${esc(g[3])}">${esc(g[1])} ${ctStars(g[2])}</button>`).join('')}</div></div>`).join('')}</div>`}
+      ${gA?`<div class="ctpicked"><span class="king" aria-pressed="true">${ctIc(A,gA[1])}${esc(gA[1])} ${ctStars(gA[2])}</span>${gB?`<span class="cop">+</span><span class="king" aria-pressed="true">${ctIc(B,gB[1])}${esc(gB[1])} ${ctStars(gB[2])}</span>`:''}<span class="small muted">${esc(A)}${gB?' + '+esc(B):''}</span></div>`
+        :`<div class="kcats">${C.cats.map(c=>`<div class="kcat"><span class="kcname">${ctIc(c)}${esc(c)}</span><div class="kings">${C.ingredients.filter(g=>g[0]===c).map(g=>`<button type="button" class="king" data-act="ctpick" data-n="${esc(g[1])}" title="${esc(g[3])}">${ctIc(c,g[1])}${esc(g[1])} ${ctStars(g[2])}</button>`).join('')}</div></div>`).join('')}</div>`}
       ${styleSeg}
-      ${meal?`<div class="kresult"><div class="kpair">${ctIc(A)}<b>${esc(gA[1])}</b><span class="cop">+</span>${ctIc(B)}<b>${esc(gB[1])}</b><span class="muted small">· ${esc(C.styles[k])}${gA[2]+gB[2]?` · health +${(gA[2]+gB[2])*10}`:''}</span></div><div class="keffs">${ctBonus(meal,k)}</div><div class="ctskills">${meal[3][k].map(x=>{const S2=ctSkill(x);return x==='Daily'||x==='Drink'?`<div>${ctSlot(x)} <span class="small muted">${x==='Drink'?'one of the skills drinks can give, changes daily':'one of the day’s random skills'}</span></div>`:`<div><button type="button" class="ctsk" data-act="open-ct" data-t="${esc(x)}">${esc(x)}</button> <span class="small muted">${esc(S2?S2[3]:'')}</span></div>`;}).join('')}</div></div>`:''}
+      ${meal?`<div class="kresult"><div class="kpair">${ctIc(A,gA[1])}<b>${esc(gA[1])}</b><span class="cop">+</span>${ctIc(B,gB[1])}<b>${esc(gB[1])}</b><span class="muted small">· ${esc(C.styles[k])}${gA[2]+gB[2]?` · health +${(gA[2]+gB[2])*10}`:''}</span></div><div class="keffs">${ctBonus(meal,k)}</div><div class="ctskills">${meal[3][k].map(x=>{const S2=ctSkill(x);return x==='Daily'||x==='Drink'?`<div>${ctSlot(x)} <span class="small muted">${x==='Drink'?'one of the skills drinks can give, changes daily':'one of the day’s random skills'}</span></div>`:`<div><button type="button" class="ctsk" data-act="open-ct" data-t="${esc(x)}">${esc(x)}</button> <span class="small muted">${esc(S2?S2[3]:'')}</span></div>`;}).join('')}</div></div>`:''}
       ${gA?`<div class="ctparts"><div class="small muted">What ${esc(gA[1])} makes with each type (bonus and skills for ${esc(C.styles[k])}). Open a type to see each ingredient and every cooking style.</div>${C.cats.map(partner).join('')}</div>`:''}
     </div>
     <div class="panel pad">
@@ -2004,7 +2153,7 @@ function renderCanteen(){const w=S.wiki,C=CANTEEN,views=[['meals','Meals'],['fsk
   }else if(kv==='fskills'){
     const q=norm(w.kq).trim(),list=Object.entries(C.skills).filter(([n,x])=>!q||norm(n).includes(q)||norm(x[3]).includes(q));
     body=`<div class="panel wfilters"><input id="wkq" type="search" placeholder="Search Felyne skills…" value="${esc(w.kq)}" aria-label="Search Felyne skills" autocomplete="off"><span class="small muted wnote">Skills come from the meal for the next quest. "Fixed" skills always come with a certain meal (see Meals); the others only show up as the day's random skills, from food, drinks or both.</span></div>
-    <div class="fcards" id="fcards">${ctCardsHTML(list)}</div>`;
+    <div class="fcards${NOTI}" id="fcards">${ctCardsHTML(list)}</div>`;
   }else{
     body=`<div class="panel"><h3>Ingredients</h3><p class="small muted">Each ingredient type has better ingredients you unlock with quests and Village requests. Each star adds +10 to maximum health (up to +50 in total, health 150). Unlocking a better ingredient replaces the weaker ones.</p>
       <div class="tscroll"><table class="grid"><thead><tr><th>Type</th><th>Ingredient</th><th>Quality</th><th>How to unlock</th></tr></thead><tbody>${C.ingredients.map(g=>`<tr><td>${esc(g[0])}</td><td><b>${esc(g[1])}</b></td><td>${g[2]?'★'.repeat(g[2]):'—'}</td><td class="small">${esc(g[3])}</td></tr>`).join('')}</tbody></table></div></div>`;
@@ -2088,12 +2237,12 @@ function renderArena(){
   return `<section class="stack">
     <div class="row"><h2>Arena</h2><span class="small muted">${ARENA.length} arena quests</span></div>
     <p class="small muted">S, A and B are the clear times for each grade. Each card shows the coins the quest gives (the chance only when it is 100%); open a quest for every reward and its chance.</p>
-    <div class="arcards">${ARENA.map(([n,goal,loc,rw,np,tm,rws,mons],k)=>{const coins=rws.filter(([it])=>items[it]&&/ Coin$/.test(items[it].n));
-      return `<button type="button" class="arcard" data-act="open-ar" data-i="${k}"><span class="row"><b>${esc(n)}</b><span class="spacer"></span><span class="small muted">${fmt(rw)}z</span></span>
-      <span class="small muted">${esc(String(goal).replace(/[\[\]]/g,''))} · ${esc(loc)}</span>
-      <span class="artimes">${['S','A','B'].map((g,j)=>tm[j]?`<span><b>${g}</b> ${esc(tm[j])}</span>`:'').join('')}</span>
-      ${mons.length?`<span class="armons">${mons.map(mn=>{const mi=mByName.get(mn);return mi!=null&&MONSTERS[mi].ic?`<img class="ii" src="${MONSTERS[mi].ic}" alt="">${esc(mn)}`:esc(mn);}).join(' · ')}</span>`:''}
-      ${coins.length?`<span class="arcoins">${coins.map(([it,p,a])=>`<span class="chip">${idot(it)}${esc(items[it].n)}${a>1?` <span class="q">×${a}</span>`:''}${p>=100?` <span class="pct">${p}%</span>`:''}</span>`).join('')}</span>`:''}</button>`;}).join('')}</div>
+    <div class="mcards arqs">${ARENA.map(([n,goal,loc,rw,np,tm,rws,mons],k)=>{const coins=rws.filter(([it])=>items[it]&&/ Coin$/.test(items[it].n));const mi=mons.length?mByName.get(mons[0]):null;const ic=mi!=null&&MONSTERS[mi].ic;
+      return `<button type="button" class="mcard qcard" data-act="open-ar" data-i="${k}"><span class="micon">${ic?`<img src="${ic}" alt="">`:'<span class="qnoic" aria-hidden="true">?</span>'}</span><span class="t"><b>${esc(n)}</b>
+      <span class="small muted">${esc(loc)} · Reward ${fmt(rw)}z</span>
+      <span class="small qgoal">${esc(String(goal).replace(/[\[\]]/g,''))}</span>
+      <span class="artimes small">${['S','A','B'].map((g,j)=>tm[j]?`<span><b>${g}</b> ${esc(tm[j])}</span>`:'').join('')}</span>
+      ${coins.length?`<span class="small muted">${coins.map(([it,p,a])=>`${idot(it)}${esc(items[it].n)}${a>1?' ×'+a:''}${p>=100?' '+p+'%':''}`).join(' · ')}</span>`:''}</span></button>`;}).join('')}</div>
   </section>`;}
 function arenaView(v){const [n,goal,loc,rw,np,tm,rws,mons]=ARENA[v.i];
   return `<div class="dtitle"><h2>${esc(n)}</h2><div class="small muted">Arena quest · ${esc(loc)}</div></div>
@@ -2102,6 +2251,79 @@ function arenaView(v){const [n,goal,loc,rw,np,tm,rws,mons]=ARENA[v.i];
     ${mons.length?`<div class="box"><h3>Monsters</h3><div class="chips">${mons.map(mn=>{const mi=mByName.get(mn);return mi!=null?`<button type="button" class="chip" data-act="open-m" data-i="${mi}">${MONSTERS[mi].ic?`<img class="ii" src="${MONSTERS[mi].ic}" alt="">`:''}${esc(mn)}</button>`:`<span class="chip">${esc(mn)}</span>`;}).join('')}</div></div>`:''}
     <div class="box"><h3>Rewards</h3><div class="chips">${rws.map(r=>arChip(r,true)).join('')}</div>
       <p class="small muted" style="margin:8px 0 0">The game's data has one reward list per arena quest, the same for every grade. Some players report getting more rewards with a better grade, but no source confirms it for this game.</p></div>`;}
+/* ---- Wiki: quests (list + quest page) ---- */
+const qLink=(id,name,bold)=>QIDX.has(id)?`<button type="button" class="qlink" data-act="open-q" data-i="${QIDX.get(id)}">${bold?`<b>${esc(name)}</b>`:esc(name)}</button>`:(bold?`<b>${esc(name)}</b>`:esc(name));
+let QNAME=null;
+function qFind(name,st,loc,hub){if(!QNAME){QNAME=new Map();QUESTS.forEach((q,k)=>{const L=QNAME.get(q.n)||[];L.push(k);QNAME.set(q.n,L);});}const L=QNAME.get(name);if(!L)return null;
+  /* same-name quests exist on different maps or hubs: prefer the one whose stars, map and hub all match */
+  const sm=k=>QUESTS[k].st===st||QUESTS[k].st+8===st;
+  return L.find(k=>sm(k)&&QUESTS[k].loc===loc&&QUESTS[k].h===hub)??L.find(k=>sm(k)&&QUESTS[k].loc===loc)??L.find(sm)??L[0];}
+const qHub=h=>{const n=hubName(h);return n===h?String(h).replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase()):n;};
+const qStar=q=>q.st?`${q.rk==='G'&&GAME.id==='mhfu'&&q.h!=='village'?'G':''}${q.st}★`:'';
+const QRK=['LR','HR','G'];
+let QTXT=null;   // search text per quest: name, goal, map, monsters and reward items
+function qText(k){if(!QTXT)QTXT=QUESTS.map(q=>norm([q.n,q.goal,q.loc,...(q.mon||[]).map(m=>(MONSTERS[m[0]]||{}).n),...(q.rw||[]).flatMap(t=>t[3].map(r=>(items[r[0]]||{}).n))].join(' | ')));return QTXT[k];}
+function questList(){const w=S.wiki,q=norm(w.qq).trim();
+  const ks=QUESTS.map((x,k)=>k).filter(k=>{const x=QUESTS[k];return (w.qh==='all'||x.h===w.qh)&&(w.qr==='all'||x.rk===w.qr)&&(!q||qText(k).includes(q));});
+  const ho=h=>QHUBS.indexOf(h),ro=r=>r?QRK.indexOf(r):9;
+  return ks.sort((a,b)=>{const A=QUESTS[a],B=QUESTS[b];return ho(A.h)-ho(B.h)||ro(A.rk)-ro(B.rk)||(A.st||0)-(B.st||0)||a-b;});}
+function qTarget(q){const L=q.mon||[];return L.find(m=>m[1])||L[0];}
+/* the picture on a quest notice: its target monster, else the monster or item its goal names, else its first monster */
+const QIC=new Map();
+function qIcon(k){if(QIC.has(k))return QIC.get(k);const q=QUESTS[k],L=q.mon||[],g=' '+norm(q.goal).replace(/[^a-z0-9+]+/g,' ')+' ';
+  const named=n=>{const x=norm(n).replace(/[^a-z0-9+]+/g,' ').trim();return x&&(g.includes(' '+x+' ')||g.includes(' '+x+'s '));};
+  let u=null;const t=L.find(m=>m[1]);if(t&&MONSTERS[t[0]])u=MONSTERS[t[0]].ic;
+  if(!u){const mi=MONSTERS.findIndex(m=>named(m.n));if(mi>=0)u=MONSTERS[mi].ic;}
+  if(!u){let best=-1;items.forEach((it,i)=>{if(it&&ITEM_ICONS[it.ic]&&named(it.n)&&(best<0||it.n.length>items[best].n.length))best=i;});if(best>=0)u=ITEM_ICONS[items[best].ic];}
+  if(!u&&L[0]&&MONSTERS[L[0][0]])u=MONSTERS[L[0][0]].ic;
+  QIC.set(k,u||null);return u||null;}
+function qCard(k){const q=QUESTS[k],u=qIcon(k);
+  return `<button type="button" class="mcard qcard" data-act="open-q" data-i="${k}"><span class="micon">${u?`<img src="${u}" alt="">`:'<span class="qnoic" aria-hidden="true">?</span>'}</span><span class="t"><b>${esc(q.n)}</b>
+    <span class="small muted">${esc(q.loc)}${q.tod?' · '+esc(q.tod):''}${q.key?' <span class="rkb">Key</span>':''}${q.urg?' <span class="rkb">Urgent</span>':''}</span>
+    <span class="small qgoal">${esc(q.goal)}</span>
+    <span class="small muted">${q.t?q.t+' min · ':''}Fee ${fmt(q.fee||0)}z · Reward ${fmt(q.z||0)}z</span></span></button>`;}
+function qCardsHTML(){const L=questList();if(!L.length)return '<p class="muted">No quest matches these filters.</p>';let last=null;
+  return L.map(k=>{const q=QUESTS[k],g=[S.wiki.qh==='all'?qHub(q.h):'',q.rk&&!/rank/i.test(qHub(q.h))?RANK[q.rk]||q.rk:'',qStar(q)].filter(Boolean).join(' · ');const h=g!==last?`<h3 class="mgroup">${esc(g)}</h3>`:'';last=g;return h+qCard(k);}).join('');}
+function renderQCards(){const el=$('#qcards');if(!el)return;el.innerHTML=qCardsHTML();const c=$('#qcount');if(c)c.textContent=questList().length+' of '+QUESTS.length;}
+function renderQuests(){const w=S.wiki;const rks=QRK.filter(r=>QUESTS.some(q=>q.rk===r));
+  return `<section class="stack">
+    <div class="row"><h2>Quests</h2><span class="small muted" id="qcount">${questList().length} of ${QUESTS.length}</span></div>
+    <div class="panel wfilters">
+      <input id="wqq" type="search" placeholder="Search a quest, monster, map or reward…" value="${esc(w.qq)}" aria-label="Search quests" autocomplete="off">
+      <span class="wsel small muted">Where <span class="seg" role="group" aria-label="Quest hub">${[['all','All'],...QHUBS.map(h=>[h,qHub(h)])].map(([v,t])=>`<button type="button" data-act="kset" data-k="qh" data-v="${esc(v)}" aria-pressed="${w.qh===v}">${esc(t)}</button>`).join('')}</span></span>
+      ${rks.length>1?`<span class="wsel small muted">Rank <span class="seg" role="group" aria-label="Rank">${[['all','All'],...rks.map(r=>[r,(RANK[r]||r).replace(/ Rank$/,'')])].map(([v,t])=>`<button type="button" data-act="kset" data-k="qr" data-v="${v}" aria-pressed="${w.qr===v}">${esc(t)}</button>`).join('')}</span></span>`:''}
+    </div>
+    <div class="mcards" id="qcards">${qCardsHTML()}</div>
+  </section>`;}
+/* the monster's drop table that matches a quest's rank */
+function qDropKey(q,m){if(!m.dr||!q.rk)return null;if(q.rk==='LR'&&q.st<=2&&m.dr['1-2★'])return '1-2★';return m.dr[q.rk]?q.rk:null;}
+function qRewardBox(title,lst,note){const rows=[...lst].sort((a,b)=>b[2]-a[2]);
+  return `<div class="box"><h3>${title}</h3>${note?`<div class="small muted">${note}</div>`:''}<div class="tscroll"><table class="grid qrw"><thead><tr><th>Item</th><th class="n">Amount</th><th class="n">Chance</th></tr></thead><tbody>
+    ${rows.map(([it,a,p])=>`<tr><td>${items[it]?`<button type="button" class="chip" data-act="item" data-i="${it}">${idot(it)}${esc(items[it].n)}</button>`:'?'}</td><td class="n">×${a}</td><td class="n">${p}%</td></tr>`).join('')}</tbody></table></div></div>`;}
+function questView(v){const q=QUESTS[v.i],P=[];const L=q.mon||[];const mult=L.some(m=>m[3]!=null);
+  P.push(`<div class="dtitle qtitle"><h2>${esc(q.n)}</h2>${q.j?`<div class="jp">${esc(q.j)}</div>`:''}<div class="small muted">${[qHub(q.h),q.rk&&!/rank/i.test(qHub(q.h))?RANK[q.rk]:'',qStar(q)].filter(Boolean).map(esc).join(' · ')}${q.key?' <span class="rkb">Key quest</span>':''}${q.urg?' <span class="rkb">Urgent</span>':''}</div></div>`);
+  P.push(`<div class="box qmain"><p class="qgoalbig"><span class="small muted">Goal</span><b>${esc(q.goal||'—')}</b></p>
+    ${q.ds?`<blockquote class="qds">${esc(q.ds)}${q.cl?`<span class="qcl">— ${esc(q.cl)}</span>`:''}</blockquote>`:''}
+    <div class="statgrid">${[['Map',esc(q.loc)+(q.tod?` <small>${esc(q.tod)}</small>`:'')],['Time limit',q.t?q.t+' min':''],['Fee',fmt(q.fee||0)+'z'],['Reward',fmt(q.z||0)+'z'],
+      ...(q.pen!=null?[['Penalty',fmt(q.pen)+'z']]:[]),...(q.hrp!=null?[['HR points',fmt(q.hrp)]]:[])].filter(([,b])=>b).map(([a,b])=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+    ${q.fail?`<div class="small muted">Fails on: ${esc(q.fail)}</div>`:''}</div>`);
+  if(L.length){const mchip=m=>{const M=MONSTERS[m[0]];return M?`<button type="button" class="chip" data-act="open-m" data-i="${m[0]}">${M.ic?`<img class="ii" src="${M.ic}" alt="">`:''}${esc(M.n)}</button>`:'';};
+    if(mult)P.push(`<div class="box"><h3>Large monsters</h3><div class="small muted">HP is the monster's HP in this quest; Attack, Defense and Status are this quest's multipliers.</div><div class="tscroll"><table class="grid mq"><thead><tr><th>Monster</th><th class="n">HP</th><th class="n">Attack</th><th class="n">Defense</th><th class="n">Status</th><th>Crowns</th></tr></thead><tbody>
+      ${L.map(m=>{const M=MONSTERS[m[0]]||{};return `<tr><td>${mchip(m)}${m[2]>1?` <span class="muted">×${m[2]}</span>`:''}${m[1]?' <span class="rkb">Target</span>':''}</td><td class="n">${M.hp?fmt(Math.round(M.hp*(m[3]||1))):'—'}</td><td class="n">×${m[4]??'—'}</td><td class="n">×${m[5]??'—'}</td><td class="n">×${m[6]??'—'}</td><td class="small">${(m[7]||[]).some(x=>x>0)?[['Mini crown',0],['Silver crown',1],['Gold crown',2]].filter(([,k])=>m[7][k]>0).map(([n,k])=>`${gi(n)}${pctOf(m[7][k])}`).join(' '):'<span class="muted">—</span>'}</td></tr>`;}).join('')}
+      </tbody></table></div></div>`);
+    else P.push(`<div class="box"><h3>Monsters</h3><div class="chips">${L.map(m=>mchip(m)+(m[1]?'<span class="rkb">Target</span>':'')+(m[8]?'<span class="rkb">Intruder</span>':'')).join(' ')}</div>${L.some(m=>m[8])?'<div class="small muted">Intruder: can show up uninvited.</div>':''}</div>`);}
+  if(q.sm&&q.sm.length)P.push(`<div class="box"><h3>Small monsters</h3><div class="chips">${q.sm.map(([i,n,e])=>{const M=MONSTERS[i];return M?`<button type="button" class="chip" data-act="open-m" data-i="${i}">${M.ic?`<img class="ii" src="${M.ic}" alt="">`:''}${esc(M.n)} <span class="q">${e?'keep coming':'×'+n}</span></button>`:'';}).join('')}</div></div>`);
+  if(q.sup&&q.sup.length)P.push(`<div class="box"><h3>Supply box</h3><div class="chips">${q.sup.map(([it,a])=>items[it]?`<button type="button" class="chip" data-act="item" data-i="${it}">${idot(it)}${esc(items[it].n)} <span class="q">×${a}</span></button>`:'').join('')}</div></div>`);
+  const rw=q.rw||[];const main=rw.filter(t=>t[0]==='main');
+  main.forEach(t=>P.push(qRewardBox(rw.some(x=>x[0]==='mainb')?'Main rewards A':'Main rewards',t[3],(t[1]?`${t[1]} items before Good or Great Luck add more (read from the game data, not checked in game). `:'')+(t[3].some(r=>r[2]>=100)?'Items at 100% are always given; the others are drawn from the list, with the chance for each draw.':'Chance for each draw.'))));
+  /* capture rewards: the monster's own capture table for this quest's rank */
+  L.filter(m=>m[1]).forEach(m=>{const M=MONSTERS[m[0]];if(!M)return;const k=qDropKey(q,M);const cap=k?(M.dr[k]||[]).filter(([s])=>/^capture/i.test(s)):[];
+    cap.forEach(([s,lst])=>P.push(qRewardBox(`${itemIcon(SHOCK_TRAP,'cap')}Capture rewards · ${esc(M.n)}`,lst.map(([it,p,a])=>[it,a||1,p]),`From ${esc(M.n)}'s capture table for ${esc(k==='1-2★'?'1–2★ quests':RANK[k]||k)}: what you get for capturing it instead of slaying it.`)));});
+  rw.filter(t=>t[0]==='mainb').forEach(t=>P.push(qRewardBox('Main rewards B',t[3],'A second reward list for clearing the quest (Kiranico calls it Main Reward B). On quests with two large monsters it usually holds the second monster\'s materials. '+(t[3].some(r=>r[2]>=100)?'Items at 100% are always given; the others are drawn from the list, with the chance for each draw.':'Chance for each draw.'))));
+  rw.filter(t=>t[0]==='extra').forEach(t=>P.push(qRewardBox('Extra reward',t[3],'Always given when the quest is cleared.')));
+  const cond=rw.filter(t=>t[0]==='cond');
+  if(cond.length)P.push(`<details class="grp qcond"><summary>Other reward tables<span class="cnt">${cond.length}</span></summary><div class="stack" style="padding:8px">${cond.map(t=>qRewardBox(esc(t[2]),t[3],'')).join('')}<p class="small muted" style="margin:0">The game data doesn't say when these tables are used; the labels are best guesses from the data (MHFU Blacksmith's notes).</p></div></details>`);
+  return P.join('');}
 const skillName=(tree,pts,fb)=>((skills[tree]||[]).find(a=>a[0]===pts)||[0,fb])[1];
 function hazards(m){const out=[];
   if(m.roar)out.push(m.roar==='large'?['Loud roar',`stopped by ${skillName('HearProtct',15,'High Grade Earplug')}`]:['Roar',`stopped by ${skillName('HearProtct',10,'Earplug')}`]);
@@ -2162,7 +2384,7 @@ function monsterView(v){const m=MONSTERS[v.i],W=mWeak(m),P=[];const HZ=m.hzs?(m.
   if(m.dr){const rks=Object.keys(m.dr);if(!rks.includes(v.rk))v.rk=rks[0];
     const rl=k=>k==='1-2★'?'1–2★ quests':(RANK[k]||k);
     P.push(`<div class="box"><div class="row"><h3>Materials</h3><span class="spacer"></span><div class="seg" role="group" aria-label="Rank">${rks.map(k=>`<button type="button" data-act="mrank" data-v="${esc(k)}" aria-pressed="${k===v.rk}">${esc(rl(k))}</button>`).join('')}</div></div>
-      ${m.dr[v.rk].map(([src,lst])=>`<div class="mdrop"><div class="small muted">${esc(src)}</div><div class="chips">${lst.map(([it,p,a])=>items[it]?`<button type="button" class="chip" data-act="item" data-i="${it}">${idot(it)}${esc(items[it].n)}${a>1?` <span class="q">×${a}</span>`:''} <span class="pct">${p}%</span></button>`:'').join('')}</div></div>`).join('')}</div>`);}
+      ${dropOrder(m.dr[v.rk]).map(([src,lst])=>`<div class="mdrop"><div class="small muted">${/^capture/i.test(src)?itemIcon(SHOCK_TRAP,'cap'):''}${esc(src)}</div><div class="chips">${lst.map(([it,p,a])=>items[it]?`<button type="button" class="chip" data-act="item" data-i="${it}">${idot(it)}${esc(items[it].n)}${a>1?` <span class="q">×${a}</span>`:''} <span class="pct">${p}%</span></button>`:'').join('')}</div></div>`).join('')}</div>`);}
   /* Moga Woods (MH3U) */
   if(m.moga&&m.moga.length){const tl={Both:'Any time',Day:'Day',Night:'Night'};const by={};m.moga.forEach(r=>(by[r[0]]=by[r[0]]||[]).push(r));
     P.push(`<div class="box"><h3>Moga Woods</h3><div class="small muted">Rewards for hunting this monster in Moga Woods: chance when you slay it and when you capture it.</div>${Object.keys(by).map(t=>`<div class="mdrop"><div class="small muted">${esc(tl[t]||t)}</div><div class="chips">${by[t].map(([,cs,it,k,c])=>items[it]?`<button type="button" class="chip" data-act="item" data-i="${it}">${idot(it)}${esc(items[it].n)}${cs?` <span class="q">${'★'.repeat(cs)}</span>`:''} <span class="pct">${k?'slay '+k+'%':''}${k&&c?' · ':''}${c?'capture '+c+'%':''}</span></button>`:'').join('')}</div></div>`).join('')}</div>`);}
@@ -2171,13 +2393,17 @@ function monsterView(v){const m=MONSTERS[v.i],W=mWeak(m),P=[];const HZ=m.hzs?(m.
     const order=Object.keys(GAME.hubs||{});const hubs=Object.keys(by).sort((a,b)=>(order.indexOf(a)+99)%99-(order.indexOf(b)+99)%99);
     const mult=qs.some(q=>q[4]!=null);
     if(!mult){P.push(`<div class="box"><h3>Quests</h3><div class="small muted">Every quest this monster appears in, with the quest's goal.${qs.some(q=>q[14])?' <span class="rkb">Intruder</span> means it can show up uninvited when the quest is unstable.':''}</div>${hubs.map((h,x)=>{const rows=by[h].sort((a,b)=>a[1]-b[1]||a[2].localeCompare(b[2]));
-      return `<details class="grp"${x===0?' open':''}><summary>${esc(hubName(h))}<span class="cnt">${rows.length}</span></summary><div class="lines" style="padding:0">${rows.map(q=>`<div class="line"><span>${q[12]?`<span class="rkb">${esc(RANK[q[12]]||q[12])}</span> `:''}<span class="stars">${'★'.repeat(q[1]||0)}</span> <b>${esc(q[2])}</b>${q[14]?' <span class="rkb">Intruder</span>':''}</span><span class="small muted">${esc(q[3])}${q[13]?' · '+esc(q[13].replace(/[\[\]]/g,'')):''}</span></div>`).join('')}</div></details>`;}).join('')}</div>`);}
+      return `<details class="grp"${x===0?' open':''}><summary>${esc(hubName(h))}<span class="cnt">${rows.length}</span></summary><div class="lines" style="padding:0">${rows.map(q=>`<div class="line"><span>${q[12]?`<span class="rkb">${esc(RANK[q[12]]||q[12])}</span> `:''}<span class="stars">${'★'.repeat(q[1]||0)}</span> ${qLink(q[9],q[2],true)}${q[14]?' <span class="rkb">Intruder</span>':''}</span><span class="small muted">${esc(q[3])}${q[13]?' · '+esc(q[13].replace(/[\[\]]/g,'')):''}</span></div>`).join('')}</div></details>`;}).join('')}</div>`);}
     else P.push(`<div class="box"><h3>Quests</h3><div class="small muted">Every quest this monster appears in, with the quest's goal. HP is the monster's real HP in that quest; Attack, Defense and Status are that quest's multipliers.</div>${hubs.map((h,x)=>{const rows=by[h].sort((a,b)=>a[1]-b[1]||a[2].localeCompare(b[2]));
       return `<details class="grp"${x===0?' open':''}><summary>${esc(hubName(h))}<span class="cnt">${rows.length}</span></summary><div class="tscroll"><table class="grid mq"><thead><tr><th>Quest</th><th class="n">HP</th><th class="n">Attack</th><th class="n">Defense</th><th class="n">Status</th><th>Crowns</th></tr></thead><tbody>
-      ${rows.map(q=>`<tr><td>${['low-rank','high-rank','g-rank'].includes(h)||!q[12]?'':`<span class="rkb">${esc(RANK[q[12]]||q[12])}</span> `}<span class="stars">${q[12]==='G'&&h!=='village'?'G':''}${'★'.repeat(q[1]||0)}</span> ${esc(q[2])}${q[11]>1?` <span class="muted">(×${q[11]})</span>`:''}<div class="small muted">${esc(q[3])}${q[13]?' · '+esc(q[13]):''}</div></td><td class="n">${fmt(Math.round(m.hp*(q[4]||1)))}</td><td class="n">×${q[5]??'—'}</td><td class="n">×${q[6]??'—'}</td><td class="n">×${q[7]??'—'}</td><td class="small">${(q[8]||[]).some(x=>x>0)?[['Mini crown',0],['Silver crown',1],['Gold crown',2]].filter(([,k])=>q[8][k]>0).map(([n,k])=>`${gi(n)}${pctOf(q[8][k])}`).join(' '):'<span class="muted">—</span>'}</td></tr>`).join('')}
+      ${rows.map(q=>`<tr><td>${['low-rank','high-rank','g-rank'].includes(h)||!q[12]?'':`<span class="rkb">${esc(RANK[q[12]]||q[12])}</span> `}<span class="stars">${q[12]==='G'&&h!=='village'?'G':''}${'★'.repeat(q[1]||0)}</span> ${qLink(q[9],q[2])}${q[11]>1?` <span class="muted">(×${q[11]})</span>`:''}<div class="small muted">${esc(q[3])}${q[13]?' · '+esc(q[13]):''}</div></td><td class="n">${fmt(Math.round(m.hp*(q[4]||1)))}</td><td class="n">×${q[5]??'—'}</td><td class="n">×${q[6]??'—'}</td><td class="n">×${q[7]??'—'}</td><td class="small">${(q[8]||[]).some(x=>x>0)?[['Mini crown',0],['Silver crown',1],['Gold crown',2]].filter(([,k])=>q[8][k]>0).map(([n,k])=>`${gi(n)}${pctOf(q[8][k])}`).join(' '):'<span class="muted">—</span>'}</td></tr>`).join('')}
       </tbody></table></div></details>`;}).join('')}</div>`);}
   return P.join('');
 }
+/* monster materials: capture rewards go right after the carves */
+const SHOCK_TRAP=items.findIndex(x=>x&&x.n==='Shock Trap');
+function dropOrder(L){const cap=L.filter(([s])=>/^capture/i.test(s));if(!cap.length)return L;const rest=L.filter(([s])=>!/^capture/i.test(s));
+  let k=-1;rest.forEach(([s],x)=>{if(/carve/i.test(s))k=x;});if(k<0)return L;return [...rest.slice(0,k+1),...cap,...rest.slice(k+1)];}
 /* a monster render that fails to load is swapped for the game icon */
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('mpic-r')){const f=t.parentElement;const ic=f&&f.querySelector('.mpic-ic'),cap=f&&f.querySelector('figcaption');t.remove();if(ic)ic.hidden=false;if(cap)cap.remove();}},true);
 
@@ -2218,7 +2444,7 @@ function onClick(t,act,d){
   switch(act){
     case 'tab':S.tab=d.tab;save();render();window.scrollTo(0,0);break;
     case 'mode':S.mode=d.mode==='wiki'&&HAS_WIKI?'wiki':'builder';closeDrawer();save();render();window.scrollTo(0,0);break;
-    case 'wtab':S.wiki.tab=['items','combos','food','skills','fleet','arena','farm'].includes(d.wtab)?d.wtab:'monsters';itemLimit=240;save();render();window.scrollTo(0,0);break;
+    case 'wtab':S.wiki.tab=['quests','items','combos','food','fleet','arena','farm'].includes(d.wtab)?d.wtab:'monsters';itemLimit=240;save();render();window.scrollTo(0,0);break;
     case 'imore':itemLimit+=240;renderICards();break;
     case 'cset':S.wiki[d.k]=d.k==='cbooks'?+d.v:d.v;save();render();break;
     case 'kset':if(d.k==='kchefs'){S.wiki.kchefs=+d.v;S.wiki.ka=-1;S.wiki.kb=-1;}else S.wiki[d.k]=d.k==='kst'||d.k==='ffac'?+d.v:d.v;save();render();break;
@@ -2228,6 +2454,7 @@ function onClick(t,act,d){
     case 'ctpick2':S.wiki.kb2=S.wiki.kb2===d.n?'':d.n;save();render();{const r=$('.kresult');if(r&&S.wiki.kb2)r.scrollIntoView({block:'nearest',behavior:'smooth'});}break;
     case 'open-ct':openView({t:'ct',k:d.t});break;
     case 'open-ar':openView({t:'ar',i:+d.i});break;
+    case 'open-q':if(QUESTS[+d.i])openView({t:'q',i:+d.i});break;
     case 'ctclear':S.wiki.ka2='';S.wiki.kb2='';save();render();break;
     case 'open-sk':openView({t:'sk',k:d.t});break;
     case 'wsize':S.wiki.size=d.v;save();render();break;
@@ -2259,6 +2486,12 @@ function onClick(t,act,d){
       save();render();renderDrawer();const el=document.querySelector('#added-msg');if(el)el.textContent='Swapped into '+set.name;break;}
     case 'item':openView({t:'item',i:+d.i,q:1});break;
     case 'open-w':openView({t:'w',i:+d.i});break;
+    case 'tree-go':{const i=+d.i;if(!weapons[i])break;closeDrawer();S.mode='builder';S.tab='tree';S.tree.c=weapons[i].c;S.tree.t=i;S.tree.st='';save();render();treeScrollTo(i,true);break;}
+    case 'tcls':S.tree.c=d.c;S.tree.t=-1;S.tree.st='';save();render();window.scrollTo(0,0);break;
+    case 'tsel':{const i=+d.i;S.tree.t=S.tree.t===i?-1:i;S.tree.st='';save();renderTreeKeep();if(S.tree.t>=0)treeEnsure(i);if(S.tree.t>=0&&window.innerWidth<900){const pnl=$('#tpanel');if(pnl)pnl.scrollIntoView({behavior:'smooth',block:'start'});}break;}
+    case 'tfind':{const i=+d.i;S.tree.t=i;S.tree.st='';save();renderTreeKeep();treeScrollTo(i,false);break;}
+    case 'tclear':S.tree.t=-1;S.tree.st='';save();renderTreeKeep();break;
+    case 'tuse':{const set=curSet(),i=S.tree.t,mode=d.mode;const had=set.slots.Weapon;if(had&&had.i!==i)dropDecos(set,'Weapon');set.slots.Weapon={i,mode};save();flash(weapons[i].n+' added to '+set.name);renderTreeKeep();break;}
     case 'open-a':openView({t:'a',i:+d.i,lv:1});break;
     case 'open-d':openView({t:'d',i:+d.i,q:1});break;
     case 'back':stack.pop();stack.length?renderDrawer():closeDrawer();break;
@@ -2361,6 +2594,7 @@ function onClick(t,act,d){
 }
 document.addEventListener('change',e=>{
   const t=e.target,d=t.dataset;
+  if(d.act==='tstart'){S.tree.st=t.value;save();renderTreeKeep();return;}
   if(d.act==='cur'){const g=getGoal(d.scope,d.id);if(!g)return;const v=String(t.value).split(':');g.path=false;delete g.base;
     if(v[0]==='b'){g.cur=0;g.base={i:+v[1],lv:+v[2]};}else g.cur=+v[1]||0;
     if((g.to||1)<g.cur)g.to=g.cur;if(!g.to||g.to<1)g.to=1;save();render();}
@@ -2384,12 +2618,13 @@ document.addEventListener('change',e=>{
   else if(d.act==='res-sort'){S.search.sort=t.value;showLimit=150;save();renderResults();}
   else if(d.act==='mat-sort'){S.matSort=t.value;save();render();}
   else if(d.act==='only-missing'){S.onlyMissing=t.checked;save();render();}
-  else if(d.act==='wset'){S.wiki[d.k]=d.k==='cskill'?+t.value:t.value;save();if(S.wiki.tab==='items'){itemLimit=240;renderICards();}else if(S.wiki.tab==='combos')render();else if(S.wiki.tab==='skills')renderSkCards();else renderMCards();}
+  else if(d.act==='wset'){S.wiki[d.k]=d.k==='cskill'?+t.value:t.value;save();if($('#skcards'))renderSkCards();else if(S.wiki.tab==='items'){itemLimit=240;renderICards();}else if(S.wiki.tab==='combos')render();else if($('#skcards'))renderSkCards();else renderMCards();}
   else if(d.act==='cchk'){S.wiki[d.k]=t.checked;save();render();}
 });
 let qTimer=0;
 document.addEventListener('input',e=>{
   const t=e.target;
+  if(t.id==='tq'){S.tree.q=t.value;save();const r=$('#tfind');if(r)r.innerHTML=treeFindHTML();treeMarkHits();return;}
   if(t.id==='q'){S.search.q=t.value;showLimit=150;
     const big=S.search.type==='w'||(S.search.type==='a'&&S.search.ac==='all');
     clearTimeout(qTimer);
@@ -2399,6 +2634,7 @@ document.addEventListener('input',e=>{
   else if(t.id==='wkq2'){S.wiki.kq2=t.value;save();reRender(t);}
   else if(t.id==='wmq'){S.wiki.mq=t.value;save();reRender(t);}
   else if(t.id==='wfq'){S.wiki.fq=t.value;save();reRender(t);}
+  else if(t.id==='wqq'){S.wiki.qq=t.value;save();clearTimeout(qTimer);qTimer=setTimeout(()=>renderQCards(),90);}
   else if(t.id==='wsq'){S.wiki.sq=t.value;save();renderSkCards();}
   else if(t.id==='wcq'){S.wiki.cq=t.value;save();renderCCards();}
   else if(t.id==='wiq'){S.wiki.iq=t.value;itemLimit=240;clearTimeout(qTimer);qTimer=setTimeout(()=>{save();renderICards();},100);}

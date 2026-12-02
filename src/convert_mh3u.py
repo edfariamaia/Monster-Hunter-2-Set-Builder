@@ -64,11 +64,11 @@ for r in Q("select * from quest_rewards"):
         continue
     st = int(q['stars']) if str(q['stars']).isdigit() else 0
     hub = {'Village': 'Village', 'Port': 'Port', 'DLC': 'Event'}.get(q['hub'], q['hub'])
-    if hub == 'Port' and st > 7:
+    if hub == 'Port' and st >= 6:      # Port G Rank is ★6-8 (Low ★1-2, High ★3-5)
         hub = 'Port G'
     rc = '%s · %s%% ×%s' % (r['reward_slot'], r['percentage'], r['stack_size'])
     url = 'quest/%s/%s/%s' % (q['hub'].lower(), q['stars'], slug(q['name']))
-    add(r['item_id'], 'q', [hub, LOC.get(q['location_id'], ''), st if hub != 'Port G' else st - 7, q['name'], '', rc, url])
+    add(r['item_id'], 'q', [hub, LOC.get(q['location_id'], ''), st, q['name'], '', rc, url])
 ARENA = {r['_id']: r for r in Q("select * from arena_quests")}
 for r in Q("select * from arena_rewards"):
     a = ARENA.get(r['arena_id'])
@@ -272,6 +272,10 @@ def fix_weapon(name, **kw):
             if 'atk' in kw:
                 w['s']['dmg'] = round(kw['atk'] / CLASS[[k for k, v in CLASS.items() if v[0] == w['c']][0]][2])
 fix_weapon('Night Owl', atk=260)
+# elements where Kiranico and Fandom agree against the source (the source repeats Rusted Lance's attack as its element,
+# and gives Despot's Phlogiston no element)
+fix_weapon('Rusted Lance', el='Dragon', ev=100, awk=1)
+fix_weapon("Despot's Phlogiston", el='Thunder', ev=170)
 for a in armor:
     if a['n'] == 'Lagiacrus Vest' and a['f']:
         a['f'] = [[i, 1 if items[i]['n'] == 'Lightcrystal' else q] for i, q in a['f']]
