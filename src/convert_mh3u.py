@@ -3,7 +3,7 @@ into the Set Builder game format (the same shape the MH2 and MHFU data use).
 
 usage: python3 -I convert_mh3u.py <mh3u.sqlite> <out.json>
 """
-import json, re, sqlite3, sys
+import json, os, re, sqlite3, sys
 from datetime import datetime, timezone
 
 db = sqlite3.connect(sys.argv[1]); OUT = sys.argv[2]
@@ -57,8 +57,10 @@ for r in Q("select * from moga_woods_rewards"):
     if r['capture_percentage']:
         add(r['item_id'], 'c', [m['name'], monurl(m['_id']), 'Moga', t + ' · capture', str(r['capture_percentage'])])
 # quests
-QUEST = {r['_id']: r for r in Q("select * from quests")}
-for r in Q("select * from quest_rewards"):
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mh3u_quest_fixes as QFIX                       # source corrections, shared with convert_quests.py
+QUEST = QFIX.quests(Q("select * from quests"))
+for r in QFIX.rewards(Q("select * from quest_rewards"), QUEST, {x['name']: x['_id'] for x in Q("select _id,name from items")}):
     q = QUEST.get(r['quest_id'])
     if not q:
         continue

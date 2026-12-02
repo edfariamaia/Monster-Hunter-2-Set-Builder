@@ -137,12 +137,15 @@ elif GAME == 'mh3u':
         if hub == 'Village':
             return 'LR' if st <= 5 else 'HR'
         return 'LR' if st <= 2 else 'HR' if st <= 5 else 'G'
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import mh3u_quest_fixes as QFIX                   # source corrections, shared with convert_mh3u.py
+    QMAP = QFIX.quests(Q("select * from quests order by _id"))
     rewards, appear = {}, {}
-    for r in Q("select * from quest_rewards order by _id"):
+    for r in QFIX.rewards(Q("select * from quest_rewards order by _id"), QMAP, {x['name']: x['_id'] for x in Q("select _id,name from items")}):
         rewards.setdefault(r['quest_id'], []).append(r)
     for r in Q("select * from monster_to_quest order by _id"):
         appear.setdefault(r['quest_id'], []).append(r)
-    for q in Q("select * from quests order by _id"):
+    for q in QMAP.values():
         st = int(q['stars']) if str(q['stars']).isdigit() else 0
         goal = q['goal'] or ''
         tg = set(re.findall(r'\[([^\]]+)\]', goal))
