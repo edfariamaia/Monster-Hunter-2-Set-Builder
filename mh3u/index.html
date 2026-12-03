@@ -1815,7 +1815,8 @@ function asTiles(s,side){const P=asPieces(s,side),A=S.aset,set=curSet();
   return P.map((j,x)=>{if(j<0)return `<span class="astile none" title="No ${SLOT_LABEL[CATS[x]].toLowerCase()} piece"></span>`;
     const on=A.sel===s.k&&asSide(s)===side&&A.p===x;const worn=set.slots[CATS[x]]&&set.slots[CATS[x]].i===j;
     return `<button type="button" class="astile${on?' on':''}" data-act="apick" data-k="${s.k}" data-v="${side}" data-p="${x}" title="${esc(armor[j].n)}" aria-label="${esc(armor[j].n)}" aria-pressed="${on}">${gearIcon('a',j,'asi')}${worn?'<span class="asworn" title="In '+esc(set.name)+'">✓</span>':''}</button>`;}).join('');}
-function asRow(s){const sides=s.both?['B']:[s.hasB?'B':null,s.hasG?'G':null].filter(Boolean);
+function asRow(s){const want=S.aset.hc==='Blademaster'?'B':S.aset.hc==='Gunner'?'G':null;
+  const sides=s.both?['B']:[s.hasB?'B':null,s.hasG?'G':null].filter(v=>v&&(!want||v===want));
   return `<div class="asrow${S.aset.sel===s.k?' sel':''}" data-k="${s.k}"><button type="button" class="asname" data-act="apick" data-k="${s.k}"><b>${esc(s.n)}</b><span class="small muted">${dot(s.r)}${s.r}${s.rk?' · '+esc(RANK[s.rk]||s.rk):''}${s.sex?' · '+esc(s.sex):''}</span></button>
     ${sides.map(v=>`<div class="asline"><span class="astag ${s.both?'A':v}" title="${s.both?'Both hunter types':v==='B'?'Blademaster':'Gunner'}">${s.both?'B·G':v}</span>${asTiles(s,v)}</div>`).join('')}</div>`;}
 function renderASets(){const A=S.aset,{L}=asList();const sel=A.sel>=0?ASETS[A.sel]:null;
@@ -2619,7 +2620,7 @@ function onClick(t,act,d){
     case 'apick':{const k=+d.k,x=ASETS[k];if(!x)break;S.aset.sel=k;if(d.v){S.aset.side[k]=d.v;}S.aset.p=d.p!=null?+d.p:asPieces(x,asSide(x)).findIndex(j=>j>=0);save();renderASKeep();if(window.innerWidth<900){const pnl=$('#aspanel');if(pnl)pnl.scrollIntoView({behavior:'smooth',block:'start'});}break;}
     case 'asone':{const j=+d.i;if(!armor[j])break;const set=curSet(),c=armor[j].c,had=set.slots[c];if(had&&had.i!==j)dropDecos(set,c);if(!had||had.i!==j)set.slots[c]={i:j,cur:0,to:1,path:false};save();renderASKeep();notice(`${armor[j].n} put in ${set.name}.`);break;}
     case 'aside':{S.aset.side[d.k]=d.v;save();renderASKeep();break;}
-    case 'asf':{S.aset[d.k]=d.v;save();renderASKeep();break;}
+    case 'asf':{S.aset[d.k]=d.v;if(d.k==='hc'&&d.v!=='all'){const v=d.v==='Gunner'?'G':'B';ASETS.forEach(x=>{if(S.aset.side[x.k]&&S.aset.side[x.k]!==v)delete S.aset.side[x.k];});}save();renderASKeep();break;}
     case 'asclose':S.aset.sel=-1;save();renderASKeep();break;
     case 'asuse':{const s=ASETS[+d.k];if(!s)break;const set=curSet(),P=asPieces(s,asSide(s));let n=0;
       P.forEach((j,x)=>{if(j<0)return;const c=CATS[x];const had=set.slots[c];if(had&&had.i!==j)dropDecos(set,c);if(!had||had.i!==j)set.slots[c]={i:j,cur:0,to:1,path:false};n++;});
