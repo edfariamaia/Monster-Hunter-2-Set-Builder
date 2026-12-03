@@ -198,7 +198,7 @@ table.grid td.n,table.grid th.n{text-align:right;font-family:var(--f-mono)}
 .skill-neg{color:var(--warn);font-weight:700}
 .pill{font-size:.72rem;padding:1px 8px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-weight:700;white-space:nowrap}
 .pill.neg{background:var(--bad-soft);color:var(--warn)}
-.actives{display:flex;flex-wrap:wrap;gap:6px}
+.actives{display:flex;flex-wrap:wrap;gap:6px}.actives .pill{white-space:normal;max-width:100%}
 .tablewrap{overflow-x:auto}
 /* materials */
 .mats-head{display:flex;gap:12px 24px;align-items:end;flex-wrap:wrap;margin-bottom:10px}
@@ -495,11 +495,46 @@ button.ctsk{cursor:pointer;border:1px solid var(--line)}button.ctsk:hover{border
 .tfg.demo{position:relative;display:inline-block;left:0;top:2px;margin-right:4px}
 .tel{position:absolute;right:-5px;bottom:-5px;line-height:0}.tel .gi{width:16px;height:16px}
 .tpanel{display:grid;gap:10px;position:sticky;top:10px}
+/* Armor tab, smithy style: the set list on the left (each set's name and a row of five piece tiles per hunter type),
+   the picked piece and its whole set on the right */
+.asgrid{display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.asgrid{grid-template-columns:minmax(0,1fr)}.asgrid.sel .asdetail{order:-1}.aslist{position:static;max-height:none}}
+.aslist{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:10px;position:sticky;top:10px;max-height:calc(100vh - 20px);min-width:0}
+.asbar{display:grid;gap:6px}.asbar input[type=search]{width:100%}
+.asfil{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.asfil select{font-size:.8rem;padding:3px 6px}
+.seg.sm button{padding:3px 8px;font-size:.75rem}
+.asrows{overflow:auto;min-height:0;display:grid;gap:2px;align-content:start;margin:0 -4px;padding:0 4px}
+.asrow{display:grid;gap:3px;padding:6px 6px 7px;border-radius:8px;border-bottom:1px solid var(--line)}
+.asrow.sel{background:var(--accent-soft)}
+.asname{all:unset;cursor:pointer;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.asname b{font-size:.92rem}
+.asname:focus-visible{outline:2px solid var(--accent);border-radius:4px}
+.asline{display:flex;gap:4px;align-items:center}
+.astag{display:inline-grid;place-items:center;min-width:24px;height:18px;padding:0 3px;border-radius:9px;font:700 .62rem/1 var(--f-mono);color:#fff;flex:none}
+.astag.B{background:#b8642a}.astag.G{background:#3f8a4a}.astag.A{background:#6b5a8c}
+.astile{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;border-radius:6px;border:1px solid #5a3d22;background:linear-gradient(#2f2013,#1d130b);cursor:pointer}
+.astile:hover{border-color:#c9a15a}.astile.on{border-color:#f0c66a;box-shadow:0 0 0 2px #f0c66a,0 0 10px rgba(240,198,106,.55)}
+.astile.none{cursor:default;background:transparent;border:1px dashed var(--line);opacity:.5}
+.asi{width:30px;height:30px;image-rendering:pixelated;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.asworn{position:absolute;right:-3px;bottom:-4px;font-size:.7rem;font-weight:700;color:#fff;background:#3f8a4a;border-radius:50%;width:15px;height:15px;display:grid;place-items:center;line-height:1}
+.ashint{padding:16px}
+.asdetail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;min-width:0}
+@media (max-width:1150px){.asdetail{grid-template-columns:minmax(0,1fr)}}
+.aspiece,.asset{display:grid;gap:10px;min-width:0}
+.ash{gap:10px;align-items:center}.asbig{width:48px;height:48px;image-rendering:pixelated;background:#1d130b;border-radius:8px;padding:5px;flex:none}
+.asimg{margin:0;display:grid;justify-items:center;gap:4px;background:radial-gradient(ellipse at 50% 40%,#3a2717,#140d07);border-radius:8px;padding:10px}
+.asimg img{max-width:100%;max-height:300px;object-fit:contain}
+.asicons{display:flex;gap:5px;flex-wrap:wrap}
+.askv,.asres{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dotted var(--line)}
+.asres span{display:inline-flex;gap:4px;align-items:center}
+.asskl{margin-top:6px}
+.asskills{list-style:none;margin:0;padding:0;display:grid;gap:3px}.asskills li{padding:2px 6px;border-radius:6px}
+.asskills li.on{background:var(--ok-soft)}.asskills li.on .asact{color:var(--ok);font-weight:700}
+.asskills li.neg{background:var(--bad-soft)}.asskills li.neg .asact{color:var(--warn);font-weight:700}
 .tph{gap:10px;align-items:center}.tph .tpi{width:44px;height:44px;image-rendering:pixelated;background:#1b120b;border-radius:6px;padding:3px}
 .tsteps{margin:0;padding-left:22px;display:grid;gap:10px}.tsteps li{padding-left:2px}
 .chip.done{border-color:#4c9a3c;background:rgba(110,190,90,.18)}
 .elhid{opacity:.5;white-space:nowrap}
-.elhid .hidw{font-size:.72em;letter-spacing:.04em}
+.elhid .hidw{font-size:.72em;letter-spacing:.04em}.kv b.elhid{white-space:normal;overflow-wrap:anywhere}.kv .hidw{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.85em}
 .qnoic{font-family:var(--f-display);font-size:1.8rem;color:var(--muted)}
 .qgoalbig{display:grid;gap:2px;margin:0 0 10px;font-size:1.08rem}
 .qds{margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--sunk);border-radius:0 8px 8px 0;font-style:italic;white-space:pre-line}
@@ -612,6 +647,7 @@ aside.drawer.wide .dbody,aside.drawer.wide .box{grid-template-columns:minmax(0,1
     <button type="button" data-act="tab" data-tab="sets">Sets</button>
     <button type="button" data-act="tab" data-tab="search">Search</button>
     <button type="button" data-act="tab" data-tab="tree">Weapon Tree</button>
+    <button type="button" data-act="tab" data-tab="armor">Armor</button>
     <button type="button" data-act="tab" data-tab="skills">Skills</button>
   </nav>
 </div></header>
@@ -673,6 +709,11 @@ const WCLASSES=['Great Sword','Longsword','Sword and Shield','Dual Blades','Hamm
 const RANK=GAME.ranks||{};const TORSO=GAME.torso||'Torso Up';
 const ELEMS=['Fire','Water','Thunder','Ice','Dragon'];
 const RKS=[...new Set(armor.map(a=>a.rk).filter(Boolean))];const HAS_RK=RKS.length>0;
+/* armor sets for the Armor tab (defined before the saved state is checked, which uses them) */
+const ASETS=(D.aSets||[]).map(([n,b,g],k)=>{const has=L=>!!L&&L.some(j=>j>=0);const all=[...b,...(g||[])].filter(j=>j>=0);
+  const rks=all.map(j=>armor[j].rk).filter(Boolean);const rk=['G','HR','LR'].find(r=>rks.includes(r))||'';
+  return {k,n,b,g:g||null,hasB:has(b),hasG:g?has(g):false,both:!g,r:Math.max(...all.map(j=>armor[j].r)),rk,sex:[...new Set(all.map(j=>armor[j].sex).filter(Boolean))].join('/')};});
+const AS_SORTS=[['game','Game order'],['rar-asc','Rarity: low to high'],['rar-desc','Rarity: high to low'],['def-desc','Defense: high to low'],['name','Name A–Z']];
 const SHARP=['red','orange','yellow','green','blue','white','purple'];
 const AMMO={normal:'Normal',pierce:'Pierce',pellet:'Pellet',crag:'Crag',clust:'Clust',flame:'Flame',water:'Water',thunder:'Thunder',freeze:'Freeze',dragon:'Dragon',recover:'Recover',poison:'Poison',para:'Para',sleep:'Sleep',demon:'Demon',armor:'Armor',tranq:'Tranq',paint:'Paint',slicing:'Slicing',exhaust:'Exhaust',slime:'Slime',sub:'Sub',wyvern:'Wyvern'};
 const NOTE={white:'#f2f2f2',purple:'#9c4fd6',red:'#d23b2f',blue:'#3d7fd8',green:'#4caf50',yellow:'#e6d02e',cyan:'#41bfc6',orange:'#e8862a'};
@@ -815,7 +856,9 @@ function sanitizeState(){
   if(!['w','all',...CATS].includes(S.cmpKind))S.cmpKind='w';
   if(!['1','2','3','4','5','6','7','max'].includes(S.cmpLv))S.cmpLv='max';
   if(S.tab==='compare')S.tab='search';
-  if(!['sets','search','tree','skills'].includes(S.tab))S.tab='sets';
+  if(!['sets','search','tree','armor','skills'].includes(S.tab))S.tab='sets';
+  {const a=isObj(S.aset)?S.aset:{};const side={};if(isObj(a.side))Object.entries(a.side).forEach(([k,v])=>{if(ASETS[+k]&&(v==='B'||v==='G'))side[k]=v;});
+   S.aset={q:typeof a.q==='string'?a.q.slice(0,60):'',hc:['all','Blademaster','Gunner'].includes(a.hc)?a.hc:'all',rk:['all','LR','HR','G'].includes(a.rk)?a.rk:'all',r:typeof a.r==='string'&&/^(all|\d+)$/.test(a.r)?a.r:'all',sort:AS_SORTS.some(x=>x[0]===a.sort)?a.sort:'game',sel:Number.isInteger(a.sel)&&ASETS[a.sel]?a.sel:-1,p:Number.isInteger(a.p)&&a.p>=0&&a.p<5?a.p:0,side};}
   {const t=isObj(S.tree)?S.tree:{};const cls=WCLASSES;const c=cls.includes(t.c)?t.c:cls[0];const ok=Number.isInteger(t.t)&&weapons[t.t]&&weapons[t.t].c===c;S.tree={c,t:ok?t.t:-1,st:ok&&typeof t.st==='string'?t.st.slice(0,20):'',q:typeof t.q==='string'?t.q.slice(0,40):''};}
   S.mode=HAS_WIKI&&S.mode==='wiki'?'wiki':'builder';
   {const w=isObj(S.wiki)?S.wiki:{};S.wiki={tab:['monsters',...(QUESTS.length?['quests']:[]),'items',...(COMBOS.length?['combos']:[]),...(KITCHEN||CANTEEN?['food']:[]),...(FLEET.length?['fleet']:[]),...(ARENA.length?['arena']:[]),...(FARM?['farm']:[])].includes(w.tab)?w.tab:'monsters',q:typeof w.q==='string'?w.q.slice(0,60):'',type:MTYPES.includes(w.type)?w.type:'all',size:['large','small','all'].includes(w.size)?w.size:'large',rank:['all','LR','HR','G'].includes(w.rank)?w.rank:'all',iq:typeof w.iq==='string'?w.iq.slice(0,60):'',ir:IRARS.includes(w.ir)?w.ir:'all',ikind:IKINDS.some(x=>x[0]===w.ikind)?w.ikind:'all',iget:IGETS.some(x=>x[0]===w.iget)?w.iget:'all',isort:w.isv&&ISORTS.some(x=>x[0]===w.isort)?w.isort:'rar-asc',isv:1,cq:typeof w.cq==='string'?w.cq.slice(0,60):'',ccat:['all','b','t','a'].includes(w.ccat)?w.ccat:'all',cbooks:int(w.cbooks,0,Math.max(0,COMBO_BONUS.length-1),0),cskill:COMBO_SKILL.some(x=>x[0]===+w.cskill)?+w.cskill:0,cbomber:!!w.cbomber,ctrap:!!w.ctrap,csort:['list','name','rate'].includes(w.csort)?w.csort:'list',kview:['meals','fskills','odds','ingr'].includes(w.kview)?w.kview:'meals',kchefs:int(w.kchefs,1,KITCHEN?KITCHEN.tiers.length:1,1),ka:int(w.ka,-1,15,-1),kb:int(w.kb,-1,15,-1),kstat:KSTATS.includes(w.kstat)?w.kstat:'all',kq:typeof w.kq==='string'?w.kq.slice(0,60):'',sq:typeof w.sq==='string'?w.sq.slice(0,60):'',ssort:w.ssort==='name'?'name':'game',ka2:typeof w.ka2==='string'?w.ka2.slice(0,30):'',kb2:typeof w.kb2==='string'?w.kb2.slice(0,30):'',ffac:Number.isInteger(w.ffac)&&w.ffac>=-1&&w.ffac<4?w.ffac:-1,fhow:w.fhow!==false,kexp:Array.isArray(w.kexp)?w.kexp.filter(x=>typeof x==='string').slice(0,8):[],khow:w.khow!==false,kst:int(w.kst,0,3,0),kq2:typeof w.kq2==='string'?w.kq2.slice(0,60):'',mq:typeof w.mq==='string'?w.mq.slice(0,60):'',mtime:['all','Day','Night'].includes(w.mtime)?w.mtime:'all',fq:typeof w.fq==='string'?w.fq.slice(0,60):'',ftype:typeof w.ftype==='string'?w.ftype.slice(0,20):'all',frank:['all','LR','HR','G'].includes(w.frank)?w.frank:'all',qq:typeof w.qq==='string'?w.qq.slice(0,60):'',qh:w.qh==='all'||QHUBS.includes(w.qh)?w.qh:(QHUBS[0]||'all'),qr:['all','LR','HR','G'].includes(w.qr)?w.qr:'all'};}
@@ -1082,7 +1125,7 @@ function weaponStats(w){
   const s=w.s||{};const out=[];
   out.push(`<div class="statgrid">
     <div class="kv"><span>Attack</span><b>${s.atk??'—'}</b><small>True raw ${s.dmg??'—'}</small></div>
-    ${s.el?`<div class="kv"><span>Element</span><b class="el-${String(s.el).toLowerCase()}${s.awk?' elhid':''}">${s.awk?'(':''}${gi(s.el)}${esc(s.el)} ${s.ev||''}${s.awk?') <span class="hidw">hidden</span>':''}</b>${s.awk?'<small>needs the Awaken skill</small>':''}${s.el2?`<small class="el-${String(s.el2).toLowerCase()}">+ ${gi(s.el2)}${esc(s.el2)} ${s.ev2||''}</small>`:''}</div>`:''}
+    ${s.el?`<div class="kv"><span>Element</span><b class="el-${String(s.el).toLowerCase()}${s.awk?' elhid':''}">${s.awk?'(':''}${gi(s.el)}${esc(s.el)} ${s.ev||''}${s.awk?')':''}</b>${s.awk?'<small><span class="hidw">hidden</span> · needs the Awaken skill</small>':''}${s.el2?`<small class="el-${String(s.el2).toLowerCase()}">+ ${gi(s.el2)}${esc(s.el2)} ${s.ev2||''}</small>`:''}</div>`:''}
     <div class="kv"><span>Affinity</span><b>${s.aff?sgn(s.aff)+'%':'0%'}</b></div>
     <div class="kv"><span>Slots</span><b>${'◯'.repeat(s.sl||0)||'—'}</b></div>
     ${s.def?`<div class="kv"><span>Defense</span><b>+${s.def}</b></div>`:''}
@@ -1664,7 +1707,7 @@ function renderInner(){
   document.querySelectorAll('#btabs button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===S.tab)));
   document.body.classList.toggle('dock-left',!wiki&&S.tab==='search');
   const y=window.scrollY;
-  $('#main').innerHTML=wiki?renderWiki():S.tab==='sets'?renderSets():S.tab==='skills'?renderSkillsWiki():S.tab==='tree'?renderTree():renderSearch();
+  $('#main').innerHTML=wiki?renderWiki():S.tab==='sets'?renderSets():S.tab==='skills'?renderSkillsWiki():S.tab==='tree'?renderTree():S.tab==='armor'?renderASets():renderSearch();
   if(!wiki&&S.tab==='tree')treeAfter();
   if(!wiki&&S.tab==='search')renderResults();
   window.scrollTo(0,y);
@@ -1744,6 +1787,89 @@ function treeAfter(){treeMarkHits();}
 /* the side panel narrows the tree: keep the picked weapon in view */
 function treeEnsure(i){const b=$('#tbox'),n=document.querySelector(`.tnode[data-i="${i}"]`);if(!b||!n)return;const lw=($('.tlabels')||{}).offsetWidth||0;const x=n.offsetLeft+lw-b.scrollLeft;
   if(x+60>b.clientWidth||x<lw)b.scrollLeft=Math.max(0,n.offsetLeft+lw-b.clientWidth/2);}
+/* ---------- armor sets (the Armor tab): pieces grouped into sets by src/armor_sets.py ---------- */
+const pDef=a=>a.def?a.def[0]:0,pMax=a=>a.dmax!=null?a.dmax:a.def?a.def[a.def.length-1]:0,pSlots=a=>a.sl?a.sl[0]||0:0;
+/* which half to show: the one picked on that set, else the hunter type filter, else Blademaster */
+function asSide(s){if(s.both)return 'B';const p=S.aset.side[s.k];const want=p||(S.aset.hc==='Gunner'?'G':'B');return want==='G'&&s.hasG?'G':s.hasB?'B':'G';}
+function asPieces(s,side){return (side==='G'&&s.g?s.g:s.b).slice();}
+function asTotals(P){const t={def:0,max:0,res:[0,0,0,0,0],sl:0,sk:{},mats:new Map(),z:0,n:0};
+  const torso=P[1]>=0?armor[P[1]]:null;
+  P.forEach(j=>{if(j<0)return;const a=armor[j];t.n++;t.def+=pDef(a);t.max+=pMax(a);t.sl+=pSlots(a);(a.res||[]).forEach((v,x)=>t.res[x]+=v||0);t.z+=a.p||0;
+    (a.f||[]).forEach(([i,q])=>{if(i>=0)t.mats.set(i,(t.mats.get(i)||0)+q);});
+    (a.sk||[]).forEach(([n,q])=>{if(n===TORSO){if(torso)(torso.sk||[]).forEach(([tn,tq])=>{t.sk[tn]=(t.sk[tn]||0)+(parseInt(tq,10)||0);});}else t.sk[n]=(t.sk[n]||0)+(parseInt(q,10)||0);});});
+  return t;}
+function asTopSkills(sk,n){return Object.entries(sk).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,n);}
+function asList(){const A=S.aset,q=norm(A.q).trim();
+  let L=ASETS.filter(s=>{if(A.hc==='Blademaster'&&!s.hasB)return false;if(A.hc==='Gunner'&&!s.hasG&&!s.both)return false;
+    if(A.rk!=='all'&&s.rk!==A.rk)return false;if(A.r!=='all'&&s.r!==+A.r)return false;
+    if(!q)return true;if(norm(s.n).includes(q))return true;
+    const all=[...s.b,...(s.g||[])].filter(j=>j>=0);
+    return all.some(j=>norm(armor[j].n).includes(q)||(armor[j].sk||[]).some(([t])=>norm(t).includes(q)));});
+  const T=new Map(L.map(s=>[s.k,asTotals(asPieces(s,asSide(s)))]));
+  const by={'rar-asc':(a,b)=>a.r-b.r||a.k-b.k,'rar-desc':(a,b)=>b.r-a.r||a.k-b.k,'def-desc':(a,b)=>T.get(b.k).max-T.get(a.k).max||a.k-b.k,'name':(a,b)=>a.n.localeCompare(b.n)}[A.sort];
+  if(by)L=L.slice().sort(by);return {L,T};}
+function asSideSeg(s,side,cls){if(s.both||!s.hasB||!s.hasG)return `<span class="small muted asone">${s.both?'Both hunter types':s.hasB?'Blademaster only':'Gunner only'}</span>`;
+  return `<span class="seg ${cls||''}" role="group" aria-label="Hunter type">${[['B','Blademaster'],['G','Gunner']].map(([v,t])=>`<button type="button" data-act="aside" data-k="${s.k}" data-v="${v}" aria-pressed="${side===v}">${t}</button>`).join('')}</span>`;}
+/* the list, smithy style: each set's name, then one row of five piece tiles per hunter type */
+function asTiles(s,side){const P=asPieces(s,side),A=S.aset,set=curSet();
+  return P.map((j,x)=>{if(j<0)return `<span class="astile none" title="No ${SLOT_LABEL[CATS[x]].toLowerCase()} piece"></span>`;
+    const on=A.sel===s.k&&asSide(s)===side&&A.p===x;const worn=set.slots[CATS[x]]&&set.slots[CATS[x]].i===j;
+    return `<button type="button" class="astile${on?' on':''}" data-act="apick" data-k="${s.k}" data-v="${side}" data-p="${x}" title="${esc(armor[j].n)}" aria-label="${esc(armor[j].n)}" aria-pressed="${on}">${gearIcon('a',j,'asi')}${worn?'<span class="asworn" title="In '+esc(set.name)+'">✓</span>':''}</button>`;}).join('');}
+function asRow(s){const sides=s.both?['B']:[s.hasB?'B':null,s.hasG?'G':null].filter(Boolean);
+  return `<div class="asrow${S.aset.sel===s.k?' sel':''}" data-k="${s.k}"><button type="button" class="asname" data-act="apick" data-k="${s.k}"><b>${esc(s.n)}</b><span class="small muted">${dot(s.r)}${s.r}${s.rk?' · '+esc(RANK[s.rk]||s.rk):''}${s.sex?' · '+esc(s.sex):''}</span></button>
+    ${sides.map(v=>`<div class="asline"><span class="astag ${s.both?'A':v}" title="${s.both?'Both hunter types':v==='B'?'Blademaster':'Gunner'}">${s.both?'B·G':v}</span>${asTiles(s,v)}</div>`).join('')}</div>`;}
+function renderASets(){const A=S.aset,{L}=asList();const sel=A.sel>=0?ASETS[A.sel]:null;
+  const rars=[...new Set(ASETS.map(s=>s.r))].sort((a,b)=>a-b);const rks=['LR','HR','G'].filter(r=>ASETS.some(s=>s.rk===r));
+  return `<section class="stack aspage">
+    <div class="row"><h2>Armor</h2><span class="small muted" id="ascount">${L.length} sets</span></div>
+    <div class="asgrid${sel?' sel':''}">
+      <div class="panel aslist">
+        <div class="asbar"><input id="asq" type="search" placeholder="Find a set, piece or skill…" value="${esc(A.q)}" aria-label="Find an armor set" autocomplete="off">
+          <div class="asfil">
+            <span class="seg sm" role="group" aria-label="Hunter type">${[['all','All'],['Blademaster','Blade'],['Gunner','Gunner']].map(([v,t])=>`<button type="button" data-act="asf" data-k="hc" data-v="${v}" aria-pressed="${A.hc===v}">${t}</button>`).join('')}</span>
+            ${rks.length>1?`<span class="seg sm" role="group" aria-label="Rank">${[['all','All'],...rks.map(r=>[r,r==='LR'?'Low':r==='HR'?'High':'G'])].map(([v,t])=>`<button type="button" data-act="asf" data-k="rk" data-v="${v}" aria-pressed="${A.rk===v}" title="${esc(v==='all'?'All ranks':RANK[v]||v)}">${esc(t)}</button>`).join('')}</span>`:''}
+            <select data-act="asset" data-k="r" aria-label="Rarity"><option value="all">Any rarity</option>${rars.map(r=>`<option value="${r}"${String(r)===A.r?' selected':''}>Rarity ${r}</option>`).join('')}</select>
+            <select data-act="asset" data-k="sort" aria-label="Sort">${AS_SORTS.map(([v,t])=>`<option value="${v}"${v===A.sort?' selected':''}>${t}</option>`).join('')}</select>
+          </div></div>
+        <div class="asrows" id="asrows">${L.map(asRow).join('')||'<p class="muted small">No set matches.</p>'}</div>
+      </div>
+      ${sel?asDetail(sel):`<div class="panel ashint"><b>Pick a piece</b> in the list to see what it gives and what it takes to forge it, and the whole set next to it.<div class="small muted" style="margin-top:6px"><span class="astag B">B</span> Blademaster · <span class="astag G">G</span> Gunner · <span class="astag A">B·G</span> both · ✓ in ${esc(curSet().name)}</div></div>`}
+    </div></section>`;}
+function asDetail(s){const side=asSide(s),P=asPieces(s,side),t=asTotals(P);const have=setHaveMap(),set=curSet();
+  let p=S.aset.p;if(!(p>=0&&p<5&&P[p]>=0))p=P.findIndex(j=>j>=0);const j=P[p],a=armor[j];
+  const matChips=(list)=>list.map(([i,q])=>{const h=have[i]||0;return `<button type="button" class="chip${h>=q?' done':''}" data-act="item" data-i="${i}">${idot(i)}${esc((items[i]||{}).n||'?')} <span class="q">${h?`${Math.min(h,q)}/`:'×'}${q}</span></button>`;}).join('');
+  const img=armorImg(a,300);
+  const resRows=(R)=>ELEMS.map((e,x)=>`<div class="asres"><span class="el-${e.toLowerCase()}">${gi(e)}${e}</span><b>${sgn(R[x]||0)}</b></div>`).join('');
+  const sk=Object.entries(t.sk).filter(([,v])=>v!==0).sort((a,b)=>b[1]-a[1]);
+  const skRows=sk.map(([n,v])=>{const act=activeFor(n,v),nx=v>0&&!act?nextFor(n,v):null;
+    return `<li class="${act?(act[0]<0?'neg':'on'):''}"><button type="button" class="qlink" data-act="open-sk" data-t="${esc(n)}">${esc(n)}</button> <b>${sgn(v)}</b>${act?` <span class="asact">${esc(act[1])}</span>`:nx?` <span class="small muted">${esc(nx[1])} at ${nx[0]}</span>`:''}</li>`;}).join('');
+  const piece=`<div class="panel aspiece">
+      <div class="row ash">${gearIcon('a',j,'asbig')}<div><h3 style="margin:0">${esc(a.n)}</h3><div class="small muted">${SLOT_LABEL[a.c]} · ${dot(a.r)}Rarity ${a.r}${a.rk?' · '+esc(RANK[a.rk]||a.rk):''}${a.hc?' · '+a.hc:''}${a.sex?' · '+a.sex:''}</div></div></div>
+      ${img?`<figure class="asimg"><img src="${img}" alt="" loading="lazy" onerror="this.parentNode.remove()"><figcaption class="small muted">${esc(a.imgSet||s.n)} (full set)</figcaption></figure>`:''}
+      <div class="box"><h3>Forging materials</h3><div class="chips">${matChips(a.f||[])||'<span class="muted small">No materials</span>'}</div><div class="row small"><span class="muted">Cost</span><span class="spacer"></span><b class="z">${fmt(a.p||0)}z</b></div></div>
+      <div class="box"><h3>Equipment info</h3>
+        <div class="askv"><span>Defense</span><b>${pDef(a)}${pMax(a)>pDef(a)?` <small class="muted">→ ${pMax(a)}</small>`:''}</b></div>
+        <div class="askv"><span>Slots</span><b>${'◯'.repeat(pSlots(a))||'—'}</b></div>
+        ${resRows(a.res||[])}
+        <div class="asskl">${skillList(a.sk)}</div></div>
+      <div class="row" style="flex-wrap:wrap"><button type="button" class="btn sm" data-act="open-a" data-i="${j}">Piece page</button><button type="button" class="btn sm" data-act="asone" data-i="${j}">Put this piece in ${esc(set.name)}</button></div>
+    </div>`;
+  const whole=`<div class="panel asset">
+      <div class="row ash"><div><h3 style="margin:0">${esc(s.n)}</h3><div class="small muted">Whole set · ${t.n} of 5 pieces</div></div><span class="spacer"></span><button type="button" class="btn ghost sm" data-act="asclose" aria-label="Close">✕</button></div>
+      ${asSideSeg(s,side)}
+      <div class="asicons">${P.map((x,k)=>x>=0?`<button type="button" class="astile${k===p?' on':''}" data-act="apick" data-k="${s.k}" data-v="${side}" data-p="${k}" title="${esc(armor[x].n)}">${gearIcon('a',x,'asi')}</button>`:'<span class="astile none"></span>').join('')}</div>
+      <div class="box"><h3>Status</h3>
+        <div class="askv"><span>Defense</span><b>${t.def}${t.max>t.def?` <small class="muted">→ ${t.max}</small>`:''}</b></div>
+        <div class="askv"><span>Slots</span><b>${t.sl}</b></div>
+        ${resRows(t.res)}
+        ${t.max>t.def?`<div class="small muted">→ fully upgraded ${GAME.armorLevels?'(highest level)':'with Armor Spheres'}</div>`:''}</div>
+      <div class="box"><h3>Skills</h3>${skRows?`<ul class="asskills">${skRows}</ul>`:'<span class="muted small">No skills</span>'}<div class="small muted">Without decorations${CHARMS_ON?' or talisman':''}; highlighted skills turn on with this set alone.</div></div>
+      <div class="box total"><div class="row"><h3>Forge the whole set</h3><span class="spacer"></span><span class="z">${fmt(t.z)}z</span></div><div class="chips">${matChips([...t.mats.entries()].sort((a,b)=>b[1]-a[1]))||'<span class="muted small">No materials</span>'}</div><div class="small muted">Counts you have in <b>${esc(set.name)}</b> are taken off (have/need).</div></div>
+      <button type="button" class="btn primary" data-act="asuse" data-k="${s.k}">Use the whole set in ${esc(set.name)}</button>
+    </div>`;
+  return `<div class="asdetail" id="aspanel">${piece}${whole}</div>`;}
+function renderASKeep(){const y=window.scrollY,l=$('#asrows'),ly=l?l.scrollTop:0;render();const n=$('#asrows');if(n)n.scrollTop=ly;window.scrollTo(0,y);}
+function renderASCards(){const el=$('#asrows');if(!el)return;const {L}=asList();el.innerHTML=L.map(asRow).join('')||'<p class="muted small">No set matches.</p>';const c=$('#ascount');if(c)c.textContent=L.length+' sets';}
 /* ---------- drawer ---------- */
 let stack=[];
 function openView(v){stack.push(v);renderDrawer();}
@@ -2490,6 +2616,14 @@ function onClick(t,act,d){
     case 'item':openView({t:'item',i:+d.i,q:1});break;
     case 'open-w':openView({t:'w',i:+d.i});break;
     case 'tree-go':{const i=+d.i;if(!weapons[i])break;closeDrawer();S.mode='builder';S.tab='tree';S.tree.c=weapons[i].c;S.tree.t=i;S.tree.st='';save();render();treeScrollTo(i,true);break;}
+    case 'apick':{const k=+d.k,x=ASETS[k];if(!x)break;S.aset.sel=k;if(d.v){S.aset.side[k]=d.v;}S.aset.p=d.p!=null?+d.p:asPieces(x,asSide(x)).findIndex(j=>j>=0);save();renderASKeep();if(window.innerWidth<900){const pnl=$('#aspanel');if(pnl)pnl.scrollIntoView({behavior:'smooth',block:'start'});}break;}
+    case 'asone':{const j=+d.i;if(!armor[j])break;const set=curSet(),c=armor[j].c,had=set.slots[c];if(had&&had.i!==j)dropDecos(set,c);if(!had||had.i!==j)set.slots[c]={i:j,cur:0,to:1,path:false};save();renderASKeep();notice(`${armor[j].n} put in ${set.name}.`);break;}
+    case 'aside':{S.aset.side[d.k]=d.v;save();renderASKeep();break;}
+    case 'asf':{S.aset[d.k]=d.v;save();renderASKeep();break;}
+    case 'asclose':S.aset.sel=-1;save();renderASKeep();break;
+    case 'asuse':{const s=ASETS[+d.k];if(!s)break;const set=curSet(),P=asPieces(s,asSide(s));let n=0;
+      P.forEach((j,x)=>{if(j<0)return;const c=CATS[x];const had=set.slots[c];if(had&&had.i!==j)dropDecos(set,c);if(!had||had.i!==j)set.slots[c]={i:j,cur:0,to:1,path:false};n++;});
+      save();renderASKeep();notice(`${s.n}${s.hasB&&s.hasG?' ('+(asSide(s)==='G'?'Gunner':'Blademaster')+')':''}: ${n} piece${n===1?'':'s'} put in ${set.name}.`);break;}
     case 'tcls':S.tree.c=d.c;S.tree.t=-1;S.tree.st='';save();render();window.scrollTo(0,0);break;
     case 'tsel':{const i=+d.i;S.tree.t=S.tree.t===i?-1:i;S.tree.st='';save();renderTreeKeep();if(S.tree.t>=0)treeEnsure(i);if(S.tree.t>=0&&window.innerWidth<900){const pnl=$('#tpanel');if(pnl)pnl.scrollIntoView({behavior:'smooth',block:'start'});}break;}
     case 'tfind':{const i=+d.i;S.tree.t=i;S.tree.st='';save();renderTreeKeep();treeScrollTo(i,false);break;}
@@ -2598,6 +2732,7 @@ function onClick(t,act,d){
 document.addEventListener('change',e=>{
   const t=e.target,d=t.dataset;
   if(d.act==='tstart'){S.tree.st=t.value;save();renderTreeKeep();return;}
+  if(d.act==='asset'){S.aset[d.k]=t.value;save();renderASKeep();return;}
   if(d.act==='cur'){const g=getGoal(d.scope,d.id);if(!g)return;const v=String(t.value).split(':');g.path=false;delete g.base;
     if(v[0]==='b'){g.cur=0;g.base={i:+v[1],lv:+v[2]};}else g.cur=+v[1]||0;
     if((g.to||1)<g.cur)g.to=g.cur;if(!g.to||g.to<1)g.to=1;save();render();}
@@ -2627,6 +2762,7 @@ document.addEventListener('change',e=>{
 let qTimer=0;
 document.addEventListener('input',e=>{
   const t=e.target;
+  if(t.id==='asq'){S.aset.q=t.value;save();clearTimeout(qTimer);qTimer=setTimeout(renderASCards,90);return;}
   if(t.id==='tq'){S.tree.q=t.value;save();const r=$('#tfind');if(r)r.innerHTML=treeFindHTML();treeMarkHits();return;}
   if(t.id==='q'){S.search.q=t.value;showLimit=150;
     const big=S.search.type==='w'||(S.search.type==='a'&&S.search.ac==='all');

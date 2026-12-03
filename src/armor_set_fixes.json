@@ -1,0 +1,152 @@
+{
+  "$comment": "Corrections for armor_sets.py. MHFU ones follow the set list on monsterhunterwiki.org (MHFU/Armor); MH2 uses the same pairs as MHFU. See armor_sets.py for the format.",
+  "mh2": {
+    "rename": {
+      "Fatalis": "Crimson Fatalis"
+    },
+    "define": [
+      {
+        "n": "Fatalis",
+        "B": [
+          "Dragonhead",
+          "Dragonhide",
+          "Dragonclaws",
+          "Dragonwings",
+          "Dragonfeet"
+        ],
+        "G": [
+          "Dragonface",
+          "Dragonskin",
+          "Dragonfists",
+          "Dragontail",
+          "Dragonlegs"
+        ]
+      },
+      {
+        "n": "Fatalis S",
+        "B": [
+          "Dragonhead S",
+          "Dragonhide S",
+          "Dragonclaws S",
+          "Dragonwings S",
+          "Dragonfeet S"
+        ],
+        "G": [
+          "Dragonface S",
+          "Dragonskin S",
+          "Dragonfists S",
+          "Dragontail S",
+          "Dragonlegs S"
+        ]
+      }
+    ],
+    "move": [
+      [
+        "C. Light Belt S",
+        "Chainmail S",
+        "B"
+      ],
+      [
+        "Green Leggings",
+        "Leather",
+        "B"
+      ],
+      [
+        "Blue Leggings",
+        "Chain",
+        "B"
+      ],
+      [
+        "Green Leggings S",
+        "Leather S",
+        "B"
+      ],
+      [
+        "Blue Leggings S",
+        "Chainmail S",
+        "B"
+      ],
+      [
+        "Cream Leggings",
+        "Leather U",
+        "B"
+      ],
+      [
+        "Coffee Leggings",
+        "Chain U",
+        "B"
+      ]
+    ]
+  },
+  "mhfu": {
+    "rename": {
+      "Supreme Mizuha / Suprme Extravagant": "Supreme Mizuha / Supreme Extravagant",
+      "True Guardian Sprit / True Carnage": "True Guardian Spirit / True Carnage",
+      "Red Guild Guard Piercng (Female)": "Red Guild Guard Piercing (Female)",
+      "Blue Guild Guard Piercng (Female)": "Blue Guild Guard Piercing (Female)"
+    },
+    "move": [
+      [
+        "Green Pants",
+        "Leather",
+        "B"
+      ],
+      [
+        "Blue Pants",
+        "Chain",
+        "B"
+      ],
+      [
+        "Green Pants S",
+        "Leather S",
+        "B"
+      ],
+      [
+        "Blue Pants S",
+        "Chain S",
+        "B"
+      ],
+      [
+        "Cream Pants",
+        "Leather U",
+        "B"
+      ],
+      [
+        "Coffee Pants",
+        "Chain U",
+        "B"
+      ],
+      [
+        "Guild Knight Kilt",
+        "Guild Knight Mask",
+        "B"
+      ],
+      [
+        "Guild Knight Coat",
+        "Guild Knight",
+        "B"
+      ],
+      [
+        "Designer Glasses",
+        "Personal",
+        "B"
+      ]
+    ]
+  },
+  "mh3u": {
+    "abbrev": {
+      "H.": "Hyuga",
+      "Y.": "Yamato"
+    },
+    "move": [
+      [
+        "Nargacuga Cap S",
+        "Nargacuga X",
+        "G"
+      ]
+    ],
+    "rename": {
+      "Dianthus / Campanile#2": "Dianthus Weal / Campanile Weal"
+    }
+  }
+}
