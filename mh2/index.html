@@ -527,6 +527,7 @@ button.ctsk{cursor:pointer;border:1px solid var(--line)}button.ctsk:hover{border
 .askv,.asres{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-bottom:1px dotted var(--line)}
 .asres span{display:inline-flex;gap:4px;align-items:center}
 .asskl{margin-top:6px}
+.asup summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}.asup summary::-webkit-details-marker{display:none}.asup summary h3{margin:0}.asup summary::before{content:'▸';font-size:.8rem}.asup[open] summary::before{content:'▾'}.asup .astable td{vertical-align:top}.asup .chips{margin-top:4px}
 .asskills{list-style:none;margin:0;padding:0;display:grid;gap:3px}.asskills li{padding:2px 6px;border-radius:6px}
 .asskills li.on{background:var(--ok-soft)}.asskills li.on .asact{color:var(--ok);font-weight:700}
 .asskills li.neg{background:var(--bad-soft)}.asskills li.neg .asact{color:var(--warn);font-weight:700}
@@ -708,6 +709,7 @@ const hasElemAmmo=w=>Object.keys(AMMO_KEY).some(el=>ammoFor(w,el).length);
 const WCLASSES=['Great Sword','Longsword','Sword and Shield','Dual Blades','Hammer','Hunting Horn','Lance','Gunlance','Switch Axe','Light Bowgun','Heavy Bowgun','Bow'].filter(c=>weapons.some(w=>w.c===c));
 const RANK=GAME.ranks||{};const TORSO=GAME.torso||'Torso Up';
 const ELEMS=['Fire','Water','Thunder','Ice','Dragon'];
+const ARMOR_LV=armor.some(a=>a.lv&&a.lv.length); /* MH2 and MH3U have armor levels to pick */
 const RKS=[...new Set(armor.map(a=>a.rk).filter(Boolean))];const HAS_RK=RKS.length>0;
 /* armor sets for the Armor tab (defined before the saved state is checked, which uses them) */
 const ASETS=(D.aSets||[]).map(([n,b,g],k)=>{const has=L=>!!L&&L.some(j=>j>=0);const all=[...b,...(g||[])].filter(j=>j>=0);
@@ -1312,7 +1314,7 @@ function setStats(set){
   const totalSlots=slotsArmor+(ws.sl||0)+pieceSlots(set,'Talisman');
   const isGunW=w&&/Bowgun|Bow/.test(w.c);
   const mismatch=(w&&classes.has(isGunW?'Blademaster':'Gunner'))||(classes.has('Blademaster')&&classes.has('Gunner'));
-  return `<section class="panel pad stack"><div class="row"><h2>Set stats</h2><span class="spacer"></span><span class="small muted">${GAME.armorLevels?'Armor at its target level':'Armor before Armor Spheres'}</span></div>
+  return `<section class="panel pad stack"><div class="row"><h2>Set stats</h2><span class="spacer"></span><span class="small muted">${ARMOR_LV?'Armor at its target level':'Armor before Armor Spheres'}</span></div>
     ${mismatch?`<div class="note">This set mixes Blademaster and Gunner pieces. The game will not let you equip them together.</div>`:''}
     <div class="statgrid">
       <div class="kv"><span>Attack</span><b>${w?ws.atk:'—'}</b><small>${w?`True raw ${ws.dmg}${rawBonus?` → ${ws.dmg+rawBonus} with ${rawBonus>0?'Attack Up':'Attack Down'}`:''}`:'No weapon'}</small></div>
@@ -1848,6 +1850,12 @@ function asDetail(s){const side=asSide(s),P=asPieces(s,side),t=asTotals(P);const
       <div class="row ash">${gearIcon('a',j,'asbig')}<div><h3 style="margin:0">${esc(a.n)}</h3><div class="small muted">${SLOT_LABEL[a.c]} · ${dot(a.r)}Rarity ${a.r}${a.rk?' · '+esc(RANK[a.rk]||a.rk):''}${a.hc?' · '+a.hc:''}${a.sex?' · '+a.sex:''}</div></div></div>
       ${img?`<figure class="asimg"><img src="${img}" alt="" loading="lazy" onerror="this.parentNode.remove()"><figcaption class="small muted">${esc(a.imgSet||s.n)} (full set)</figcaption></figure>`:''}
       <div class="box"><h3>Forging materials</h3><div class="chips">${matChips(a.f||[])||'<span class="muted small">No materials</span>'}</div><div class="row small"><span class="muted">Cost</span><span class="spacer"></span><b class="z">${fmt(a.p||0)}z</b></div></div>
+      ${a.lv&&a.lv.length?`<details class="box asup"><summary><h3>Upgrade · Lv1 → Lv${maxLv(a)}</h3><span class="spacer"></span><b class="z">${fmt(a.lv.reduce((z,l)=>z+(l[1]||0),0))}z</b></summary>
+        <div class="tablewrap"><table class="grid astable"><thead><tr><th>Lv</th><th class="n">Def</th><th>Needs</th><th class="n">Cost</th></tr></thead><tbody>
+        <tr><td>1</td><td class="n">${a.def[0]}</td><td class="muted small">Forged</td><td class="n">${fmt(a.p||0)}z</td></tr>
+        ${a.lv.map(([l,z,m])=>`<tr><td>${l}</td><td class="n">${a.def[l-1]!=null?a.def[l-1]:'—'}</td><td>${m.map(([i,q])=>`<button type="button" class="qlink" data-act="item" data-i="${i}">${idot(i)}${esc((items[i]||{}).n||'?')}</button>${q>1?' ×'+q:''}`).join(', ')}</td><td class="n">${fmt(z||0)}z</td></tr>`).join('')}
+        </tbody></table></div>
+        <div class="row small"><span class="muted">Everything to reach Lv${maxLv(a)}</span></div><div class="chips">${matChips(asUpMats([j]))}</div></details>`:''}
       <div class="box"><h3>Equipment info</h3>
         <div class="askv"><span>Defense</span><b>${pDef(a)}${pMax(a)>pDef(a)?` <small class="muted">→ ${pMax(a)}</small>`:''}</b></div>
         <div class="askv"><span>Slots</span><b>${'◯'.repeat(pSlots(a))||'—'}</b></div>
@@ -1866,9 +1874,11 @@ function asDetail(s){const side=asSide(s),P=asPieces(s,side),t=asTotals(P);const
         ${t.max>t.def?`<div class="small muted">→ fully upgraded ${GAME.armorLevels?'(highest level)':'with Armor Spheres'}</div>`:''}</div>
       <div class="box"><h3>Skills</h3>${skRows?`<ul class="asskills">${skRows}</ul>`:'<span class="muted small">No skills</span>'}<div class="small muted">Without decorations${CHARMS_ON?' or talisman':''}; highlighted skills turn on with this set alone.</div></div>
       <div class="box total"><div class="row"><h3>Forge the whole set</h3><span class="spacer"></span><span class="z">${fmt(t.z)}z</span></div><div class="chips">${matChips([...t.mats.entries()].sort((a,b)=>b[1]-a[1]))||'<span class="muted small">No materials</span>'}</div><div class="small muted">Counts you have in <b>${esc(set.name)}</b> are taken off (have/need).</div></div>
+      ${P.some(x=>x>=0&&armor[x].lv&&armor[x].lv.length)?`<div class="box"><div class="row"><h3>Upgrade the whole set to the top</h3><span class="spacer"></span><span class="z">${fmt(P.reduce((z,x)=>z+(x>=0?(armor[x].lv||[]).reduce((y,l)=>y+(l[1]||0),0):0),0))}z</span></div><div class="chips">${matChips(asUpMats(P))}</div><div class="small muted">Defense ${t.def} → ${t.max}. Pick each piece's level in the Sets tab.</div></div>`:''}
       <button type="button" class="btn primary" data-act="asuse" data-k="${s.k}">Use the whole set in ${esc(set.name)}</button>
     </div>`;
   return `<div class="asdetail" id="aspanel">${piece}${whole}</div>`;}
+function asUpMats(P){const m=new Map();P.forEach(j=>{if(j<0)return;(armor[j].lv||[]).forEach(([,,mats])=>mats.forEach(([i,q])=>m.set(i,(m.get(i)||0)+q)));});return [...m.entries()].sort((a,b)=>a[0]-b[0]);}
 function renderASKeep(){const y=window.scrollY,l=$('#asrows'),ly=l?l.scrollTop:0;render();const n=$('#asrows');if(n)n.scrollTop=ly;window.scrollTo(0,y);}
 function renderASCards(){const el=$('#asrows');if(!el)return;const {L}=asList();el.innerHTML=L.map(asRow).join('')||'<p class="muted small">No set matches.</p>';const c=$('#ascount');if(c)c.textContent=L.length+' sets';}
 /* ---------- drawer ---------- */
