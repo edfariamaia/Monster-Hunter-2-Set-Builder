@@ -150,8 +150,23 @@ appear = {}
 for r in Q("select * from monster_to_quest"):
     appear.setdefault(r['monster_id'], []).append((r['quest_id'], r['unstable'] == 'yes'))
 moga = {}
+# Moga Woods corrections, checked against MH3G@Wiki (https://w.atwiki.jp/mh3g/pages/63.html), where each monster's
+# chances, "nothing" included, add up to 100%: database row id -> fixed fields
+MOGA_FIX = {
+    6: {'kill_percentage': 5},                            # Giant Aptonoth: Giant Skull 5% (95% Super-sized Dung)
+    72: {'kill_percentage': 30, 'capture_percentage': 30},  # Black Diablos: Wyverngold 30% / 30%
+    47: {'capture_percentage': 35},                      # Steel Uragaan: Glittering Scale capture 35%
+    11: {'time': 'Both'},                                # Giggi: Fish Finder day and night
+}
 for r in Q("select * from moga_woods_rewards order by _id"):
+    r = dict(r)
+    r.update(MOGA_FIX.get(r['_id'], {}))
     moga.setdefault(r['monster_id'], []).append(r)
+# Giggi at night gives Platinum Needle (15%) where it gives Gold Needle by day
+_pn = Q("select _id from items where name='Platinum Needle'")[0]['_id']
+_gg = Q("select _id from monsters where name='Giggi'")[0]['_id']
+moga.setdefault(_gg, []).append({'_id': None, 'monster_id': _gg, 'time': 'Night', 'item_id': _pn, 'commodity_stars': None,
+                                 'kill_percentage': 15, 'capture_percentage': None})
 
 def goal_targets(goal):
     return re.findall(r'\[([^\]]+)\]', goal or '')
@@ -206,12 +221,15 @@ for nm, group in by_name.items():
         br.append(['Tail', None, 'cut', 0, None])
     if br:
         o['br'] = br
-    # Moga Woods: [time, commodity stars, item, slay %, capture %]
+    # Moga Woods: [time, commodity stars, item, slay %, capture %, 'Giant' when only the giant one gives it]
     mg = []
     for m in group:
         for r in moga.get(m['_id'], []):
             if r['item_id'] in IDX:
-                mg.append([r['time'] or 'Both', r['commodity_stars'], IDX[r['item_id']], r['kill_percentage'], r['capture_percentage']])
+                row = [r['time'] or 'Both', r['commodity_stars'], IDX[r['item_id']], r['kill_percentage'], r['capture_percentage']]
+                if m['trait'] in ('Large', 'Giant'):
+                    row.append('Giant')     # only the giant one (Giant Aptonoth, Kelbi, Bnahabra) gives it
+                mg.append(row)
     if mg:
         o['moga'] = mg
     # quests: [hub, stars, name, location, null x5, quest id, is target, qty, rank, goal, intruder]
